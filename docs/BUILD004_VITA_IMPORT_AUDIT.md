@@ -42,10 +42,12 @@ The actual 14,340,714-byte executable was extracted from the user's existing arc
 A structural scan of the loadable segments found **44 import libraries, 563 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
 
 - **43 of 44 libraries** match the 3.60 database by exact library NID.
-- **543 of 544 functions** in those 43 libraries resolve to names.
+- **543 of 544 functions** in those 43 libraries resolve to names. An additional 14 of the 19 `SceMp4` functions are cross-referenced from Vita3K's NID table, bringing the total to **557 of 563**.
 - **10 of 10 imported variables** resolve.
 - `SceGxm` matches exactly: **78/78 functions resolved**.
-- Remaining unresolved surface: `SceMp4` (19 functions; no matching entry in the selected public NID database) and one `SceThreadmgr` NID (`0x0c8a38e1`) not present in that library's 3.60 function list.
+- Remaining unresolved surface: five `SceMp4` NIDs (`0x94e1305d`, `0xa870587f`, `0xcb91cebc`, `0xd2871f1c`, `0xefe299c9`) and one `SceThreadmgr` NID (`0x0c8a38e1`) not present in that library's 3.60 function list. Vita3K lists the latter under `SceThreadmgrCoredumpTime`, so it remains unresolved until the library identity is confirmed.
+
+The `SceMp4` cross-reference identifies 14 APIs, including `sceMp4OpenFile`, `sceMp4GetNextUnit`, `sceMp4GetStreamInfo`, `sceMp4StartFileStreaming`, and `sceMp4CloseFile`; Vita3K currently marks these APIs unimplemented, so the names are useful for mapping but do not provide working semantics.
 
 The `SceGxm` import set includes `sceGxmInitialize`, `sceGxmCreateContext`, `sceGxmShaderPatcherCreate`, `sceGxmBeginScene`, `sceGxmDraw`, and `sceGxmEndScene`.
 
