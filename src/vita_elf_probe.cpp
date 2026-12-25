@@ -30,6 +30,7 @@ int main(int argc, char** argv) {
               << "module_start=0x" << result.module_start_va << "\n"
               << std::dec << "segments=" << result.segments.size() << "\n"
               << "relocations=" << result.relocation_count << "\n"
+              << "patched_function_imports=" << result.patched_function_imports << "\n"
               << "unresolved_variable_imports=" << result.unresolved_variables.size() << "\n";
     if (!result.error.empty()) std::cout << "note=" << result.error << "\n";
     for (const auto& [library, nid] : result.unresolved_variables)
