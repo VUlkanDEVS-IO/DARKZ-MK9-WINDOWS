@@ -89,7 +89,7 @@ bool RegisterCoreLibcImports(ImportDispatcher& dispatcher) {
         r[0] = 0;
     }) && ok;
 
-    ok = add(SceLibc, 0xAF1CA2F1u, [](auto& r, auto& m) { // strncpy
+    ok = add(SceLibc, 0x9F87712Du, [](auto& r, auto& m) { // strncpy
         const auto dst = r[0], src = r[1], size = r[2];
         if (size > MaxCopyBytes || static_cast<std::uint64_t>(src) + size > (std::uint64_t{1} << 32) ||
             static_cast<std::uint64_t>(dst) + size > (std::uint64_t{1} << 32)) { r[0] = 0; return; }
@@ -102,6 +102,23 @@ bool RegisterCoreLibcImports(ImportDispatcher& dispatcher) {
         r[0] = dst;
     }) && ok;
 
+    ok = add(SceLibKernel, 0x14E9DBD7u, [](auto& r, auto& m) { // sceClibMemcpy
+        const auto dst = r[0], src = r[1], size = r[2];
+        if (size > MaxCopyBytes || static_cast<std::uint64_t>(src) + size > (std::uint64_t{1} << 32) ||
+            static_cast<std::uint64_t>(dst) + size > (std::uint64_t{1} << 32)) { r[0] = 0; return; }
+        for (std::uint32_t i = 0; i < size; ++i)
+            if (!m.Write8(dst + i, m.Read8(src + i))) { r[0] = 0; return; }
+        r[0] = dst;
+    }) && ok;
+
+    ok = add(SceLibKernel, 0x632980D7u, [](auto& r, auto& m) { // sceClibMemset
+        const auto dst = r[0], size = r[2];
+        if (size > MaxCopyBytes || static_cast<std::uint64_t>(dst) + size > (std::uint64_t{1} << 32)) { r[0] = 0; return; }
+        for (std::uint32_t i = 0; i < size; ++i)
+            if (!m.Write8(dst + i, static_cast<std::uint8_t>(r[1]))) { r[0] = 0; return; }
+        r[0] = dst;
+    }) && ok;
+
     ok = add(SceLibKernel, 0x9CC2BFDFu, [](auto& r, auto& m) { // sceClibMemcmp
         const auto a = r[0], b = r[1], size = r[2];
         if (size > MaxCopyBytes) { r[0] = 0; return; }
@@ -110,14 +127,6 @@ bool RegisterCoreLibcImports(ImportDispatcher& dispatcher) {
             if (x != y) { r[0] = static_cast<std::uint32_t>(static_cast<std::int32_t>(x) - static_cast<std::int32_t>(y)); return; }
         }
         r[0] = 0;
-    }) && ok;
-
-    ok = add(SceLibKernel, 0x407D6153u, [](auto& r, auto& m) { // sceClibMemchr
-        const auto src = r[0], needle = static_cast<std::uint8_t>(r[1]), size = r[2];
-        if (size > MaxCopyBytes) { r[0] = 0; return; }
-        r[0] = 0;
-        for (std::uint32_t i = 0; i < size; ++i)
-            if (m.Read8(src + i) == needle) { r[0] = src + i; return; }
     }) && ok;
 
     ok = add(SceLibKernel, 0xB54C0BE4u, [](auto& r, auto& m) { // sceClibStrncasecmp
