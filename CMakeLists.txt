@@ -50,6 +50,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     add_library(darkz_arm_runtime STATIC
         src/cpu/guest_memory.cpp
         src/cpu/import_dispatcher.cpp
+        src/cpu/libc_hle.cpp
         src/cpu/arm_jit_runtime.cpp
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
@@ -91,5 +92,15 @@ if(BUILD_TESTING)
         target_link_libraries(darkz_arm_jit_tests PRIVATE darkz_arm_runtime)
         target_compile_features(darkz_arm_jit_tests PRIVATE cxx_std_20)
         add_test(NAME arm_jit_import_dispatch COMMAND darkz_arm_jit_tests)
+
+        add_executable(darkz_import_dispatch_tests tests/import_dispatch_tests.cpp)
+        target_link_libraries(darkz_import_dispatch_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_import_dispatch_tests PRIVATE cxx_std_20)
+        if(MSVC)
+            target_compile_options(darkz_import_dispatch_tests PRIVATE /W4 /permissive- /EHsc)
+        else()
+            target_compile_options(darkz_import_dispatch_tests PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+        add_test(NAME vita_import_hle_contract COMMAND darkz_import_dispatch_tests)
     endif()
 endif()
