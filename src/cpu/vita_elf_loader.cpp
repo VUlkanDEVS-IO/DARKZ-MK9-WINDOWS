@@ -249,7 +249,8 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
         }
     }
 
-    if (options.resolve_audited_variable_imports) {\n    for (const auto& variable : kImportVariables) {
+    if (options.resolve_audited_variable_imports) {
+    for (const auto& variable : kImportVariables) {
         std::uint32_t slot{};
         if (!AddBias(variable.entry_va, options.load_bias, slot)) {
             for (const auto base : mapped_regions) memory.UnmapRegion(base);
@@ -270,7 +271,9 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
         }
     }
 
-    }\n\n    result.loaded = true;
+    }
+
+    result.loaded = true;
     result.can_start = result.module_start_va != 0 && result.unresolved_variables.empty();
     if (result.module_start_va == 0)
         result.error = "Segments loaded, but the SCE module-info/module_start record was not validated";
