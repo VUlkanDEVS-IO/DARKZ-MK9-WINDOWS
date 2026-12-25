@@ -44,7 +44,7 @@ int main() {
         std::cerr << "C++ ABI registration failed\n";
         return 3;
     }
-    VitaKernelRuntime kernel;
+    VitaKernelRuntime kernel(memory);
     if (!kernel.Register(imports)) {
         std::cerr << "Kernel HLE registration failed\n";
         return 4;
@@ -158,7 +158,17 @@ int main() {
     prx[0x21F] = 6;
     Put32(prx, 0x224, 0x200); // export_top
     Put32(prx, 0x228, 0x220); // export_end
+    Put32(prx, 0x22C, 0x240); // import_top
+    Put32(prx, 0x230, 0x2DC); // import_end
     Put32(prx, 0x244, 0x500); // module_start
+
+    // Real packages contain 0x34-byte imports with observed descriptor
+    // versions 1, 2 and 5. Keep all three variants in this regression fixture.
+    for (const auto [at, version] : std::array<std::pair<std::size_t, std::uint16_t>, 3>{
+             {{0x340, 1}, {0x374, 2}, {0x3A8, 5}}}) {
+        Put16(prx, at, 0x34);
+        Put16(prx, at + 2, version);
+    }
 
     // One SceLibc-like exported variable: NID -> guest data address.
     Put16(prx, 0x300, 0x20); Put16(prx, 0x302, 1); Put16(prx, 0x304, 1);
@@ -204,6 +214,8 @@ int main() {
         !Check(prx_loaded.module_name == "TESTMOD", "ET_SCE_RELEXEC module name mismatch") ||
         !Check(prx_loaded.module_start_va == 0x71000500, "ET_SCE_RELEXEC module_start bias mismatch") ||
         !Check(prx_loaded.relocation_count == 6, "ET_SCE_RELEXEC relocation count mismatch") ||
+        !Check(prx_loaded.imported_functions.empty() && prx_loaded.imported_variables.empty(),
+               "empty imports with descriptor versions 1/2/5 should parse cleanly") ||
         !Check(prx_loaded.exported_variables.size() == 1, "SCE variable export count mismatch") ||
         !Check(prx_loaded.exported_variables[0].library_nid == 0x12345678 &&
                prx_loaded.exported_variables[0].variable_nid == 0xDEADBEEF &&

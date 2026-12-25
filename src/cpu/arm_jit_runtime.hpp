@@ -5,6 +5,7 @@
 #include <optional>
 
 #include <dynarmic/interface/A32/a32.h>
+#include <dynarmic/interface/exclusive_monitor.h>
 
 #include "cpu/guest_memory.hpp"
 #include "cpu/import_dispatcher.hpp"
@@ -19,6 +20,7 @@ public:
         GuestException,
         InterpreterFallback,
         JitStopped,
+        ThreadExit,
     };
 
     struct RunResult {
@@ -32,6 +34,10 @@ public:
                   std::uint32_t cpsr = 0);
 
     RunResult RunForTicks(std::uint64_t tick_budget);
+    bool RunSubroutine(std::uint32_t entry, std::uint32_t stack_pointer,
+                       std::uint32_t argument_size, std::uint32_t argument_pointer,
+                       std::uint64_t tick_budget, std::uint32_t& return_value);
+    void RequestThreadExit() noexcept { pending_thread_exit_ = true; }
 
     const std::array<std::uint32_t, 16>& Registers() const { return jit_.Regs(); }
     std::array<std::uint32_t, 16>& Registers() { return jit_.Regs(); }
@@ -70,15 +76,18 @@ private:
         std::uint64_t ticks_remaining_{};
     };
 
-    static Dynarmic::A32::UserConfig MakeConfig(Callbacks& callbacks, GuestMemory& memory);
+    static Dynarmic::A32::UserConfig MakeConfig(Callbacks& callbacks, GuestMemory& memory,
+                                                 Dynarmic::ExclusiveMonitor& monitor);
 
     GuestMemory& memory_;
     ImportDispatcher& imports_;
+    Dynarmic::ExclusiveMonitor exclusive_monitor_{1};
     Callbacks callbacks_;
     Dynarmic::A32::Jit jit_;
     std::optional<std::uint32_t> pending_svc_;
     std::optional<std::uint32_t> pending_exception_pc_;
     std::optional<std::uint32_t> pending_interpreter_pc_;
+    bool pending_thread_exit_{};
 };
 
 } // namespace darkz::cpu

@@ -29,6 +29,8 @@ int main(int argc, char** argv) {
               << "image_base=0x" << std::hex << result.image_base << "\n"
               << "module_info=0x" << result.module_info_va << "\n"
               << "module_start=0x" << result.module_start_va << "\n"
+              << "process_param=0x" << result.process_param_va << "\n"
+              << "sce_libc_param=0x" << result.sce_libc_param_va << "\n"
               << std::dec << "segments=" << result.segments.size() << "\n"
               << "relocations=" << result.relocation_count << "\n"
               << "patched_function_imports=" << result.patched_function_imports << "\n"

@@ -199,17 +199,16 @@ bool ParseExports(GuestMemory& memory,
                   const std::vector<std::uint32_t>& mapped_bases,
                   std::uint32_t module_info,
                   VitaLoadResult& result) {
-    const auto export_top_encoded = memory.Read32(module_info + 36);
-    const auto export_end_encoded = memory.Read32(module_info + 40);
-    if (export_top_encoded == 0 && export_end_encoded == 0) return true;
+    const auto top_encoded = memory.Read32(module_info + 36);
+    const auto end_encoded = memory.Read32(module_info + 40);
+    if (top_encoded == 0 && end_encoded == 0) return true;
     std::uint32_t cursor{}, end{};
-    if (!ResolveSegmentOffset(export_top_encoded, phdrs, mapped_bases, cursor) ||
-        !ResolveSegmentOffset(export_end_encoded, phdrs, mapped_bases, end) || end < cursor)
+    if (!ResolveSegmentOffset(top_encoded, phdrs, mapped_bases, cursor) ||
+        !ResolveSegmentOffset(end_encoded, phdrs, mapped_bases, end) || end < cursor)
         return false;
     const auto table_bytes = static_cast<std::uint64_t>(end) - cursor;
     if (table_bytes > 0x100000u || !memory.IsMapped(cursor, static_cast<std::size_t>(table_bytes)))
         return false;
-
     while (cursor < end) {
         if (!memory.IsMapped(cursor, 0x20)) return false;
         const auto size = memory.Read16(cursor);
@@ -221,14 +220,123 @@ bool ParseExports(GuestMemory& memory,
         const auto entry_table = memory.Read32(cursor + 28);
         const auto total = static_cast<std::uint64_t>(function_count) + variable_count;
         if (total > 65535u || !memory.IsMapped(nid_table, static_cast<std::size_t>(total * 4)) ||
-            !memory.IsMapped(entry_table, static_cast<std::size_t>(total * 4)))
-            return false;
+            !memory.IsMapped(entry_table, static_cast<std::size_t>(total * 4))) return false;
+        for (std::uint32_t i = 0; i < function_count; ++i) {
+            const auto nid = memory.Read32(nid_table + i * 4);
+            const auto address = memory.Read32(entry_table + i * 4);
+            if (address == 0 || !memory.IsMapped(address & ~1u, 2)) return false;
+            result.exported_functions.push_back({library_nid, nid, address});
+        }
         for (std::uint32_t i = 0; i < variable_count; ++i) {
             const auto index = static_cast<std::uint32_t>(function_count) + i;
-            const auto variable_nid = memory.Read32(nid_table + index * 4);
+            const auto nid = memory.Read32(nid_table + index * 4);
             const auto address = memory.Read32(entry_table + index * 4);
             if (address == 0 || !memory.IsMapped(address, 1)) return false;
-            result.exported_variables.push_back({library_nid, variable_nid, address});
+            result.exported_variables.push_back({library_nid, nid, address});
+        }
+        cursor += size;
+    }
+    return cursor == end;
+}
+
+void ParseProcessParam(std::span<const std::uint8_t> file,
+                       const std::vector<ProgramHeader>& phdrs,
+                       const std::vector<std::uint32_t>& mapped_bases,
+                       GuestMemory& memory, VitaLoadResult& result) {
+    constexpr std::uint32_t Magic = 0x32505350u; // PSP2
+    for (std::size_t magic_offset = 4; magic_offset + 0x30 <= file.size(); ++magic_offset) {
+        if (U32(file, magic_offset) != Magic) continue;
+        const auto start = magic_offset - 4;
+        const auto size = U32(file, start);
+        const auto version = U32(file, start + 8);
+        if ((size != 0x30 && size != 0x34) ||
+            (version != 5 && version != 6) || size > file.size() - start)
+            continue;
+        for (std::size_t i = 0; i < phdrs.size(); ++i) {
+            const auto& ph = phdrs[i];
+            if (ph.type != PT_LOAD || start < ph.offset ||
+                start + size > static_cast<std::uint64_t>(ph.offset) + ph.filesz)
+                continue;
+            const auto address64 = static_cast<std::uint64_t>(mapped_bases[i]) + start - ph.offset;
+            if (address64 > UINT32_MAX) continue;
+            const auto address = static_cast<std::uint32_t>(address64);
+            if (!memory.IsMapped(address, size) || memory.Read32(address + 4) != Magic)
+                continue;
+            const auto libc_param = memory.Read32(address + 0x2C);
+            if (libc_param == 0 || !memory.IsMapped(libc_param, 4)) continue;
+            result.process_param_va = address;
+            result.sce_libc_param_va = libc_param;
+            return;
+        }
+    }
+}
+
+bool ParseImports(GuestMemory& memory,
+                  const std::vector<ProgramHeader>& phdrs,
+                  const std::vector<std::uint32_t>& mapped_bases,
+                  std::uint32_t module_info,
+                  const VitaLoadOptions& options,
+                  VitaLoadResult& result) {
+    const auto top_encoded = memory.Read32(module_info + 44);
+    const auto end_encoded = memory.Read32(module_info + 48);
+    if (top_encoded == 0 && end_encoded == 0) return true;
+    std::uint32_t cursor{}, end{};
+    if (!ResolveSegmentOffset(top_encoded, phdrs, mapped_bases, cursor) ||
+        !ResolveSegmentOffset(end_encoded, phdrs, mapped_bases, end) || end < cursor)
+        return false;
+    const auto table_bytes = static_cast<std::uint64_t>(end) - cursor;
+    if (table_bytes > 0x100000u || !memory.IsMapped(cursor, static_cast<std::size_t>(table_bytes)))
+        return false;
+    while (cursor < end) {
+        if (!memory.IsMapped(cursor, 4)) return false;
+        const auto size = memory.Read16(cursor);
+        if (size != 0x34 || size > end - cursor || !memory.IsMapped(cursor, size))
+            return false; // 0x24 newer format is intentionally not guessed.
+        const auto version = memory.Read16(cursor + 2);
+        const auto function_count = memory.Read16(cursor + 6);
+        const auto variable_count = memory.Read16(cursor + 8);
+        const auto unknown_count = memory.Read16(cursor + 10);
+        const auto library_nid = memory.Read32(cursor + 16);
+        const auto function_nids = memory.Read32(cursor + 28);
+        const auto function_entries = memory.Read32(cursor + 32);
+        const auto variable_nids = memory.Read32(cursor + 36);
+        const auto variable_entries = memory.Read32(cursor + 40);
+        const auto unknown_nids = memory.Read32(cursor + 44);
+        const auto unknown_entries = memory.Read32(cursor + 48);
+        if (version == 0 || version > 5 || unknown_count != 0) return false;
+        if (function_count && (!memory.IsMapped(function_nids, function_count * 4u) ||
+                               !memory.IsMapped(function_entries, function_count * 4u))) return false;
+        if (variable_count && (!memory.IsMapped(variable_nids, variable_count * 4u) ||
+                               !memory.IsMapped(variable_entries, variable_count * 4u))) return false;
+        if (unknown_count && (!memory.IsMapped(unknown_nids, unknown_count * 4u) ||
+                              !memory.IsMapped(unknown_entries, unknown_count * 4u))) return false;
+        for (std::uint32_t i = 0; i < function_count; ++i) {
+            const auto nid = memory.Read32(function_nids + i * 4);
+            const auto stub = memory.Read32(function_entries + i * 4);
+            const auto dispatch_id = options.resolve_function
+                ? options.resolve_function(library_nid, nid)
+                : std::optional<std::uint32_t>{FindImportId(library_nid, nid)};
+            std::uint32_t resolved_id = dispatch_id.value_or(0);
+            if (resolved_id != 0 && options.patch_audited_function_imports) {
+                if (!PatchArmImportStub(memory, stub, resolved_id)) return false;
+                ++result.patched_function_imports;
+            } else {
+                // A known dispatcher ID is not a resolved import until the
+                // guest stub has actually been patched to invoke it.
+                result.unresolved_functions.emplace_back(library_nid, nid);
+            }
+            result.imported_functions.push_back({library_nid, nid, stub, resolved_id});
+        }
+        for (std::uint32_t i = 0; i < variable_count; ++i) {
+            const auto nid = memory.Read32(variable_nids + i * 4);
+            const auto slot = memory.Read32(variable_entries + i * 4);
+            const auto address = options.resolve_audited_variable_imports && options.resolve_variable
+                ? options.resolve_variable(library_nid, nid)
+                : std::optional<std::uint32_t>{};
+            const auto provider = address.value_or(0);
+            if (provider != 0 && !memory.Write32(slot, provider)) return false;
+            if (provider == 0) result.unresolved_variables.emplace_back(library_nid, nid);
+            result.imported_variables.push_back({library_nid, nid, slot, provider});
         }
         cursor += size;
     }
@@ -321,6 +429,7 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
         return fail("SCE module-info location or metadata is invalid");
     }
     result.module_info_va = module_info;
+    ParseProcessParam(file, phdrs, mapped_bases, memory, result);
     for (std::uint32_t i = 0; i < 27; ++i) {
         const auto ch = memory.Read8(module_info + 4 + i);
         if (ch == 0) break;
@@ -342,48 +451,21 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
         return fail("SCE export table or exported variable pointer is invalid");
     }
 
-    if (options.patch_audited_function_imports) {
-        for (const auto& symbol : kImportSymbols) {
-            std::uint32_t stub{};
-            if (!AddBias(symbol.stub_va, options.load_bias, stub) ||
-                !PatchArmImportStub(memory, stub, symbol.id)) {
-                for (const auto base : mapped_regions) memory.UnmapRegion(base);
-                result.segments.clear();
-                return fail("Failed to patch an audited Vita import stub");
-            }
-            ++result.patched_function_imports;
-        }
-    }
-
-    if (options.resolve_audited_variable_imports) {
-        for (const auto& variable : kImportVariables) {
-            std::uint32_t slot{};
-            if (!AddBias(variable.entry_va, options.load_bias, slot)) {
-                for (const auto base : mapped_regions) memory.UnmapRegion(base);
-                result.segments.clear();
-                return fail("Imported variable slot address overflow");
-            }
-            const auto address = options.resolve_variable
-                ? options.resolve_variable(variable.library_nid, variable.variable_nid)
-                : std::optional<std::uint32_t>{};
-            if (!address) {
-                result.unresolved_variables.emplace_back(variable.library_nid, variable.variable_nid);
-                continue;
-            }
-            if (!memory.Write32(slot, *address)) {
-                for (const auto base : mapped_regions) memory.UnmapRegion(base);
-                result.segments.clear();
-                return fail("Resolved imported variable slot is not mapped");
-            }
-        }
+    if (!ParseImports(memory, phdrs, mapped_bases, module_info, options, result)) {
+        for (const auto base : mapped_regions) memory.UnmapRegion(base);
+        result.segments.clear();
+        result.imported_functions.clear();
+        result.imported_variables.clear();
+        return fail("SCE import table is malformed or an import could not be patched");
     }
 
     result.loaded = true;
-    result.can_start = result.module_start_va != 0 && result.unresolved_variables.empty();
+    result.can_start = result.module_start_va != 0 && result.unresolved_variables.empty() &&
+                       result.unresolved_functions.empty();
     if (result.module_start_va == 0)
         result.error = "Segments loaded, but module_start is not present";
-    else if (!result.unresolved_variables.empty())
-        result.error = "Segments loaded; imported variable addresses remain unresolved";
+    else if (!result.unresolved_variables.empty() || !result.unresolved_functions.empty())
+        result.error = "Segments loaded; unresolved function/variable imports remain";
     return result;
 }
 } // namespace darkz::cpu

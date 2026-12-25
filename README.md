@@ -14,6 +14,15 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 - The GXM initialization path configures a **960×544** ABGR8 color surface with a 1024-pixel stride and S8D24 depth/stencil.
 - The Windows host graphics backend is Direct3D 11; Vulkan 1.2 and Direct3D 12 are not required.
 
+## Build 008 - Vita import tables and dependency inventory
+
+- Parses SCE function/variable exports and 0x34-byte function/variable import descriptors; validates observed descriptor versions 1, 2 and 5, table bounds and unresolved imports.
+- Audited original module dependencies: libc.suprx (43 imports), libult.suprx (23), libfios2.suprx (80). libc imports 11 Fios2 exports from libfios2; the remaining modules depend on external Vita OS services.
+- Five local CTest contracts pass after adding a regression fixture for import descriptor versions 1/2/5.
+- The real MK9 boot probe still reaches the game's Thumb module_start and waits on 0x81D8D650. libc.suprx module_start has not yet been executed; this is not a playable build and no MK9.exe release is produced yet.
+
+See [Build 008 Vita imports and dependency inventory](docs/BUILD008_VITA_IMPORTS_DEPENDENCIES.md).
+
 ## Build 007
 
 - The loader now supports `ET_SCE_RELEXEC`, signed load bias, SCE export-table parsing, and ARM Thumb MOVW/MOVT relocations.

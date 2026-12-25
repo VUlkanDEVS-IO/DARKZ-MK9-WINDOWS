@@ -9,6 +9,7 @@
 #include "cpu/vita_kernel_hle.hpp"
 
 #include <fstream>
+#include <filesystem>
 #include <iostream>
 #include <iterator>
 #include <vector>
@@ -87,7 +88,7 @@ int main(int argc, char** argv) {
         return 5;
     }
     darkz::cpu::CxxAbiRuntime cxx;
-    darkz::cpu::VitaKernelRuntime kernel;
+    darkz::cpu::VitaKernelRuntime kernel(memory, std::filesystem::path(argv[1]).parent_path());
     if (!cxx.Register(imports) || !kernel.Register(imports)) {
         std::cerr << "C++ ABI/kernel HLE registration failed\n";
         return 5;

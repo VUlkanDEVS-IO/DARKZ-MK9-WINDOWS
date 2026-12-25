@@ -75,11 +75,13 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         src/cpu/vita_kernel_hle.cpp
         src/cpu/vita_elf_loader.cpp
         src/cpu/vita_import_registry.cpp
+        src/cpu/vita_module_registry.cpp
         src/cpu/arm_jit_runtime.cpp
+        src/graphics/vita_gxm_hle.cpp
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
     target_compile_features(darkz_arm_runtime PUBLIC cxx_std_20)
-    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic)
+    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32)
 
     add_executable(darkz_vita_elf_probe src/vita_elf_probe.cpp)
     target_link_libraries(darkz_vita_elf_probe PRIVATE darkz_arm_runtime)
@@ -92,6 +94,10 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     add_executable(darkz_mk9_boot_probe src/mk9_boot_probe.cpp)
     target_link_libraries(darkz_mk9_boot_probe PRIVATE darkz_arm_runtime)
     target_compile_features(darkz_mk9_boot_probe PRIVATE cxx_std_20)
+
+    add_executable(darkz_vita_runtime_probe src/vita_runtime_probe.cpp)
+    target_link_libraries(darkz_vita_runtime_probe PRIVATE darkz_arm_runtime)
+    target_compile_features(darkz_vita_runtime_probe PRIVATE cxx_std_20)
 endif()
 
 if(MSVC)
@@ -148,5 +154,15 @@ if(BUILD_TESTING)
             target_compile_options(darkz_vita_runtime_loader_tests PRIVATE -Wall -Wextra -Wpedantic)
         endif()
         add_test(NAME vita_elf_loader_and_abi_contract COMMAND darkz_vita_runtime_loader_tests)
+
+        add_executable(darkz_vita_module_registry_tests tests/vita_module_registry_tests.cpp)
+        target_link_libraries(darkz_vita_module_registry_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_vita_module_registry_tests PRIVATE cxx_std_20)
+        add_test(NAME vita_nid_module_registry_contract COMMAND darkz_vita_module_registry_tests)
+
+        add_executable(darkz_vita_kernel_hle_tests tests/vita_kernel_hle_tests.cpp)
+        target_link_libraries(darkz_vita_kernel_hle_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_vita_kernel_hle_tests PRIVATE cxx_std_20)
+        add_test(NAME vita_kernel_memory_file_thread_contract COMMAND darkz_vita_kernel_hle_tests)
     endif()
 endif()

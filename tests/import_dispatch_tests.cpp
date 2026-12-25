@@ -95,8 +95,8 @@ int main() {
     if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x14E9DBD7u, regs, memory), "sceClibMemcpy dispatch failed") ||
         !Check(memory.Read8(0x1600) == 'h' && memory.Read8(0x1604) == 'o', "sceClibMemcpy result mismatch")) return 15;
 
-    // The audited executable uses 16-byte import slots; patch every function
-    // stub and verify its SVC ID plus BX LR/NOP tail.
+    // The audited executable uses 16-byte alignment, but the Vita ABI stub
+    // itself is 12 bytes. Patch only SVC/BX LR and preserve the third word.
     std::uint32_t min_stub = 0xFFFFFFFFu, max_stub = 0;
     for (const auto& symbol : kImportSymbols) {
         min_stub = std::min(min_stub, symbol.stub_va);
@@ -112,8 +112,7 @@ int main() {
     for (const auto& symbol : kImportSymbols) {
         if (memory.Read32(symbol.stub_va) != (0xEF000000u | symbol.id) ||
             memory.Read32(symbol.stub_va + 4) != 0xE12FFF1Eu ||
-            memory.Read32(symbol.stub_va + 8) != 0xE1A00000u ||
-            memory.Read32(symbol.stub_va + 12) != 0xE1A00000u) {
+            memory.Read32(symbol.stub_va + 8) != 0xE1A00000u) {
             std::cerr << "Bad patched stub at 0x" << std::hex << symbol.stub_va << '\n';
             return 15;
         }

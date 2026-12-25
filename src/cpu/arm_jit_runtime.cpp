@@ -5,11 +5,13 @@
 
 namespace darkz::cpu {
 
-Dynarmic::A32::UserConfig ArmJitRuntime::MakeConfig(Callbacks& callbacks, GuestMemory& memory) {
+Dynarmic::A32::UserConfig ArmJitRuntime::MakeConfig(Callbacks& callbacks, GuestMemory& memory,
+                                                       Dynarmic::ExclusiveMonitor& monitor) {
     Dynarmic::A32::UserConfig config{};
     config.callbacks = &callbacks;
     config.arch_version = Dynarmic::A32::ArchVersion::v7;
     config.page_table = memory.GetPageTable();
+    config.global_monitor = &monitor;
     config.absolute_offset_page_table = false;
     return config;
 }
@@ -17,8 +19,9 @@ Dynarmic::A32::UserConfig ArmJitRuntime::MakeConfig(Callbacks& callbacks, GuestM
 ArmJitRuntime::ArmJitRuntime(GuestMemory& memory, ImportDispatcher& imports)
     : memory_(memory),
       imports_(imports),
+      exclusive_monitor_(1),
       callbacks_(*this),
-      jit_(MakeConfig(callbacks_, memory_)) {}
+      jit_(MakeConfig(callbacks_, memory_, exclusive_monitor_)) {}
 
 void ArmJitRuntime::SetEntry(std::uint32_t pc, std::uint32_t sp, std::uint32_t lr, std::uint32_t cpsr) {
     auto& regs = jit_.Regs();
@@ -29,6 +32,50 @@ void ArmJitRuntime::SetEntry(std::uint32_t pc, std::uint32_t sp, std::uint32_t l
     pending_svc_.reset();
     pending_exception_pc_.reset();
     pending_interpreter_pc_.reset();
+    pending_thread_exit_ = false;
+}
+
+bool ArmJitRuntime::RunSubroutine(std::uint32_t entry, std::uint32_t stack_pointer,
+                                 std::uint32_t argument_size, std::uint32_t argument_pointer,
+                                 std::uint64_t tick_budget, std::uint32_t& return_value) {
+    if (entry == 0 || stack_pointer < 0x100u) return false;
+    const auto sentinel = (stack_pointer - 0x100u) & ~1u;
+    const bool thumb = (entry & 1u) != 0;
+    if (!memory_.IsMapped(sentinel, 4)) return false;
+    if (thumb) {
+        if (!memory_.Write16(sentinel, 0xDE00u)) return false;
+    } else if (!memory_.Write32(sentinel, 0xE7F000F0u)) {
+        return false;
+    }
+
+    const auto saved_registers = jit_.Regs();
+    const auto saved_cpsr = jit_.Cpsr();
+    const auto saved_ticks = callbacks_.GetTicksRemaining();
+    const auto saved_svc = pending_svc_;
+    const auto saved_exception = pending_exception_pc_;
+    const auto saved_interpreter = pending_interpreter_pc_;
+    const auto saved_thread_exit = pending_thread_exit_;
+
+    const auto entry_cpsr = thumb ? (1u << 5) : 0u;
+    SetEntry(entry & ~1u, stack_pointer, sentinel | (thumb ? 1u : 0u), entry_cpsr);
+    jit_.Regs()[0] = argument_size;
+    jit_.Regs()[1] = argument_pointer;
+    const auto result = RunForTicks(tick_budget);
+    return_value = jit_.Regs()[0];
+    const bool completed = result.reason == StopReason::ThreadExit ||
+        (result.reason == StopReason::GuestException && result.detail == sentinel);
+
+    jit_.ClearHalt(Dynarmic::HaltReason::UserDefined1);
+    jit_.ClearHalt(Dynarmic::HaltReason::UserDefined2);
+    jit_.ClearHalt(Dynarmic::HaltReason::UserDefined3);
+    jit_.Regs() = saved_registers;
+    jit_.SetCpsr(saved_cpsr);
+    callbacks_.SetTickBudget(saved_ticks);
+    pending_svc_ = saved_svc;
+    pending_exception_pc_ = saved_exception;
+    pending_interpreter_pc_ = saved_interpreter;
+    pending_thread_exit_ = saved_thread_exit;
+    return completed;
 }
 
 ArmJitRuntime::RunResult ArmJitRuntime::RunForTicks(std::uint64_t tick_budget) {
@@ -39,9 +86,15 @@ ArmJitRuntime::RunResult ArmJitRuntime::RunForTicks(std::uint64_t tick_budget) {
         if (pending_svc_) {
             const auto import_id = *pending_svc_;
             pending_svc_.reset();
-            if (!imports_.Dispatch(import_id, jit_.Regs(), memory_))
-                return {StopReason::UnhandledImport, import_id};
+            auto cpsr = jit_.Cpsr();
             jit_.ClearHalt(Dynarmic::HaltReason::UserDefined1);
+            if (!imports_.Dispatch(import_id, jit_.Regs(), memory_, &cpsr))
+                return {StopReason::UnhandledImport, import_id};
+            jit_.SetCpsr(cpsr);
+            if (pending_thread_exit_) {
+                pending_thread_exit_ = false;
+                return {StopReason::ThreadExit, jit_.Regs()[0]};
+            }
             if (callbacks_.GetTicksRemaining() == 0)
                 return {StopReason::BudgetExhausted, 0};
             continue;

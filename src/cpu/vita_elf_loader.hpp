@@ -25,6 +25,26 @@ struct VitaExportedVariable {
     std::uint32_t guest_address{};
 };
 
+struct VitaExportedFunction {
+    std::uint32_t library_nid{};
+    std::uint32_t function_nid{};
+    std::uint32_t guest_address{};
+};
+
+struct VitaImportedFunction {
+    std::uint32_t library_nid{};
+    std::uint32_t function_nid{};
+    std::uint32_t stub_address{};
+    std::uint32_t dispatch_id{};
+};
+
+struct VitaImportedVariable {
+    std::uint32_t library_nid{};
+    std::uint32_t variable_nid{};
+    std::uint32_t slot_address{};
+    std::uint32_t provider_address{};
+};
+
 struct VitaLoadResult {
     bool loaded{};
     bool can_start{};
@@ -32,8 +52,14 @@ struct VitaLoadResult {
     std::uint32_t image_base{};
     std::uint32_t module_info_va{};
     std::uint32_t module_start_va{};
+    std::uint32_t process_param_va{};
+    std::uint32_t sce_libc_param_va{};
     std::string module_name;
     std::vector<VitaExportedVariable> exported_variables;
+    std::vector<VitaExportedFunction> exported_functions;
+    std::vector<VitaImportedFunction> imported_functions;
+    std::vector<VitaImportedVariable> imported_variables;
+    std::vector<std::pair<std::uint32_t, std::uint32_t>> unresolved_functions;
     std::uint32_t entry_field{};
     std::size_t relocation_count{};
     std::size_t patched_function_imports{};
@@ -49,13 +75,17 @@ struct VitaLoadOptions {
     bool resolve_audited_variable_imports{true};
     std::function<std::optional<std::uint32_t>(std::uint32_t library_nid,
                                                 std::uint32_t variable_nid)> resolve_variable;
+    // Returns a registered ImportDispatcher ID. A zero/missing result leaves
+    // the original Vita stub untouched and records the unresolved NID.
+    std::function<std::optional<std::uint32_t>(std::uint32_t library_nid,
+                                                std::uint32_t function_nid)> resolve_function;
 };
 
 class VitaElfLoader final {
 public:
     // Loads ELF32 little-endian ARM ET_SCE_EXEC PT_LOAD segments, zeroes BSS,
-    // applies supported Sony packed PT_SCE_RELA entries, then patches audited
-    // MK9 function imports and resolves imported variable pointer slots.
+    // applies supported Sony packed PT_SCE_RELA entries, parses export/import
+    // tables, then resolves function stubs and variable pointer slots.
     static VitaLoadResult Load(std::span<const std::uint8_t> file,
                                GuestMemory& memory,
                                const VitaLoadOptions& options = {});
