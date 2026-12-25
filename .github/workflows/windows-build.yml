@@ -19,16 +19,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Use the exact registry baseline as a depth-1 checkout. This avoids
-      # cloning all of microsoft/vcpkg on the Windows runner and keeps the
-      # toolchain version identical to vcpkg-configuration.json.
+      # Fetch complete Git history but no blobs. vcpkg versioning needs historic
+      # port tree objects; blobless partial clone avoids downloading all port
+      # source archives up front while preserving those trees.
       - name: Checkout pinned vcpkg baseline
         uses: actions/checkout@v4
         with:
           repository: microsoft/vcpkg
           ref: 93b43bed9b476f9a4d0b49137cb3f419073f2dfe
           path: vcpkg
-          fetch-depth: 1
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
 
       - name: Setup vcpkg and install manifest dependencies
