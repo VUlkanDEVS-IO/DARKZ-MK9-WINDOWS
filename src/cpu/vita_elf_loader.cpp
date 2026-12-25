@@ -163,8 +163,8 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
     if (file[4] != 1 || file[5] != 1)
         return fail("Expected ELF32 little-endian image");
     const auto type = U16(file, 16);
-    if (type != ET_SCE_EXEC && type != ET_SCE_RELEXEC)
-        return fail("Unsupported ELF type; expected ET_SCE_EXEC or ET_SCE_RELEXEC");
+    if (type != ET_SCE_EXEC)
+        return fail("This loader currently accepts fixed-address ET_SCE_EXEC only; ET_SCE_RELEXEC needs segment-indexed module-info handling");
     if (U16(file, 18) != EM_ARM)
         return fail("ELF machine is not ARM");
     const auto entry = U32(file, 24);
