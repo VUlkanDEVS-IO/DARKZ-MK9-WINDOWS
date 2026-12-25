@@ -13,12 +13,24 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      VCPKG_DEFAULT_TRIPLET: x64-windows
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup vcpkg and install manifest dependencies
+        uses: lukka/run-vcpkg@v11
+        with:
+          runVcpkgInstall: true
+          vcpkgJsonGlob: '**/vcpkg.json'
+
       - name: Configure
-        run: cmake -S . -B build -A x64 -DBUILD_TESTING=ON
+        shell: pwsh
+        run: >
+          cmake -S . -B build -A x64 -DBUILD_TESTING=ON
+          "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+          -DVCPKG_TARGET_TRIPLET=x64-windows
 
       - name: Build
         run: cmake --build build --config Release --parallel
@@ -26,11 +38,12 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Upload Build 003 engineering artifacts
+      - name: Upload Build 005 engineering artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: darkz-mk9-build003-windows-x64
+          name: darkz-mk9-build005-windows-x64
           path: |
             build/Release/darkz_host_probe.exe
             build/Release/darkz_asset_stream_tests.exe
+            build/Release/darkz_arm_jit_tests.exe
           if-no-files-found: error
