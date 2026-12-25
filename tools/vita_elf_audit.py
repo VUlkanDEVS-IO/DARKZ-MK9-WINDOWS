@@ -197,10 +197,63 @@ class VitaElf:
             cursor += size
         return found
 
+    def _scan_import_descriptors(self):
+        # Section headers and module-info records are absent in some stripped
+        # game ELFs. Import records remain in PT_LOAD data; identify only
+        # structurally valid 0x34-byte descriptors with mapped NID/stub tables.
+        found, seen = [], set()
+        for p in self.phdrs:
+            p_type, p_offset, _, _, p_filesz, _, _, _ = p
+            if p_type != PT_LOAD:
+                continue
+            limit = p_offset + p_filesz
+            for cursor in range(p_offset, limit - 0x34 + 1, 4):
+                size, version = struct.unpack_from("<HH", self.data, cursor)
+                if size != 0x34 or version != 1:
+                    continue
+                fields = struct.unpack_from("<6H10I", self.data, cursor)
+                (_, version, flags, nfunc, nvar, ntls, _reserved,
+                 lib_nid, lib_name_ptr, _reserved2, fnid_ptr, fstub_ptr,
+                 vnid_ptr, ventry_ptr, tls_nid_ptr, tls_entry_ptr) = fields
+                if nfunc > 4096 or nvar > 4096 or ntls > 4096:
+                    continue
+                lib_name = self.cstring_va(lib_name_ptr)
+                if not lib_name or not all(0x20 <= ord(ch) <= 0x7e for ch in lib_name):
+                    continue
+                if nfunc and (not self.va_to_offset(fnid_ptr, nfunc * 4) or
+                              not self.va_to_offset(fstub_ptr, nfunc * 4)):
+                    continue
+                if nvar and (not self.va_to_offset(vnid_ptr, nvar * 4) or
+                             not self.va_to_offset(ventry_ptr, nvar * 4)):
+                    continue
+                if cursor in seen:
+                    continue
+                seen.add(cursor)
+                fnids, fstubs = self._u32_array(fnid_ptr, nfunc), self._u32_array(fstub_ptr, nfunc)
+                vnids, ventries = self._u32_array(vnid_ptr, nvar), self._u32_array(ventry_ptr, nvar)
+                found.append({
+                    "descriptor_offset": f"0x{cursor:x}", "descriptor_size": size,
+                    "version": version, "flags": flags,
+                    "library_nid": f"0x{lib_nid:08x}", "library_name": lib_name,
+                    "function_count": nfunc, "variable_count": nvar, "tls_variable_count": ntls,
+                    "functions": [{"index": i, "nid": f"0x{fnids[i]:08x}" if i < len(fnids) else None,
+                                   "stub_va": f"0x{fstubs[i]:08x}" if i < len(fstubs) else None}
+                                  for i in range(max(nfunc, len(fnids), len(fstubs)))],
+                    "variables": [{"index": i, "nid": f"0x{vnids[i]:08x}" if i < len(vnids) else None,
+                                   "entry_va": f"0x{ventries[i]:08x}" if i < len(ventries) else None}
+                                  for i in range(max(nvar, len(vnids), len(ventries)))],
+                    "tls_nid_table_va": f"0x{tls_nid_ptr:08x}",
+                    "tls_entry_table_va": f"0x{tls_entry_ptr:08x}",
+                })
+        return found
+
     def imports(self):
         module_imports = self._imports_from_module_info()
         if module_imports:
             return module_imports
+        scanned_imports = self._scan_import_descriptors()
+        if scanned_imports:
+            return scanned_imports
         found = []
         for sec in self.sections:
             if sec["name"] not in IMPORT_SECTION_NAMES:
