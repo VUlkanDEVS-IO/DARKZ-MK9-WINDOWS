@@ -97,16 +97,20 @@ int main(int argc, char** argv) {
     constexpr std::uint32_t stack_size = 0x10000u;
     constexpr std::uint32_t return_sentinel = stack_base + 0x100u;
     if (!memory.MapRegion(stack_base, stack_size) ||
-        !memory.Write32(return_sentinel, 0xE7F000F0u)) {
+        !memory.Write16(return_sentinel, 0xDE00u)) {
         std::cerr << "could not map the isolated module_start stack/sentinel\n";
         return 6;
     }
 
     darkz::cpu::ArmJitRuntime runtime(memory, imports);
-    runtime.SetEntry(game.module_start_va, stack_base + stack_size - 16,
-                     return_sentinel, 0);
+    const auto entry_pc = game.module_start_va & ~1u;
+    const bool thumb_entry = (memory.Read16(entry_pc) & 0xF800u) == 0xF000u;
+    const std::uint32_t entry_cpsr = thumb_entry ? (1u << 5) : 0u;
+    runtime.SetEntry(entry_pc, stack_base + stack_size - 16,
+                     return_sentinel | (thumb_entry ? 1u : 0u), entry_cpsr);
     runtime.Registers()[0] = 0; // size = 0
     runtime.Registers()[1] = 0; // argp = nullptr
+    std::cout << "module_start_isa=" << (thumb_entry ? "Thumb" : "ARM") << "\n";
     const auto run = runtime.RunForTicks(1000000);
     const auto& regs = runtime.Registers();
 
