@@ -1,0 +1,15 @@
+library_nid,function_nid,function_name
+0x8feacabd,0x920623c8,sceMp4CloseFile
+0x8feacabd,0x609e57ad,sceMp4EnableStream
+0x8feacabd,0x20a01112,sceMp4GetNextUnit
+0x8feacabd,0x32a15788,sceMp4GetNextUnit2Ref
+0x8feacabd,0x40c64dc0,sceMp4GetNextUnit3Ref
+0x8feacabd,0xd092a066,sceMp4GetNextUnitData
+0x8feacabd,0x8be0e3d3,sceMp4GetStreamInfo
+0x8feacabd,0x96676ba0,sceMp4JumpPTS
+0x8feacabd,0x05474af0,sceMp4OpenFile
+0x8feacabd,0xa7c09746,sceMp4PTSToTime
+0x8feacabd,0x7b4832fe,sceMp4ReleaseBuffer
+0x8feacabd,0x40351e1a,sceMp4Reset
+0x8feacabd,0x30e49e4d,sceMp4StartFileStreaming
+0x8feacabd,0x6b69f900,sceMp4TimeToPTS
