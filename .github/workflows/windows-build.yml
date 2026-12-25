@@ -1,4 +1,4 @@
-name: Windows x64 foundation
+name: Windows x64 build
 
 on:
   push:
@@ -26,9 +26,11 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Upload diagnostic executable
+      - name: Upload Build 003 engineering artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: darkz-mk9-build001-windows-x64
-          path: build/Release/darkz_host_probe.exe
+          name: darkz-mk9-build003-windows-x64
+          path: |
+            build/Release/darkz_host_probe.exe
+            build/Release/darkz_asset_stream_tests.exe
           if-no-files-found: error
