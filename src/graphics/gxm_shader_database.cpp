@@ -126,7 +126,7 @@ bool GxmShaderDatabase::Load(const std::filesystem::path& index_file,
 
         const auto extension = program.stage == "vertex" ? ".vert" :
                                program.stage == "fragment" ? ".frag" : "";
-        if (extension.empty() || !IsSha256(program.sha256) ||
+        if (extension[0] == '\0' || !IsSha256(program.sha256) ||
             program.file != program.hash + extension) {
             error = "Shader record has invalid stage, filename, or file digest.";
             return false;

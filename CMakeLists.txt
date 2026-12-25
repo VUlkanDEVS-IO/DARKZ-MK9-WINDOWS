@@ -85,7 +85,20 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         endif()
     endif()
 
-    find_package(nlohmann_json CONFIG REQUIRED)
+    find_package(nlohmann_json CONFIG QUIET)
+    if(NOT TARGET nlohmann_json::nlohmann_json)
+        # Local engineering builds may not have vcpkg enabled. Fetch the
+        # header-only JSON library so the same runtime sources remain buildable.
+        set(JSON_BuildTests OFF CACHE BOOL "" FORCE)
+        set(JSON_Install OFF CACHE BOOL "" FORCE)
+        FetchContent_Declare(
+            nlohmann_json
+            GIT_REPOSITORY https://github.com/nlohmann/json.git
+            GIT_TAG v3.11.3
+            GIT_SHALLOW TRUE
+        )
+        FetchContent_MakeAvailable(nlohmann_json)
+    endif()
 
     add_library(darkz_arm_runtime STATIC
         src/graphics/gxm_shader_database.cpp
@@ -102,7 +115,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
     target_compile_features(darkz_arm_runtime PUBLIC cxx_std_20)
-    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32 bcrypt nlohmann_json::nlohmann_json)
+    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32 bcrypt Xinput9_1_0 ws2_32 nlohmann_json::nlohmann_json)
     if(TARGET darkz_angle_gles)
         target_link_libraries(darkz_arm_runtime PUBLIC darkz_angle_gles)
         target_compile_definitions(darkz_arm_runtime PUBLIC DARKZ_HAS_ANGLE=1)

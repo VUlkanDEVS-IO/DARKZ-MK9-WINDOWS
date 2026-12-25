@@ -34,6 +34,7 @@ class VitaKernelRuntime final {
 public:
     explicit VitaKernelRuntime(GuestMemory& memory,
                                std::filesystem::path asset_root = {});
+    ~VitaKernelRuntime();
     using ThreadExecutor = std::function<bool(std::uint32_t, std::uint32_t, std::uint32_t,
                                               std::uint32_t, std::uint32_t&)>;
     using ThreadExitRequester = std::function<void()>;
@@ -53,9 +54,13 @@ private:
         std::uint32_t stack_base{};
         std::uint32_t stack_size{};
         bool started{};
+        bool completed{};
         std::uint32_t exit_code{};
         std::uint32_t tls_uid{};
         std::uint32_t tls_base{};
+        std::string name;
+        std::uint32_t priority{128};
+        std::uint32_t attributes{};
     };
     struct GuestSemaphore {
         std::uint32_t count{};
@@ -64,10 +69,42 @@ private:
     struct GuestEventFlag {
         std::uint32_t pattern{};
     };
+    struct GuestMutex {
+        std::string name;
+        std::uint32_t attributes{};
+        std::uint32_t owner{};
+        std::uint32_t depth{};
+        std::uint32_t open_count{1};
+    };
+    struct GuestCondition {
+        std::string name;
+        std::uint32_t mutex_id{};
+        std::uint32_t pending_signals{};
+    };
+    struct GuestTimer {
+        std::string name;
+        std::uint32_t attributes{};
+        bool started{};
+        std::chrono::steady_clock::time_point started_at{};
+        std::uint64_t accumulated_us{};
+    };
+    struct GuestMspace {
+        std::uint32_t base{};
+        std::uint32_t size{};
+        std::unordered_map<std::uint32_t, std::uint32_t> allocations;
+    };
+    struct GuestDirectory {
+        std::vector<std::filesystem::path> entries;
+        std::size_t cursor{};
+    };
     struct FileHandle {
         std::fstream stream;
         bool readable{};
         bool writable{};
+    };
+    struct NetEpollWatch {
+        std::uint32_t events{};
+        std::uint64_t data{};
     };
 
     static constexpr std::uint32_t ErrorInvalid = 0x80010016u;
@@ -78,6 +115,8 @@ private:
     std::string FormatGuest(const ImportDispatcher::Registers& registers,
                             std::uint32_t format_address, std::uint32_t first_argument_register,
                             std::uint32_t stack_pointer) const;
+    std::string FormatGuestVaList(std::uint32_t format_address,
+                                  std::uint32_t va_list_address) const;
     std::filesystem::path ResolveGuestPath(const std::string& guest_path) const;
     std::uint32_t AllocateMemBlock(std::uint32_t size);
     std::uint32_t OpenFile(const std::string& path, std::uint32_t flags);
@@ -92,6 +131,15 @@ private:
     std::unordered_map<std::uint32_t, MemBlock> mem_blocks_;
     std::unordered_map<std::uint32_t, GuestThread> threads_;
     std::unordered_map<std::uint32_t, FileHandle> files_;
+    std::unordered_map<std::uint32_t, std::uintptr_t> net_sockets_;
+    std::unordered_map<std::uint32_t, std::unordered_map<std::uint32_t, NetEpollWatch>> net_epolls_;
+    std::unordered_set<std::uint32_t> net_resolvers_;
+    std::unordered_set<std::uint32_t> net_dumps_;
+    std::unordered_map<std::uint32_t, GuestDirectory> directories_;
+    std::unordered_map<std::uint32_t, GuestMutex> mutexes_;
+    std::unordered_map<std::uint32_t, GuestCondition> conditions_;
+    std::unordered_map<std::uint32_t, GuestTimer> timers_;
+    std::unordered_map<std::uint32_t, GuestMspace> mspaces_;
     std::unordered_map<std::uint32_t, bool> lw_mutexes_;
     std::unordered_map<std::uint32_t, bool> lw_conditions_;
     std::unordered_map<std::uint32_t, GuestSemaphore> semaphores_;
@@ -101,9 +149,14 @@ private:
     std::uint32_t next_uid_{0x100u};
     std::uint32_t next_guest_base_{0x60000000u};
     std::uint32_t next_fd_{3u};
+    std::uint32_t current_thread_uid_{1u};
     bool process_exit_requested_{};
     bool motion_sampling_{};
     std::uint32_t process_param_va_{};
+    std::uint32_t controller_sampling_mode_{1u};
+    std::uint32_t net_errno_va_{};
+    std::uint32_t next_net_fd_{0x5000u};
+    bool winsock_started_{};
     std::uint32_t main_tls_uid_{};
     std::uint32_t main_tls_base_{};
     std::uint32_t current_tls_base_{};
