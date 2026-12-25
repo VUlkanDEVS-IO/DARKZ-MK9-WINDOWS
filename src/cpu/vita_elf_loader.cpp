@@ -13,7 +13,6 @@ namespace {
 constexpr std::uint32_t PT_LOAD = 1;
 constexpr std::uint32_t PT_SCE_RELA = 0x60000000u;
 constexpr std::uint16_t ET_SCE_EXEC = 0xFE00u;
-constexpr std::uint16_t ET_SCE_RELEXEC = 0xFE04u;
 constexpr std::uint16_t EM_ARM = 40;
 constexpr std::uint32_t R_ARM_NONE = 0;
 constexpr std::uint32_t R_ARM_ABS32 = 2;
@@ -229,7 +228,8 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
     // image-relative offset (0x3194 for MK9Game_Retail).
     std::uint32_t module_info{};
     if (type == ET_SCE_EXEC && AddBias(image_base, entry, module_info) &&
-        memory.Read16(module_info + 2) == 0x0101u) {
+        memory.Read16(module_info + 2) == 0x0101u &&
+        memory.Read8(module_info + 31) <= 6u && memory.Read8(module_info + 4) != 0) {
         result.module_info_va = module_info;
         const auto module_start_offset = memory.Read32(module_info + 68);
         std::uint32_t start{};
@@ -246,6 +246,7 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
                 result.segments.clear();
                 return fail("Failed to patch an audited Vita import stub");
             }
+            ++result.patched_function_imports;
         }
     }
 
