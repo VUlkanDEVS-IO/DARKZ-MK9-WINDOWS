@@ -54,6 +54,9 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         src/cpu/guest_memory.cpp
         src/cpu/import_dispatcher.cpp
         src/cpu/libc_hle.cpp
+        src/cpu/cxx_abi_hle.cpp
+        src/cpu/vita_kernel_hle.cpp
+        src/cpu/vita_elf_loader.cpp
         src/cpu/arm_jit_runtime.cpp
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
@@ -105,5 +108,15 @@ if(BUILD_TESTING)
             target_compile_options(darkz_import_dispatch_tests PRIVATE -Wall -Wextra -Wpedantic)
         endif()
         add_test(NAME vita_import_hle_contract COMMAND darkz_import_dispatch_tests)
+
+        add_executable(darkz_vita_runtime_loader_tests tests/vita_runtime_loader_tests.cpp)
+        target_link_libraries(darkz_vita_runtime_loader_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_vita_runtime_loader_tests PRIVATE cxx_std_20)
+        if(MSVC)
+            target_compile_options(darkz_vita_runtime_loader_tests PRIVATE /W4 /permissive- /EHsc)
+        else()
+            target_compile_options(darkz_vita_runtime_loader_tests PRIVATE -Wall -Wextra -Wpedantic)
+        endif()
+        add_test(NAME vita_elf_loader_and_abi_contract COMMAND darkz_vita_runtime_loader_tests)
     endif()
 endif()
