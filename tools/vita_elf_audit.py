@@ -116,13 +116,10 @@ class VitaElf:
                     })
                     cursor += size
                     continue
-                fields = struct.unpack_from("<6H7I", self.data, cursor)
+                fields = struct.unpack_from("<6H10I", self.data, cursor)
                 (_, version, flags, nfunc, nvar, ntls, _reserved,
                  lib_nid, lib_name_ptr, _reserved2, fnid_ptr, fstub_ptr,
-                 vnid_ptr, ventry_ptr) = fields[:14]
-                # The 0x34-byte Vita import record carries six pointer fields after
-                # the fixed header; the last two are TLS NID/entry pointers.
-                tls_nid_ptr, tls_entry_ptr = fields[14:16] if len(fields) >= 16 else (0, 0)
+                 vnid_ptr, ventry_ptr, tls_nid_ptr, tls_entry_ptr) = fields
                 lib_name = self.cstring_va(lib_name_ptr)
                 fnids = self._u32_array(fnid_ptr, nfunc)
                 fstubs = self._u32_array(fstub_ptr, nfunc)
