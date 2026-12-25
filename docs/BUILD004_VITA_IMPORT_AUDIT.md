@@ -21,6 +21,9 @@ Run:
 
 ```powershell
 python tools/vita_elf_audit.py path\to\eboot.bin -o vita-elf-audit.json
+python tools/resolve_vita_nids.py vita-elf-audit.json --db-dir path\to\vita-headers\db --firmware 360 -o vita-import-map.json
+python -m pip install -r requirements-analysis.txt
+python tools/scan_vita_import_calls.py path\to\eboot.bin --audit vita-elf-audit.json --import-map vita-import-map.json --library SceGxm -o vita-gxm-call-sites.json
 ```
 
 Optional CSV schema:
@@ -44,7 +47,11 @@ A structural scan of the loadable segments found **44 import libraries, 563 impo
 - `SceGxm` matches exactly: **78/78 functions resolved**.
 - Remaining unresolved surface: `SceMp4` (19 functions; no matching entry in the selected public NID database) and one `SceThreadmgr` NID (`0x0c8a38e1`) not present in that library's 3.60 function list.
 
-The `SceGxm` import set includes `sceGxmInitialize`, `sceGxmCreateContext`, `sceGxmShaderPatcherCreate`, `sceGxmBeginScene`, `sceGxmDraw`, and `sceGxmEndScene`. This is sufficient to define the first graphics-compatibility milestones, but not to implement them without analyzing argument structures, shader binaries, memory layouts, and call order.
+The `SceGxm` import set includes `sceGxmInitialize`, `sceGxmCreateContext`, `sceGxmShaderPatcherCreate`, `sceGxmBeginScene`, `sceGxmDraw`, and `sceGxmEndScene`.
+
+The import entry table points to small ARM stubs, not the real Vita library implementations. Disassembly of a sample stub shows `mvn r0, #0; bx lr` (return `-1`), which is a loader-resolved placeholder. The Windows host must bind each import stub/NID to a native compatibility thunk; translating these placeholder instructions would not implement the API.
+
+A Capstone-based call-site scanner was added at `tools/scan_vita_import_calls.py`. It uses the ARM exception index (`.ARM.exidx`) to recover function boundaries, honors the Thumb/ARM bit on each function start, and resolves direct branches plus common `movw/movt/blx-register` call sequences to imported stubs. The startup path already shows a call from the module initialization routine to `SceLibc!__cxa_set_dso_handle_main`. This proves the call-site scanner can recover a real imported call; the full GXM scan is being used to prioritize the D3D11 compatibility layer. This is sufficient to define the first graphics-compatibility milestones, but not to implement them without analyzing argument structures, shader binaries, memory layouts, and call order.
 
 The import library names show that the executable depends on more than rendering: app lifecycle/dialogs, networking, audio, video/audio decoding, filesystem, threads, trophies, controller, touch and motion APIs are also imported.
 
