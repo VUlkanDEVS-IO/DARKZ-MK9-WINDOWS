@@ -6,15 +6,15 @@ Generated from the supplied `mortal-kombat-nextos/data/eboot.bin` by the local r
 
 | Measure | Result |
 |---|---:|
-| Import libraries discovered | 41 |
-| Libraries matched by exact library NID in Vita headers 3.60 | 40 |
-| Imported functions | 517 |
-| Function names resolved | 497 |
+| Import libraries discovered | 44 |
+| Libraries matched by exact library NID in Vita headers 3.60 | 43 |
+| Imported functions | 563 |
+| Function names resolved | 543 |
 | Imported variables | 10 |
 | Variable names resolved | 10 |
 | SceGxm functions resolved | 78 / 78 |
 
-A library match requires both the library name and exact library NID. Function NIDs are not resolved across unrelated libraries merely because the 32-bit value happens to appear elsewhere.
+A library match requires both the library name and exact library NID. The module metadata identifies this executable as `MK9Game_Retail` (`module NID 0xab5e7564`); its `module_start` offset is `0x3194`. Function NIDs are not resolved across unrelated libraries merely because the 32-bit value happens to appear elsewhere.
 
 ## Import libraries
 
@@ -38,6 +38,7 @@ A library match requires both the library name and exact library NID. Function N
 | SceHttp | 2 |
 | SceIofilemgr | 5 |
 | SceJpegUser | 6 |
+| SceLibKernel | 42 |
 | SceLibc | 71 |
 | SceLibm | 29 |
 | SceLibstdcxx | 3 |
@@ -52,10 +53,12 @@ A library match requires both the library name and exact library NID. Function N
 | SceNpManager | 9 |
 | SceNpMessage | 5 |
 | SceNpTrophy | 6 |
+| SceProcessmgr | 1 |
 | SceNpTus | 8 |
 | SceNpUtility | 9 |
 | SceRtcUser | 8 |
 | SceSsl | 2 |
+| SceSysmem | 3 |
 | SceSysmodule | 3 |
 | SceThreadmgr | 19 |
 | SceTouch | 4 |
@@ -86,4 +89,4 @@ This defines the first D3D11 compatibility work: resource and memory translation
 2. Place the official Vita headers YAML files under `nid-db/360`.
 3. Run `tools/resolve_vita_nids.py vita-elf-audit.json --db-dir nid-db --firmware 360 -o vita-import-map.json`.
 
-The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
+The complete table contains 44 import descriptors. The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
