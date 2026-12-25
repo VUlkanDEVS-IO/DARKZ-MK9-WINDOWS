@@ -1,5 +1,7 @@
 #include "cpu/import_dispatcher.hpp"
 
+#include <utility>
+
 namespace darkz::cpu {
 
 bool ImportDispatcher::Register(std::uint32_t import_id, Handler handler) {
