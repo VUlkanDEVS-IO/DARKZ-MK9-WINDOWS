@@ -37,10 +37,11 @@ Important correction: program-header type `0x6FFFFF01` is `PT_SCE_VERSION`,
 not `PT_SCE_RELA`. It must not be parsed as a relocation table. Vita SDK
 documentation identifies `PT_SCE_RELA` as `0x60000000`.
 
-The inspected program headers report `p_paddr = 0`. The standard Vita module
-information lookup via the first segment's `p_paddr` therefore does not locate a
-valid module-info record in this image. A robust loader/parser must not silently
-treat file offset zero (the ELF header) as `sce_module_info`.
+The inspected program headers report `p_paddr = 0`, so the simple program-header
+lookup does not locate module info in this image. The module-info record was later
+recovered through the main export table: the `module_info` export NID `0x6C2224BA`
+points to runtime address `0x81C1DAB8`, corresponding to file offset `0xC1EAB8`.
+This is why the export table must be inspected when the p_paddr shortcut fails.
 
 ## Recovered Vita module/library name strings
 
@@ -156,15 +157,17 @@ recover function NIDs by itself.
 
 ## What is not yet recovered
 
-- The module-info structure and its import/export table boundaries.
-- Function NID arrays and corresponding import stub addresses.
-- A one-to-one mapping from NIDs to Vita API names.
 - A complete ARM/Thumb function map, call graph and syscall inventory.
 - The exact runtime subset reached during boot and gameplay.
+- The remaining 234 function names outside the first 15 selected VitaSDK NID
+  database files.
+- Per-import stub-to-callsite cross-references and runtime reachability.
 
-Do not fabricate names for unresolved NIDs. The next analysis stage must locate
-the import tables and resolve their NIDs against a Vita NID database, then
-correlate stub targets with ARM/Thumb call sites.
+The module-info structure and import/export boundaries, plus all 563 function
+NIDs and 10 variable imports, have since been decoded. See
+[`BUILD004_DECODED_IMPORT_TABLES.md`](BUILD004_DECODED_IMPORT_TABLES.md) and
+[`analysis/mk9_vita_import_map.json`](../analysis/mk9_vita_import_map.json).
+Do not fabricate names for unresolved NIDs.
 
 ## Format references
 
