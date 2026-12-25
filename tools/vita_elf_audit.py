@@ -113,7 +113,7 @@ class VitaElf:
         if version != 0x0101:
             return None
         name_raw = self.data[file_offset + 4:file_offset + 31]
-        name = name_raw.split(b"\\0", 1)[0]
+        name = name_raw.split(b"\0", 1)[0]
         module_type = self.data[file_offset + 31]
         if not name or any(ch < 0x20 or ch > 0x7e for ch in name) or module_type not in (0, 6):
             return None
@@ -182,7 +182,7 @@ class VitaElf:
                 continue
             segment = self._slice(p_offset, p_filesz)
             for rel in range(0, p_filesz - 0x5C + 1, 4):
-                if segment[rel + 2:rel + 4] != b"\\x01\\x01":
+                if segment[rel + 2:rel + 4] != b"\x01\x01":
                     continue
                 record = self._decode_module_info_at(p_offset + rel, p_vaddr + rel, p_offset, p_filesz)
                 if record:
