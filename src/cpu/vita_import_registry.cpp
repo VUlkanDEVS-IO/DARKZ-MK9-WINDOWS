@@ -2,8 +2,8 @@
 
 namespace darkz::cpu {
 ImportDomain ClassifyImportLibrary(std::string_view library) noexcept {
-    if (library == "SceLibc" || library == "SceLibm" || library == "SceLibstdcxx")
-        return ImportDomain::Libc;
+    if (library == "SceLibstdcxx") return ImportDomain::CxxRuntime;
+    if (library == "SceLibc" || library == "SceLibm") return ImportDomain::Libc;
     if (library == "SceLibKernel") return ImportDomain::Kernel;
     if (library == "SceThreadmgr" || library == "SceFiber") return ImportDomain::Threading;
     if (library == "SceSysmem") return ImportDomain::Memory;
