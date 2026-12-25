@@ -9,7 +9,7 @@ Generated from the supplied `mortal-kombat-nextos/data/eboot.bin` by the local r
 | Import libraries discovered | 44 |
 | Libraries matched by exact library NID in Vita headers 3.60 | 43 |
 | Imported functions | 563 |
-| Function names resolved | 543 |
+| Function names resolved | 557 |
 | Imported variables | 10 |
 | Variable names resolved | 10 |
 | SceGxm functions resolved | 78 / 78 |
@@ -80,8 +80,8 @@ This defines the first D3D11 compatibility work: resource and memory translation
 
 ## Remaining unresolved identifiers
 
-- `SceMp4` (library NID `0x8feacabd`): 19 functions have no matching entry in the selected public 3.60 NID database. Their names remain unknown; do not infer them from ordinals.
-- `SceThreadmgr`: one function NID `0x0c8a38e1` is not present in the matching `SceThreadmgr` library table. It appears under a different library in the public database, so it is intentionally left unresolved pending verification.
+- `SceMp4` (library NID `0x8feacabd`): 14 of 19 function names are cross-referenced from Vita3K's NID table. Five NIDs remain unknown: `0x94e1305d`, `0xa870587f`, `0xcb91cebc`, `0xd2871f1c`, `0xefe299c9`.
+- `SceThreadmgr`: one function NID `0x0c8a38e1` is not present in the matching `SceThreadmgr` library table. Vita3K lists this NID under `SceThreadmgrCoredumpTime`, a different library; it is intentionally left unresolved pending verification.
 
 ## Reproduction
 
@@ -89,4 +89,4 @@ This defines the first D3D11 compatibility work: resource and memory translation
 2. Place the official Vita headers YAML files under `nid-db/360`.
 3. Run `tools/resolve_vita_nids.py vita-elf-audit.json --db-dir nid-db --firmware 360 -o vita-import-map.json`.
 
-The complete table contains 44 import descriptors. The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
+The complete table contains 44 import descriptors. Fourteen SceMp4 function names are cross-referenced from Vita3K's NID table; this supplemental source is kept separate from the exact Vita headers library-NID matching. The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
