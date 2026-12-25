@@ -38,13 +38,17 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
-      - name: Upload Build 005 engineering artifacts
+      - name: Upload Build 007 engineering artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: darkz-mk9-build005-windows-x64
+          name: darkz-mk9-build007-windows-x64
           path: |
             build/Release/darkz_host_probe.exe
             build/Release/darkz_asset_stream_tests.exe
             build/Release/darkz_arm_jit_tests.exe
             build/Release/darkz_import_dispatch_tests.exe
+            build/Release/darkz_vita_runtime_loader_tests.exe
+            build/Release/darkz_vita_elf_probe.exe
+            build/Release/darkz_vita_module_probe.exe
+            build/Release/darkz_mk9_boot_probe.exe
           if-no-files-found: error
