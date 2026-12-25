@@ -110,7 +110,7 @@ bool RelocateOne(std::uint32_t code, std::uint32_t place,
         const auto immediate = static_cast<std::uint16_t>(
             code == R_ARM_THM_MOVW_ABS_NC ? target & 0xFFFFu : target >> 16);
         const auto patched_first = static_cast<std::uint16_t>(
-            (first & ~0x040Fu) | (immediate & 0x000Fu) | ((immediate & 0x0800u) >> 1));
+            (first & ~0x040Fu) | ((immediate >> 12) & 0x000Fu) | ((immediate & 0x0800u) >> 1));
         const auto patched_second = static_cast<std::uint16_t>(
             (second & ~0x70FFu) | ((immediate & 0x0700u) << 4) | (immediate & 0x00FFu));
         if (!memory.Write16(place, patched_first) || !memory.Write16(place + 2, patched_second)) {
