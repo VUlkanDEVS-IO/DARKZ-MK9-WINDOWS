@@ -4,8 +4,11 @@
 #include <algorithm>
 #include <array>
 #include <bit>
+#include <bcrypt.h>
 #include <limits>
 #include <string>
+#include <vector>
+#include <iostream>
 #include <thread>
 
 namespace darkz::graphics {
@@ -25,7 +28,100 @@ struct GxpProgramView {
     std::uint32_t flags{};
     std::uint32_t parameter_count{};
     std::uint32_t parameter_table{};
+    std::uint32_t primary_program{};
+    std::uint32_t primary_program_size{};
+    std::uint32_t secondary_program{};
+    std::uint32_t secondary_program_size{};
 };
+
+std::string ToHex(const std::array<UCHAR, 32>& digest) {
+    constexpr char Hex[] = "0123456789abcdef";
+    std::string result;
+    result.reserve(64);
+    for (const auto byte : digest) {
+        result.push_back(Hex[(byte >> 4u) & 0x0Fu]);
+        result.push_back(Hex[byte & 0x0Fu]);
+    }
+    return result;
+}
+
+bool Sha256(const std::uint8_t* bytes, std::size_t size, std::string& output) {
+    output.clear();
+    if (!bytes || size == 0 || size > std::numeric_limits<ULONG>::max()) return false;
+
+    BCRYPT_ALG_HANDLE algorithm = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    DWORD object_size = 0;
+    DWORD returned = 0;
+    NTSTATUS status = BCryptOpenAlgorithmProvider(
+        &algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, 0);
+    if (status < 0) return false;
+
+    status = BCryptGetProperty(algorithm, BCRYPT_OBJECT_LENGTH,
+        reinterpret_cast<PUCHAR>(&object_size), sizeof(object_size), &returned, 0);
+    if (status < 0 || object_size == 0) {
+        BCryptCloseAlgorithmProvider(algorithm, 0);
+        return false;
+    }
+
+    std::vector<UCHAR> object(object_size);
+    std::array<UCHAR, 32> digest{};
+    status = BCryptCreateHash(algorithm, &hash, object.data(), object_size,
+                              nullptr, 0, 0);
+    if (status >= 0) {
+        status = BCryptHashData(hash,
+            const_cast<PUCHAR>(reinterpret_cast<const UCHAR*>(bytes)),
+            static_cast<ULONG>(size), 0);
+    }
+    if (status >= 0)
+        status = BCryptFinishHash(hash, digest.data(),
+                                  static_cast<ULONG>(digest.size()), 0);
+
+    if (hash) BCryptDestroyHash(hash);
+    BCryptCloseAlgorithmProvider(algorithm, 0);
+    if (status < 0) return false;
+    output = ToHex(digest);
+    return true;
+}
+
+bool HashGuestRange(cpu::GuestMemory& memory, std::uint32_t address,
+                    std::uint32_t size, std::string& output) {
+    output.clear();
+    if (size == 0 || !memory.IsMapped(address, size)) return false;
+    std::vector<std::uint8_t> bytes(size);
+    for (std::uint32_t i = 0; i < size; ++i)
+        bytes[i] = memory.Read8(address + i);
+    return Sha256(bytes.data(), bytes.size(), output);
+}
+
+bool HashGuestProgram(cpu::GuestMemory& memory, const GxpProgramView& program,
+                      std::vector<std::string>& hashes) {
+    hashes.clear();
+    std::string hash;
+    if (HashGuestRange(memory, program.base, program.size, hash))
+        hashes.push_back(std::move(hash));
+    if (program.primary_program_size != 0 &&
+        HashGuestRange(memory, program.primary_program,
+                       program.primary_program_size, hash))
+        hashes.push_back(std::move(hash));
+    if (program.secondary_program_size != 0 &&
+        HashGuestRange(memory, program.secondary_program,
+                       program.secondary_program_size, hash))
+        hashes.push_back(std::move(hash));
+    if (program.primary_program_size != 0 &&
+        program.secondary_program_size != 0) {
+        std::vector<std::uint8_t> code;
+        code.reserve(static_cast<std::size_t>(program.primary_program_size) +
+                     program.secondary_program_size);
+        for (std::uint32_t i = 0; i < program.primary_program_size; ++i)
+            code.push_back(memory.Read8(program.primary_program + i));
+        for (std::uint32_t i = 0; i < program.secondary_program_size; ++i)
+            code.push_back(memory.Read8(program.secondary_program + i));
+        if (Sha256(code.data(), code.size(), hash))
+            hashes.push_back(std::move(hash));
+    }
+    return !hashes.empty();
+}
 
 bool ReadGuestString(cpu::GuestMemory& memory, std::uint32_t address,
                      std::string& value, std::size_t maximum = 1024) {
@@ -67,7 +163,39 @@ bool ReadGxpProgram(cpu::GuestMemory& memory, std::uint32_t address,
             return false;
         table = static_cast<std::uint32_t>(target);
     }
-    view = {address, size, memory.Read32(address + 20), count, table};
+    constexpr std::uint32_t MaximumProgramBytes = 0x1000000u;
+    const auto primary_count = memory.Read32(address + 60u);
+    const auto primary_relative = static_cast<std::int32_t>(memory.Read32(address + 64u));
+    const auto primary_start = static_cast<std::int64_t>(address) + 64 + primary_relative;
+    const auto primary_bytes = static_cast<std::uint64_t>(primary_count) * 8u;
+    if (primary_count > (MaximumProgramBytes / 8u) ||
+        primary_start < address ||
+        static_cast<std::uint64_t>(primary_start) + primary_bytes >
+            static_cast<std::uint64_t>(address) + size ||
+        primary_start > std::numeric_limits<std::uint32_t>::max() ||
+        (primary_bytes != 0 &&
+         !memory.IsMapped(static_cast<std::uint32_t>(primary_start),
+                          static_cast<std::size_t>(primary_bytes))))
+        return false;
+
+    const auto secondary_relative = static_cast<std::int32_t>(memory.Read32(address + 72u));
+    const auto secondary_end_relative = static_cast<std::int32_t>(memory.Read32(address + 76u));
+    const auto secondary_start = static_cast<std::int64_t>(address) + 72 + secondary_relative;
+    const auto secondary_end = static_cast<std::int64_t>(address) + 76 + secondary_end_relative;
+    if (secondary_start < address || secondary_end < secondary_start ||
+        secondary_end > static_cast<std::int64_t>(address) + size ||
+        secondary_start > std::numeric_limits<std::uint32_t>::max() ||
+        secondary_end - secondary_start > MaximumProgramBytes ||
+        (secondary_end > secondary_start &&
+         !memory.IsMapped(static_cast<std::uint32_t>(secondary_start),
+                          static_cast<std::size_t>(secondary_end - secondary_start))))
+        return false;
+
+    view = {address, size, memory.Read32(address + 20), count, table,
+            static_cast<std::uint32_t>(primary_start),
+            static_cast<std::uint32_t>(primary_bytes),
+            static_cast<std::uint32_t>(secondary_start),
+            static_cast<std::uint32_t>(secondary_end - secondary_start)};
     return true;
 }
 
@@ -92,6 +220,12 @@ bool ReadGxpParameter(cpu::GuestMemory& memory, const GxpProgramView& program,
 
 VitaGxmRuntime::VitaGxmRuntime(cpu::GuestMemory& memory) : memory_(memory) {}
 VitaGxmRuntime::~VitaGxmRuntime() { Shutdown(); }
+
+bool VitaGxmRuntime::LoadShaderDatabase(const std::filesystem::path& index_file,
+                                        std::string& error) {
+    shader_lookup_failures_ = 0;
+    return shader_database_.Load(index_file, error);
+}
 
 LRESULT CALLBACK VitaGxmRuntime::WindowProc(HWND hwnd, UINT message,
                                              WPARAM wparam, LPARAM lparam) {
@@ -882,8 +1016,34 @@ bool VitaGxmRuntime::Register(cpu::ImportDispatcher& dispatcher) {
         }
         const auto handle = AllocateGuestObject(0x47525052u);
         if (handle == 0) { r[0] = ErrorOutOfMemory; return; }
-        registered_programs_.emplace(handle, RegisteredProgram{
-            handle, r[0], r[1], view.flags & 1u});
+
+        RegisteredProgram registered{handle, r[0], r[1], view.flags & 1u};
+        const auto stage = (view.flags & 1u) != 0 ? "fragment" : "vertex";
+        std::vector<std::string> candidate_hashes;
+        if (shader_database_.ProgramCount() != 0 &&
+            HashGuestProgram(m, view, candidate_hashes)) {
+            for (const auto& candidate : candidate_hashes) {
+                const auto* shader = shader_database_.Find(candidate, stage);
+                if (!shader) continue;
+                std::string source, shader_error;
+                if (!shader_database_.ReadShader(candidate, stage, source, shader_error))
+                    continue;
+                registered.normalized_shader_hash = shader->hash;
+                registered.shader_source = std::move(source);
+                std::cout << "[GXM-SHADER] matched " << stage << " "
+                          << shader->hash << " source_bytes="
+                          << registered.shader_source.size() << "\\n";
+                break;
+            }
+            if (registered.normalized_shader_hash.empty() &&
+                shader_lookup_failures_ < 32u) {
+                ++shader_lookup_failures_;
+                std::cout << "[GXM-SHADER] no catalogue match stage=" << stage
+                          << " gxp=0x" << std::hex << r[1] << std::dec << "\\n";
+            }
+        }
+
+        registered_programs_.emplace(handle, std::move(registered));
         if (!m.Write32(r[2], handle)) {
             registered_programs_.erase(handle); m.UnmapRegion(handle);
             r[0] = ErrorInvalidPointer; return;
