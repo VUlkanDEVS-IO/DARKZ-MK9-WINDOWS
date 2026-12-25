@@ -19,13 +19,13 @@ struct VitaLoadedSegment {
     std::uint32_t flags{};
 };
 
-struct VitaLoadResult {
+struct VitaExportedVariable {\n    std::uint32_t library_nid{};\n    std::uint32_t variable_nid{};\n    std::uint32_t guest_address{};\n};\n\nstruct VitaLoadResult {
     bool loaded{};
     bool can_start{};
     std::string error;
     std::uint32_t image_base{};
     std::uint32_t module_info_va{};
-    std::uint32_t module_start_va{};
+    std::uint32_t module_start_va{};\n    std::string module_name;\n    std::vector<VitaExportedVariable> exported_variables;
     std::uint32_t entry_field{};
     std::size_t relocation_count{};
     std::size_t patched_function_imports{};
@@ -36,7 +36,7 @@ struct VitaLoadResult {
 struct VitaLoadOptions {
     // ET_SCE_EXEC is fixed-address by default. A non-zero bias is useful for
     // controlled tests or a future ET_SCE_RELEXEC loader.
-    std::uint32_t load_bias{};
+    std::int64_t load_bias{};
     bool patch_audited_function_imports{true};
     bool resolve_audited_variable_imports{true};
     std::function<std::optional<std::uint32_t>(std::uint32_t library_nid,
