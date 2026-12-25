@@ -1,3269 +1,4349 @@
 {
+  "file": "C:\\Users\\User\\Downloads\\darkz_mk9_audit\\mortal-kombat-nextos\\data\\eboot.bin",
+  "file_size": 14340714,
+  "elf_type": "0xFE00",
+  "machine": 40,
+  "entry": "0x00C1DAB8",
   "module": "MK9Game_Retail",
+  "module_type": 6,
   "module_info_file_offset": "0xC1EAB8",
+  "module_info_va": "0x81C1DAB8",
   "module_nid": "AB5E7564",
+  "export_range_file": [
+    "0xC1EB14",
+    "0xC1EB34"
+  ],
+  "import_range_file": [
+    "0xC1EB34",
+    "0xC1F424"
+  ],
+  "libraries": 44,
+  "function_imports": 563,
+  "variable_imports": 10,
   "imports": [
     {
       "library": "SceRtcUser",
       "library_nid": "6704D3C6",
+      "descriptor_file_offset": "0xC1EB34",
+      "function_count": 8,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0572EDDC",
+          "stub_va": "0x81C1C8E8",
+          "stub_file_offset": "0xC1D8E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1282C436",
+          "stub_va": "0x81C1C8F8",
+          "stub_file_offset": "0xC1D8F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "23F79274",
+          "stub_va": "0x81C1B788",
+          "stub_file_offset": "0xC1C788",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "2F3531EB",
+          "stub_va": "0x81C1C908",
+          "stub_file_offset": "0xC1D908",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "70FDE8F1",
+          "stub_va": "0x81C1D9D8",
+          "stub_file_offset": "0xC1E9D8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "811313B3",
+          "stub_va": "0x81C1C918",
+          "stub_file_offset": "0xC1D918",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8DE6FEB7",
+          "stub_va": "0x81C1D9E8",
+          "stub_file_offset": "0xC1E9E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F2B238E2",
+          "stub_va": "0x81C1D9F8",
+          "stub_file_offset": "0xC1E9F8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 8,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EB34"
+      "variables": []
     },
     {
       "library": "SceFiber",
       "library_nid": "F88DAA70",
+      "descriptor_file_offset": "0xC1EB68",
+      "function_count": 4,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "3B42921F",
+          "stub_va": "0x81C1B798",
+          "stub_file_offset": "0xC1C798",
           "name": "sceFiberReturnToThread",
           "source": "db/360/SceFiber.yml",
           "aliases": []
         },
         {
           "nid": "7DF23243",
+          "stub_va": "0x81C1B7A8",
+          "stub_file_offset": "0xC1C7A8",
           "name": "sceFiberRun",
           "source": "db/360/SceFiber.yml",
           "aliases": []
         },
         {
           "nid": "E160F844",
+          "stub_va": "0x81C1B7B8",
+          "stub_file_offset": "0xC1C7B8",
           "name": "sceFiberFinalize",
           "source": "db/360/SceFiber.yml",
           "aliases": []
         },
         {
           "nid": "F24A298C",
+          "stub_va": "0x81C1B7C8",
+          "stub_file_offset": "0xC1C7C8",
           "name": "_sceFiberInitializeImpl",
           "source": "db/360/SceFiber.yml",
           "aliases": []
         }
       ],
-      "function_count": 4,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EB68"
+      "variables": []
     },
     {
       "library": "SceNpBasic",
       "library_nid": "605BA760",
+      "descriptor_file_offset": "0xC1EB9C",
+      "function_count": 10,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "050AE072",
+          "stub_va": "0x81C1B7D8",
+          "stub_file_offset": "0xC1C7D8",
           "name": "sceNpBasicUnregisterHandler",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "20146AEC",
+          "stub_va": "0x81C1B7E8",
+          "stub_file_offset": "0xC1C7E8",
           "name": "sceNpBasicCheckCallback",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "26E6E048",
+          "stub_va": "0x81C1B7F8",
+          "stub_file_offset": "0xC1C7F8",
           "name": "sceNpBasicRegisterHandler",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "389BCB3B",
+          "stub_va": "0x81C1B808",
+          "stub_file_offset": "0xC1C808",
           "name": "sceNpBasicTerm",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "3B0A7F47",
+          "stub_va": "0x81C1B818",
+          "stub_file_offset": "0xC1C818",
           "name": "sceNpBasicRecordPlaySessionLog",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "51D75562",
+          "stub_va": "0x81C1B828",
+          "stub_file_offset": "0xC1C828",
           "name": "sceNpBasicSetInGamePresence",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "7A5020A5",
+          "stub_va": "0x81C1B838",
+          "stub_file_offset": "0xC1C838",
           "name": "sceNpBasicSendInGameDataMessage",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "DF41F308",
+          "stub_va": "0x81C1B848",
+          "stub_file_offset": "0xC1C848",
           "name": "sceNpBasicGetFriendListEntryCount",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "EFB91A99",
+          "stub_va": "0x81C1B858",
+          "stub_file_offset": "0xC1C858",
           "name": "sceNpBasicInit",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         },
         {
           "nid": "FF07E787",
+          "stub_va": "0x81C1B868",
+          "stub_file_offset": "0xC1C868",
           "name": "sceNpBasicGetFriendListEntries",
           "source": "db/360/SceNpBasic.yml",
           "aliases": []
         }
       ],
-      "function_count": 10,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EB9C"
+      "variables": []
     },
     {
       "library": "SceNetCtl",
       "library_nid": "C6083AE1",
+      "descriptor_file_offset": "0xC1EBD0",
+      "function_count": 14,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0961A561",
+          "stub_va": "0x81C1B878",
+          "stub_file_offset": "0xC1C878",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "495CA1DB",
+          "stub_va": "0x81C1B888",
+          "stub_file_offset": "0xC1C888",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6B20EC02",
+          "stub_va": "0x81C1B898",
+          "stub_file_offset": "0xC1C898",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6D26AC68",
+          "stub_va": "0x81C1B8A8",
+          "stub_file_offset": "0xC1C8A8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7118C99D",
+          "stub_va": "0x81C1B8B8",
+          "stub_file_offset": "0xC1C8B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7AE0ED19",
+          "stub_va": "0x81C1B8C8",
+          "stub_file_offset": "0xC1C8C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A4471E10",
+          "stub_va": "0x81C1B8D8",
+          "stub_file_offset": "0xC1C8D8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B26D07F3",
+          "stub_va": "0x81C1B8E8",
+          "stub_file_offset": "0xC1C8E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "CD188648",
+          "stub_va": "0x81C1B8F8",
+          "stub_file_offset": "0xC1C8F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D0C3BF3F",
+          "stub_va": "0x81C1B908",
+          "stub_file_offset": "0xC1C908",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "DFFC3ED4",
+          "stub_va": "0x81C1B918",
+          "stub_file_offset": "0xC1C918",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EAEE6185",
+          "stub_va": "0x81C1B928",
+          "stub_file_offset": "0xC1C928",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "ED43B79A",
+          "stub_va": "0x81C1B938",
+          "stub_file_offset": "0xC1C938",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FFA9D594",
+          "stub_va": "0x81C1B948",
+          "stub_file_offset": "0xC1C948",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 14,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EBD0"
+      "variables": []
     },
     {
       "library": "SceSsl",
       "library_nid": "CAF5F2E9",
+      "descriptor_file_offset": "0xC1EC04",
+      "function_count": 2,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "03CE6E3A",
+          "stub_va": "0x81C1B958",
+          "stub_file_offset": "0xC1C958",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3C733316",
+          "stub_va": "0x81C1B968",
+          "stub_file_offset": "0xC1C968",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 2,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EC04"
+      "variables": []
     },
     {
       "library": "SceHttp",
       "library_nid": "E8F15CDE",
+      "descriptor_file_offset": "0xC1EC38",
+      "function_count": 2,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "214926D9",
+          "stub_va": "0x81C1B978",
+          "stub_file_offset": "0xC1C978",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C9076666",
+          "stub_va": "0x81C1B988",
+          "stub_file_offset": "0xC1C988",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 2,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EC38"
+      "variables": []
     },
     {
       "library": "SceCommonDialog",
       "library_nid": "E537816C",
+      "descriptor_file_offset": "0xC1EC6C",
+      "function_count": 31,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "1FD5D373",
+          "stub_va": "0x81C1B998",
+          "stub_file_offset": "0xC1C998",
           "name": "sceNpFriendListDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "2192A10A",
+          "stub_va": "0x81C1B9A8",
+          "stub_file_offset": "0xC1C9A8",
           "name": "sceSaveDataDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "2A0D060F",
+          "stub_va": "0x81C1B9B8",
+          "stub_file_offset": "0xC1C9B8",
           "name": "sceNpMessageDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "2D8EDF09",
+          "stub_va": "0x81C1B9C8",
+          "stub_file_offset": "0xC1C9C8",
           "name": "sceNetCheckDialogAbort",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "4107019E",
+          "stub_va": "0x81C1B9D8",
+          "stub_file_offset": "0xC1C9D8",
           "name": "sceMsgDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "4535A358",
+          "stub_va": "0x81C1B9E8",
+          "stub_file_offset": "0xC1C9E8",
           "name": "sceNpMessageDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "47AB6D04",
+          "stub_va": "0x81C1B9F8",
+          "stub_file_offset": "0xC1C9F8",
           "name": "sceNpMessageDialogAbort",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "4A880C6A",
+          "stub_va": "0x81C1BA08",
+          "stub_file_offset": "0xC1CA08",
           "name": "sceNpFriendListDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "58FA2062",
+          "stub_va": "0x81C1BA18",
+          "stub_file_offset": "0xC1CA18",
           "name": "sceNpFriendListDialogAbort",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "6C49924B",
+          "stub_va": "0x81C1BA28",
+          "stub_file_offset": "0xC1CA28",
           "name": "sceSaveDataDialogFinish",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "6E258046",
+          "stub_va": "0x81C1BA38",
+          "stub_file_offset": "0xC1CA38",
           "name": "sceSaveDataDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "755FF270",
+          "stub_va": "0x81C1BA48",
+          "stub_file_offset": "0xC1CA48",
           "name": "sceMsgDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "7AB50F63",
+          "stub_va": "0x81C1BA58",
+          "stub_file_offset": "0xC1CA58",
           "name": "sceNpMessageDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "7EC95C61",
+          "stub_va": "0x81C1BA68",
+          "stub_file_offset": "0xC1CA68",
           "name": "sceNpMessageDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "8027292A",
+          "stub_va": "0x81C1BA78",
+          "stub_file_offset": "0xC1CA78",
           "name": "sceNetCheckDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "81ACF695",
+          "stub_va": "0x81C1BA88",
+          "stub_file_offset": "0xC1CA88",
           "name": "sceMsgDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "8BE51C15",
+          "stub_va": "0x81C1BA98",
+          "stub_file_offset": "0xC1CA98",
           "name": "sceNetCheckDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "90530F2F",
+          "stub_va": "0x81C1BAA8",
+          "stub_file_offset": "0xC1CAA8",
           "name": "sceCommonDialogUpdate",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "93FCFEC6",
+          "stub_va": "0x81C1BAB8",
+          "stub_file_offset": "0xC1CAB8",
           "name": "sceNpFriendListDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "9E2C02C9",
+          "stub_va": "0x81C1C9A8",
+          "stub_file_offset": "0xC1D9A8",
           "name": "sceNpTrophySetupDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "A38A4A0D",
+          "stub_va": "0x81C1BAC8",
+          "stub_file_offset": "0xC1CAC8",
           "name": "sceNetCheckDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "A81082DD",
+          "stub_va": "0x81C1C9B8",
+          "stub_file_offset": "0xC1D9B8",
           "name": "sceNpTrophySetupDialogTerm",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "B05FCE9E",
+          "stub_va": "0x81C1BAD8",
+          "stub_file_offset": "0xC1CAD8",
           "name": "sceNetCheckDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "B2FF576E",
+          "stub_va": "0x81C1BAE8",
+          "stub_file_offset": "0xC1CAE8",
           "name": "sceSaveDataDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "BA0542CA",
+          "stub_va": "0x81C1BAF8",
+          "stub_file_offset": "0xC1CAF8",
           "name": "sceSaveDataDialogGetSubStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "BB3BFC89",
+          "stub_va": "0x81C1BB08",
+          "stub_file_offset": "0xC1CB08",
           "name": "sceMsgDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "BECD35C8",
+          "stub_va": "0x81C1BB18",
+          "stub_file_offset": "0xC1CB18",
           "name": "sceCommonDialogSetConfigParam",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "BF5248FA",
+          "stub_va": "0x81C1BB28",
+          "stub_file_offset": "0xC1CB28",
           "name": "sceSaveDataDialogInit",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "C3A59547",
+          "stub_va": "0x81C1C9C8",
+          "stub_file_offset": "0xC1D9C8",
           "name": "sceNpTrophySetupDialogGetStatus",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "D29FE607",
+          "stub_va": "0x81C1BB38",
+          "stub_file_offset": "0xC1CB38",
           "name": "sceNpFriendListDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         },
         {
           "nid": "E37069D5",
+          "stub_va": "0x81C1C9D8",
+          "stub_file_offset": "0xC1D9D8",
           "name": "sceNpTrophySetupDialogGetResult",
           "source": "db/360/SceCommonDialog.yml",
           "aliases": []
         }
       ],
-      "function_count": 31,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EC6C"
+      "variables": []
     },
     {
       "library": "SceVoice",
       "library_nid": "CE56E214",
+      "descriptor_file_offset": "0xC1ECA0",
+      "function_count": 11,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "09E4D18C",
+          "stub_va": "0x81C1BB48",
+          "stub_file_offset": "0xC1CB48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "0A22EC0E",
+          "stub_va": "0x81C1BB58",
+          "stub_file_offset": "0xC1CB58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5933CCFB",
+          "stub_va": "0x81C1BB68",
+          "stub_file_offset": "0xC1CB68",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5F0260F4",
+          "stub_va": "0x81C1BB78",
+          "stub_file_offset": "0xC1CB78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "698BDAAE",
+          "stub_va": "0x81C1BB88",
+          "stub_file_offset": "0xC1CB88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "805CC20F",
+          "stub_va": "0x81C1BB98",
+          "stub_file_offset": "0xC1CB98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AC98853E",
+          "stub_va": "0x81C1BBA8",
+          "stub_file_offset": "0xC1CBA8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AE46564D",
+          "stub_va": "0x81C1BBB8",
+          "stub_file_offset": "0xC1CBB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B2ED725B",
+          "stub_va": "0x81C1BBC8",
+          "stub_file_offset": "0xC1CBC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C3868DF6",
+          "stub_va": "0x81C1BBD8",
+          "stub_file_offset": "0xC1CBD8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FA4E57B1",
+          "stub_va": "0x81C1BBE8",
+          "stub_file_offset": "0xC1CBE8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 11,
-      "variable_count": 0,
-      "table_file_offset": "0xC1ECA0"
+      "variables": []
     },
     {
       "library": "SceSysmodule",
       "library_nid": "03FCF19D",
+      "descriptor_file_offset": "0xC1ECD4",
+      "function_count": 3,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "31D87805",
+          "stub_va": "0x81C1BBF8",
+          "stub_file_offset": "0xC1CBF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "53099B7A",
+          "stub_va": "0x81C1BC08",
+          "stub_file_offset": "0xC1CC08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "79A0160A",
+          "stub_va": "0x81C1BC18",
+          "stub_file_offset": "0xC1CC18",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 3,
-      "variable_count": 0,
-      "table_file_offset": "0xC1ECD4"
+      "variables": []
     },
     {
       "library": "SceNpMessage",
       "library_nid": "8134120B",
+      "descriptor_file_offset": "0xC1ED08",
+      "function_count": 5,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "1DBD26D2",
+          "stub_va": "0x81C1BC28",
+          "stub_file_offset": "0xC1CC28",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "258DA4AC",
+          "stub_va": "0x81C1BC38",
+          "stub_file_offset": "0xC1CC38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "380230A1",
+          "stub_va": "0x81C1BC48",
+          "stub_file_offset": "0xC1CC48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7E697F98",
+          "stub_va": "0x81C1BC58",
+          "stub_file_offset": "0xC1CC58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F533A73A",
+          "stub_va": "0x81C1BC68",
+          "stub_file_offset": "0xC1CC68",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 5,
-      "variable_count": 0,
-      "table_file_offset": "0xC1ED08"
+      "variables": []
     },
     {
       "library": "SceAppMgrUser",
       "library_nid": "A6605D6F",
+      "descriptor_file_offset": "0xC1ED3C",
+      "function_count": 2,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "10B5765F",
+          "stub_va": "0x81C1BC78",
+          "stub_file_offset": "0xC1CC78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5E86319A",
+          "stub_va": "0x81C1BC88",
+          "stub_file_offset": "0xC1CC88",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 2,
-      "variable_count": 0,
-      "table_file_offset": "0xC1ED3C"
+      "variables": []
     },
     {
       "library": "SceAppMgr",
       "library_nid": "8AF17416",
+      "descriptor_file_offset": "0xC1ED70",
+      "function_count": 2,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "AFCEAB96",
+          "stub_va": "0x81C1BC98",
+          "stub_file_offset": "0xC1CC98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F3717E37",
+          "stub_va": "0x81C1BCA8",
+          "stub_file_offset": "0xC1CCA8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 2,
-      "variable_count": 0,
-      "table_file_offset": "0xC1ED70"
+      "variables": []
     },
     {
       "library": "SceNpTus",
       "library_nid": "AE84BDEA",
+      "descriptor_file_offset": "0xC1EDA4",
+      "function_count": 8,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "7EDC33B3",
+          "stub_va": "0x81C1BCB8",
+          "stub_file_offset": "0xC1CCB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "99DC7420",
+          "stub_va": "0x81C1BCC8",
+          "stub_file_offset": "0xC1CCC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B2141F8D",
+          "stub_va": "0x81C1BCD8",
+          "stub_file_offset": "0xC1CCD8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B46B5D7F",
+          "stub_va": "0x81C1BCE8",
+          "stub_file_offset": "0xC1CCE8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C003C588",
+          "stub_va": "0x81C1BCF8",
+          "stub_file_offset": "0xC1CCF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D53D3692",
+          "stub_va": "0x81C1BD08",
+          "stub_file_offset": "0xC1CD08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EA588F23",
+          "stub_va": "0x81C1BD18",
+          "stub_file_offset": "0xC1CD18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F1D9529E",
+          "stub_va": "0x81C1BD28",
+          "stub_file_offset": "0xC1CD28",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 8,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EDA4"
+      "variables": []
     },
     {
       "library": "SceAppUtil",
       "library_nid": "48E01D74",
+      "descriptor_file_offset": "0xC1EDD8",
+      "function_count": 8,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "5DFB9CA0",
+          "stub_va": "0x81C1BD38",
+          "stub_file_offset": "0xC1CD38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "607647BA",
+          "stub_va": "0x81C1C9E8",
+          "stub_file_offset": "0xC1D9E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6E6AA267",
+          "stub_va": "0x81C1BD48",
+          "stub_file_offset": "0xC1CD48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "98630136",
+          "stub_va": "0x81C1C9F8",
+          "stub_file_offset": "0xC1D9F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A2496814",
+          "stub_va": "0x81C1BD58",
+          "stub_file_offset": "0xC1CD58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D1C6AB8E",
+          "stub_va": "0x81C1CA08",
+          "stub_file_offset": "0xC1DA08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "DAFFE671",
+          "stub_va": "0x81C1BD68",
+          "stub_file_offset": "0xC1CD68",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EE0DBED9",
+          "stub_va": "0x81C1BD78",
+          "stub_file_offset": "0xC1CD78",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 8,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EDD8"
+      "variables": []
     },
     {
       "library": "SceAudio",
       "library_nid": "438BB957",
+      "descriptor_file_offset": "0xC1EE0C",
+      "function_count": 5,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "02DB3F5F",
+          "stub_va": "0x81C1BD88",
+          "stub_file_offset": "0xC1CD88",
           "name": "sceAudioOutOutput",
           "source": "db/360/SceAudio.yml",
           "aliases": []
         },
         {
           "nid": "12FB1767",
+          "stub_va": "0x81C1BD98",
+          "stub_file_offset": "0xC1CD98",
           "name": "sceAudioOutGetAdopt",
           "source": "db/360/SceAudio.yml",
           "aliases": []
         },
         {
           "nid": "5BC341E4",
+          "stub_va": "0x81C1BDA8",
+          "stub_file_offset": "0xC1CDA8",
           "name": "sceAudioOutOpenPort",
           "source": "db/360/SceAudio.yml",
           "aliases": []
         },
         {
           "nid": "64167F11",
+          "stub_va": "0x81C1BDB8",
+          "stub_file_offset": "0xC1CDB8",
           "name": "sceAudioOutSetVolume",
           "source": "db/360/SceAudio.yml",
           "aliases": []
         },
         {
           "nid": "69E2E6B5",
+          "stub_va": "0x81C1BDC8",
+          "stub_file_offset": "0xC1CDC8",
           "name": "sceAudioOutReleasePort",
           "source": "db/360/SceAudio.yml",
           "aliases": []
         }
       ],
-      "function_count": 5,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EE0C"
+      "variables": []
     },
     {
       "library": "SceAudioIn",
       "library_nid": "F8DC61A3",
+      "descriptor_file_offset": "0xC1EE40",
+      "function_count": 1,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "2F940377",
+          "stub_va": "0x81C1BDD8",
+          "stub_file_offset": "0xC1CDD8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 1,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EE40"
+      "variables": []
     },
     {
       "library": "SceVideodecUser",
       "library_nid": "163C3727",
+      "descriptor_file_offset": "0xC1EE74",
+      "function_count": 9,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "230A78FF",
+          "stub_va": "0x81C1BDE8",
+          "stub_file_offset": "0xC1CDE8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "25F31020",
+          "stub_va": "0x81C1BDF8",
+          "stub_file_offset": "0xC1CDF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3A5F4924",
+          "stub_va": "0x81C1BE08",
+          "stub_file_offset": "0xC1CE08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6731BB2D",
+          "stub_va": "0x81C1BE18",
+          "stub_file_offset": "0xC1CE18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8A0E359E",
+          "stub_va": "0x81C1BE28",
+          "stub_file_offset": "0xC1CE28",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9648D853",
+          "stub_va": "0x81C1BE38",
+          "stub_file_offset": "0xC1CE38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "97E95EDB",
+          "stub_va": "0x81C1BE48",
+          "stub_file_offset": "0xC1CE48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D6190A06",
+          "stub_va": "0x81C1BE58",
+          "stub_file_offset": "0xC1CE58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E82BB69B",
+          "stub_va": "0x81C1BE68",
+          "stub_file_offset": "0xC1CE68",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 9,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EE74"
+      "variables": []
     },
     {
       "library": "SceAudiodecUser",
       "library_nid": "2AA62046",
+      "descriptor_file_offset": "0xC1EEA8",
+      "function_count": 11,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "445C2CEF",
+          "stub_va": "0x81C1CA18",
+          "stub_file_offset": "0xC1DA18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "45719B9D",
+          "stub_va": "0x81C1CA28",
+          "stub_file_offset": "0xC1DA28",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "4DFD3AAA",
+          "stub_va": "0x81C1CA38",
+          "stub_file_offset": "0xC1DA38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "56085DFB",
+          "stub_va": "0x81C1BE78",
+          "stub_file_offset": "0xC1CE78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8018AA9B",
+          "stub_va": "0x81C1CA48",
+          "stub_file_offset": "0xC1DA48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "883B0CF5",
+          "stub_va": "0x81C1CA58",
+          "stub_file_offset": "0xC1DA58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "CCDABA04",
+          "stub_va": "0x81C1BE88",
+          "stub_file_offset": "0xC1CE88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "DB712ABC",
+          "stub_va": "0x81C1BE98",
+          "stub_file_offset": "0xC1CE98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E4EA05BB",
+          "stub_va": "0x81C1BEA8",
+          "stub_file_offset": "0xC1CEA8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E7A24E16",
+          "stub_va": "0x81C1CA68",
+          "stub_file_offset": "0xC1DA68",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F72F9B64",
+          "stub_va": "0x81C1CA78",
+          "stub_file_offset": "0xC1DA78",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 11,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EEA8"
+      "variables": []
     },
     {
       "library": "SceCodecEngineUser",
       "library_nid": "469AB062",
+      "descriptor_file_offset": "0xC1EEDC",
+      "function_count": 4,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "1A3A53E5",
+          "stub_va": "0x81C1BEB8",
+          "stub_file_offset": "0xC1CEB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6A31831D",
+          "stub_va": "0x81C1BEC8",
+          "stub_file_offset": "0xC1CEC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "95EA3B3E",
+          "stub_va": "0x81C1BED8",
+          "stub_file_offset": "0xC1CED8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F0B4C892",
+          "stub_va": "0x81C1BEE8",
+          "stub_file_offset": "0xC1CEE8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 4,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EEDC"
+      "variables": []
     },
     {
       "library": "SceMp4",
       "library_nid": "8FEACABD",
+      "descriptor_file_offset": "0xC1EF10",
+      "function_count": 19,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "05474AF0",
+          "stub_va": "0x81C1BEF8",
+          "stub_file_offset": "0xC1CEF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "20A01112",
+          "stub_va": "0x81C1BF08",
+          "stub_file_offset": "0xC1CF08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "30E49E4D",
+          "stub_va": "0x81C1BF18",
+          "stub_file_offset": "0xC1CF18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "32A15788",
+          "stub_va": "0x81C1BF28",
+          "stub_file_offset": "0xC1CF28",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "40351E1A",
+          "stub_va": "0x81C1BF38",
+          "stub_file_offset": "0xC1CF38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "40C64DC0",
+          "stub_va": "0x81C1BF48",
+          "stub_file_offset": "0xC1CF48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "609E57AD",
+          "stub_va": "0x81C1BF58",
+          "stub_file_offset": "0xC1CF58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6B69F900",
+          "stub_va": "0x81C1BF68",
+          "stub_file_offset": "0xC1CF68",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7B4832FE",
+          "stub_va": "0x81C1BF78",
+          "stub_file_offset": "0xC1CF78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8BE0E3D3",
+          "stub_va": "0x81C1BF88",
+          "stub_file_offset": "0xC1CF88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "920623C8",
+          "stub_va": "0x81C1BF98",
+          "stub_file_offset": "0xC1CF98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "94E1305D",
+          "stub_va": "0x81C1BFA8",
+          "stub_file_offset": "0xC1CFA8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "96676BA0",
+          "stub_va": "0x81C1BFB8",
+          "stub_file_offset": "0xC1CFB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A7C09746",
+          "stub_va": "0x81C1BFC8",
+          "stub_file_offset": "0xC1CFC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A870587F",
+          "stub_va": "0x81C1BFD8",
+          "stub_file_offset": "0xC1CFD8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "CB91CEBC",
+          "stub_va": "0x81C1BFE8",
+          "stub_file_offset": "0xC1CFE8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D092A066",
+          "stub_va": "0x81C1BFF8",
+          "stub_file_offset": "0xC1CFF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D2871F1C",
+          "stub_va": "0x81C1C008",
+          "stub_file_offset": "0xC1D008",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EFE299C9",
+          "stub_va": "0x81C1C018",
+          "stub_file_offset": "0xC1D018",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 19,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EF10"
+      "variables": []
     },
     {
       "library": "SceDisplayUser",
       "library_nid": "4FAACD11",
+      "descriptor_file_offset": "0xC1EF44",
+      "function_count": 1,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "7A410B64",
+          "stub_va": "0x81C1C028",
+          "stub_file_offset": "0xC1D028",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 1,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EF44"
+      "variables": []
     },
     {
       "library": "SceDisplay",
       "library_nid": "5ED8F994",
+      "descriptor_file_offset": "0xC1EF78",
+      "function_count": 3,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "5795E898",
+          "stub_va": "0x81C1C038",
+          "stub_file_offset": "0xC1D038",
           "name": "sceDisplayWaitVblankStart",
           "source": "db/360/SceDisplay.yml",
           "aliases": []
         },
         {
           "nid": "9423560C",
+          "stub_va": "0x81C1C048",
+          "stub_file_offset": "0xC1D048",
           "name": "sceDisplayWaitSetFrameBuf",
           "source": "db/360/SceDisplay.yml",
           "aliases": []
         },
         {
           "nid": "B6FDE0BA",
+          "stub_va": "0x81C1C058",
+          "stub_file_offset": "0xC1D058",
           "name": "sceDisplayGetVcount",
           "source": "db/360/SceDisplay.yml",
           "aliases": []
         }
       ],
-      "function_count": 3,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EF78"
+      "variables": []
     },
     {
       "library": "SceFios2",
       "library_nid": "3AD4D630",
+      "descriptor_file_offset": "0xC1EFAC",
+      "function_count": 23,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "1E962F57",
+          "stub_va": "0x81C1C068",
+          "stub_file_offset": "0xC1D068",
           "name": "sceFiosFHPwriteSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "1F3CC428",
+          "stub_va": "0x81C1C078",
+          "stub_file_offset": "0xC1D078",
           "name": "sceFiosDHCloseSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "233B070C",
+          "stub_va": "0x81C1C088",
+          "stub_file_offset": "0xC1D088",
           "name": "sceFiosFileExistsSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "2904B539",
+          "stub_va": "0x81C1C098",
+          "stub_file_offset": "0xC1D098",
           "name": "sceFiosTerminate",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "34BC3713",
+          "stub_va": "0x81C1C0A8",
+          "stub_file_offset": "0xC1D0A8",
           "name": "sceFiosDHOpenSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "45182328",
+          "stub_va": "0x81C1C0B8",
+          "stub_file_offset": "0xC1D0B8",
           "name": "sceFiosFHCloseSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "510953DC",
+          "stub_va": "0x81C1C0C8",
+          "stub_file_offset": "0xC1D0C8",
           "name": "sceFiosSuspend",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "5C593C1E",
+          "stub_va": "0x81C1C0D8",
+          "stub_file_offset": "0xC1D0D8",
           "name": "sceFiosDateGetCurrent",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "5CFF6EA0",
+          "stub_va": "0x81C1C0E8",
+          "stub_file_offset": "0xC1D0E8",
           "name": "sceFiosDateToComponents",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "726E01BE",
+          "stub_va": "0x81C1C0F8",
+          "stub_file_offset": "0xC1D0F8",
           "name": "sceFiosDirectoryExistsSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "774C2C05",
+          "stub_va": "0x81C1C108",
+          "stub_file_offset": "0xC1D108",
           "name": "sceFiosInitialize",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "789215C3",
+          "stub_va": "0x81C1C118",
+          "stub_file_offset": "0xC1D118",
           "name": "sceFiosFileGetSizeSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "AAC54B44",
+          "stub_va": "0x81C1C128",
+          "stub_file_offset": "0xC1D128",
           "name": "sceFiosDeleteSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "ACBAF3E0",
+          "stub_va": "0x81C1C138",
+          "stub_file_offset": "0xC1D138",
           "name": "sceFiosStatSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "B7E79CAD",
+          "stub_va": "0x81C1C148",
+          "stub_file_offset": "0xC1D148",
           "name": "sceFiosDHReadSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "BF2D3CC1",
+          "stub_va": "0x81C1C158",
+          "stub_file_offset": "0xC1D158",
           "name": "sceFiosResume",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "C3E7C3DB",
+          "stub_va": "0x81C1C168",
+          "stub_file_offset": "0xC1D168",
           "name": "sceFiosFHOpenSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "E037B076",
+          "stub_va": "0x81C1C178",
+          "stub_file_offset": "0xC1D178",
           "name": "sceFiosDirectoryCreateSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "E2805059",
+          "stub_va": "0x81C1C188",
+          "stub_file_offset": "0xC1D188",
           "name": "sceFiosFHPreadSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "E485F35E",
+          "stub_va": "0x81C1C198",
+          "stub_file_offset": "0xC1D198",
           "name": "sceFiosFHSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "E4EA92FA",
+          "stub_va": "0x81C1C1A8",
+          "stub_file_offset": "0xC1D1A8",
           "name": "sceFiosOpDelete",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "E6A66C70",
+          "stub_va": "0x81C1C1B8",
+          "stub_file_offset": "0xC1D1B8",
           "name": "sceFiosOpSyncWait",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         },
         {
           "nid": "F8BEAC88",
+          "stub_va": "0x81C1C1C8",
+          "stub_file_offset": "0xC1D1C8",
           "name": "sceFiosFHStatSync",
           "source": "db/360/SceLibFios2.yml",
           "aliases": []
         }
       ],
-      "function_count": 23,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EFAC"
+      "variables": []
     },
     {
       "library": "SceGxm",
       "library_nid": "F76B66BD",
+      "descriptor_file_offset": "0xC1EFE0",
+      "function_count": 78,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "008402C6",
+          "stub_va": "0x81C1C1D8",
+          "stub_file_offset": "0xC1D1D8",
           "name": "sceGxmMapFragmentUsseMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "04BB3C59",
+          "stub_va": "0x81C1C1E8",
+          "stub_file_offset": "0xC1D1E8",
           "name": "sceGxmProgramGetType",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "05032658",
+          "stub_va": "0x81C1C1F8",
+          "stub_file_offset": "0xC1D1F8",
           "name": "sceGxmShaderPatcherCreate",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "06FF9151",
+          "stub_va": "0x81C1C208",
+          "stub_file_offset": "0xC1D208",
           "name": "sceGxmProgramGetParameter",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "0733D8AE",
+          "stub_va": "0x81C1C218",
+          "stub_file_offset": "0xC1D218",
           "name": "sceGxmFinish",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "099134F5",
+          "stub_va": "0x81C1C228",
+          "stub_file_offset": "0xC1D228",
           "name": "sceGxmUnmapVertexUsseMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "0B94C50A",
+          "stub_va": "0x81C1C238",
+          "stub_file_offset": "0xC1D238",
           "name": "sceGxmDestroyRenderTarget",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "14BD831F",
+          "stub_va": "0x81C1C248",
+          "stub_file_offset": "0xC1D248",
           "name": "sceGxmSetFrontDepthFunc",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "1CA9FE0B",
+          "stub_va": "0x81C1C258",
+          "stub_file_offset": "0xC1D258",
           "name": "sceGxmTextureSetMipFilter",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "207AF96B",
+          "stub_va": "0x81C1C268",
+          "stub_file_offset": "0xC1D268",
           "name": "sceGxmCreateRenderTarget",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "277794C4",
+          "stub_va": "0x81C1C278",
+          "stub_file_offset": "0xC1D278",
           "name": "sceGxmProgramFindParameterByName",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "29C34DF5",
+          "stub_va": "0x81C1C288",
+          "stub_file_offset": "0xC1D288",
           "name": "sceGxmSetFragmentTexture",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "2B528462",
+          "stub_va": "0x81C1C298",
+          "stub_file_offset": "0xC1D298",
           "name": "sceGxmShaderPatcherRegisterProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "2C5550F0",
+          "stub_va": "0x81C1C2A8",
+          "stub_file_offset": "0xC1D2A8",
           "name": "sceGxmShaderPatcherGetFragmentProgramRefCount",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "31FF8ABD",
+          "stub_va": "0x81C1C2B8",
+          "stub_file_offset": "0xC1D2B8",
           "name": "sceGxmSetVertexProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "3D25FCE9",
+          "stub_va": "0x81C1C2C8",
+          "stub_file_offset": "0xC1D2C8",
           "name": "sceGxmPadHeartbeat",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "3EB3380B",
+          "stub_va": "0x81C1C2D8",
+          "stub_file_offset": "0xC1D2D8",
           "name": "sceGxmSetViewport",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "416764E3",
+          "stub_va": "0x81C1C2E8",
+          "stub_file_offset": "0xC1D2E8",
           "name": "sceGxmTextureSetMinFilter",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "4811AECB",
+          "stub_va": "0x81C1C2F8",
+          "stub_file_offset": "0xC1D2F8",
           "name": "sceGxmTextureInitLinear",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "49553737",
+          "stub_va": "0x81C1C308",
+          "stub_file_offset": "0xC1D308",
           "name": "sceGxmRenderTargetGetDriverMemBlock",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "4ED2E49D",
+          "stub_va": "0x81C1C318",
+          "stub_file_offset": "0xC1D318",
           "name": "sceGxmShaderPatcherCreateFragmentProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "5341BD46",
+          "stub_va": "0x81C1C328",
+          "stub_file_offset": "0xC1D328",
           "name": "sceGxmTextureGetData",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "575958A8",
+          "stub_va": "0x81C1C338",
+          "stub_file_offset": "0xC1D338",
           "name": "sceGxmSetFrontFragmentProgramEnable",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "5C79D59A",
+          "stub_va": "0x81C1C348",
+          "stub_file_offset": "0xC1D348",
           "name": "sceGxmProgramParameterGetResourceIndex",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "65DD0C84",
+          "stub_va": "0x81C1C358",
+          "stub_file_offset": "0xC1D358",
           "name": "sceGxmSetUniformDataF",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "6679BEF0",
+          "stub_va": "0x81C1C368",
+          "stub_file_offset": "0xC1D368",
           "name": "sceGxmTextureInitLinearStrided",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "6A6013E1",
+          "stub_va": "0x81C1C378",
+          "stub_file_offset": "0xC1D378",
           "name": "sceGxmSyncObjectCreate",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "70C86868",
+          "stub_va": "0x81C1C388",
+          "stub_file_offset": "0xC1D388",
           "name": "sceGxmSetRegionClip",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "7B1FABB6",
+          "stub_va": "0x81C1C398",
+          "stub_file_offset": "0xC1D398",
           "name": "sceGxmReserveFragmentDefaultUniformBuffer",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "7FFFDD7A",
+          "stub_va": "0x81C1C3A8",
+          "stub_file_offset": "0xC1D3A8",
           "name": "_sceGxmProgramFindParameterBySemantic",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "80CCEDBB",
+          "stub_va": "0x81C1C3B8",
+          "stub_file_offset": "0xC1D3B8",
           "name": "sceGxmUnmapFragmentUsseMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "828C68E8",
+          "stub_va": "0x81C1C3C8",
+          "stub_file_offset": "0xC1D3C8",
           "name": "sceGxmUnmapMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "8699ECF4",
+          "stub_va": "0x81C1C3D8",
+          "stub_file_offset": "0xC1D3D8",
           "name": "sceGxmTextureSetUAddrModeSafe",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "8734FF4E",
+          "stub_va": "0x81C1C3E8",
+          "stub_file_offset": "0xC1D3E8",
           "name": "sceGxmBeginScene",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "889AE88C",
+          "stub_va": "0x81C1C3F8",
+          "stub_file_offset": "0xC1D3F8",
           "name": "sceGxmSyncObjectDestroy",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "895DF2E9",
+          "stub_va": "0x81C1C408",
+          "stub_file_offset": "0xC1D408",
           "name": "sceGxmSetVertexStream",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "8BDE825A",
+          "stub_va": "0x81C1C418",
+          "stub_file_offset": "0xC1D418",
           "name": "sceGxmGetNotificationRegion",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "8FA3F9C3",
+          "stub_va": "0x81C1C428",
+          "stub_file_offset": "0xC1D428",
           "name": "sceGxmProgramGetDefaultUniformBufferSize",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "8FA6FE44",
+          "stub_va": "0x81C1C438",
+          "stub_file_offset": "0xC1D438",
           "name": "sceGxmSetFrontStencilRef",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "97118913",
+          "stub_va": "0x81C1C448",
+          "stub_file_offset": "0xC1D448",
           "name": "sceGxmReserveVertexDefaultUniformBuffer",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "9F448E79",
+          "stub_va": "0x81C1C458",
+          "stub_file_offset": "0xC1D458",
           "name": "sceGxmNotificationWait",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "A1A16FF6",
+          "stub_va": "0x81C1C468",
+          "stub_file_offset": "0xC1D468",
           "name": "sceGxmShaderPatcherGetVertexProgramRefCount",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "A6D9F4DA",
+          "stub_va": "0x81C1C478",
+          "stub_file_offset": "0xC1D478",
           "name": "sceGxmTextureSetGammaMode",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "A949A803",
+          "stub_va": "0x81C1C488",
+          "stub_file_offset": "0xC1D488",
           "name": "sceGxmShaderPatcherGetProgramFromId",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "AAA97F81",
+          "stub_va": "0x81C1C498",
+          "stub_file_offset": "0xC1D498",
           "name": "sceGxmSetFrontDepthBias",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "AAFD61D5",
+          "stub_va": "0x81C1C4A8",
+          "stub_file_offset": "0xC1D4A8",
           "name": "_sceGxmProgramParameterGetSemantic",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "AC1FF2DA",
+          "stub_va": "0x81C1C4B8",
+          "stub_file_offset": "0xC1D4B8",
           "name": "sceGxmShaderPatcherReleaseVertexProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "AD2F48D9",
+          "stub_va": "0x81C1C4C8",
+          "stub_file_offset": "0xC1D4C8",
           "name": "sceGxmSetFragmentProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B042A4D2",
+          "stub_va": "0x81C1C4D8",
+          "stub_file_offset": "0xC1D4D8",
           "name": "sceGxmSetBackDepthFunc",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B0F1E4EC",
+          "stub_va": "0x81C1C4E8",
+          "stub_file_offset": "0xC1D4E8",
           "name": "sceGxmInitialize",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B291C959",
+          "stub_va": "0x81C1C4F8",
+          "stub_file_offset": "0xC1D4F8",
           "name": "sceGxmGetRenderTargetMemSize",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B627DE66",
+          "stub_va": "0x81C1C508",
+          "stub_file_offset": "0xC1D508",
           "name": "sceGxmTerminate",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B65EE6F7",
+          "stub_va": "0x81C1C518",
+          "stub_file_offset": "0xC1D518",
           "name": "sceGxmTextureSetLodBias",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B7BBA6D5",
+          "stub_va": "0x81C1C528",
+          "stub_file_offset": "0xC1D528",
           "name": "sceGxmShaderPatcherCreateVertexProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "B8645A9A",
+          "stub_va": "0x81C1C538",
+          "stub_file_offset": "0xC1D538",
           "name": "sceGxmSetFrontStencilFunc",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "BC059AFC",
+          "stub_va": "0x81C1C548",
+          "stub_file_offset": "0xC1D548",
           "name": "sceGxmDraw",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "BE2743D1",
+          "stub_va": "0x81C1C558",
+          "stub_file_offset": "0xC1D558",
           "name": "sceGxmShaderPatcherReleaseFragmentProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "C61E34FC",
+          "stub_va": "0x81C1C568",
+          "stub_file_offset": "0xC1D568",
           "name": "sceGxmMapMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "C68015E4",
+          "stub_va": "0x81C1C578",
+          "stub_file_offset": "0xC1D578",
           "name": "sceGxmSetVertexUniformBuffer",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "CA9D41D1",
+          "stub_va": "0x81C1C588",
+          "stub_file_offset": "0xC1D588",
           "name": "sceGxmDepthStencilSurfaceInit",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "D572D547",
+          "stub_va": "0x81C1C598",
+          "stub_file_offset": "0xC1D598",
           "name": "sceGxmTextureInitSwizzled",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "D5D5FCCD",
+          "stub_va": "0x81C1C5A8",
+          "stub_file_offset": "0xC1D5A8",
           "name": "sceGxmProgramGetParameterCount",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "E1CA72AE",
+          "stub_va": "0x81C1C5B8",
+          "stub_file_offset": "0xC1D5B8",
           "name": "sceGxmSetCullMode",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "E84CE5B4",
+          "stub_va": "0x81C1C5C8",
+          "stub_file_offset": "0xC1D5C8",
           "name": "sceGxmCreateContext",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "EAA5B100",
+          "stub_va": "0x81C1C5D8",
+          "stub_file_offset": "0xC1D5D8",
           "name": "sceGxmShaderPatcherDestroy",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "EC5C26B5",
+          "stub_va": "0x81C1C5E8",
+          "stub_file_offset": "0xC1D5E8",
           "name": "sceGxmDisplayQueueAddEntry",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "ED0F6E25",
+          "stub_va": "0x81C1C5F8",
+          "stub_file_offset": "0xC1D5F8",
           "name": "sceGxmColorSurfaceInit",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "ED8B6C69",
+          "stub_va": "0x81C1C608",
+          "stub_file_offset": "0xC1D608",
           "name": "sceGxmProgramCheck",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "F103AF8A",
+          "stub_va": "0x81C1C618",
+          "stub_file_offset": "0xC1D618",
           "name": "sceGxmShaderPatcherUnregisterProgram",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "F32CBF34",
+          "stub_va": "0x81C1C628",
+          "stub_file_offset": "0xC1D628",
           "name": "sceGxmSetFrontDepthWriteEnable",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "F5C89643",
+          "stub_va": "0x81C1C638",
+          "stub_file_offset": "0xC1D638",
           "name": "sceGxmColorSurfaceSetGammaMode",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "F65D4917",
+          "stub_va": "0x81C1C648",
+          "stub_file_offset": "0xC1D648",
           "name": "sceGxmTextureGetType",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FA22F6CC",
+          "stub_va": "0x81C1C658",
+          "stub_file_offset": "0xC1D658",
           "name": "sceGxmTextureSetVAddrModeSafe",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FA437510",
+          "stub_va": "0x81C1C668",
+          "stub_file_offset": "0xC1D668",
           "name": "sceGxmMapVertexUsseMemory",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FA695FD7",
+          "stub_va": "0x81C1C678",
+          "stub_file_offset": "0xC1D678",
           "name": "sceGxmTextureSetMagFilter",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FC943596",
+          "stub_va": "0x81C1C688",
+          "stub_file_offset": "0xC1D688",
           "name": "sceGxmTextureSetFormat",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FD93209D",
+          "stub_va": "0x81C1C698",
+          "stub_file_offset": "0xC1D698",
           "name": "sceGxmSetFrontPolygonMode",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         },
         {
           "nid": "FE300E2F",
+          "stub_va": "0x81C1C6A8",
+          "stub_file_offset": "0xC1D6A8",
           "name": "sceGxmEndScene",
           "source": "db/360/SceGxm.yml",
           "aliases": []
         }
       ],
-      "function_count": 78,
-      "variable_count": 0,
-      "table_file_offset": "0xC1EFE0"
+      "variables": []
     },
     {
       "library": "SceNet",
       "library_nid": "6BF8B2A2",
+      "descriptor_file_offset": "0xC1F014",
+      "function_count": 38,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "023643B7",
+          "stub_va": "0x81C1CA88",
+          "stub_file_offset": "0xC1DA88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "04042925",
+          "stub_va": "0x81C1C6B8",
+          "stub_file_offset": "0xC1D6B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "0424AE26",
+          "stub_va": "0x81C1C6C8",
+          "stub_file_offset": "0xC1D6C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "065505CA",
+          "stub_va": "0x81C1C6D8",
+          "stub_file_offset": "0xC1D6D8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "06C05518",
+          "stub_va": "0x81C1C6E8",
+          "stub_file_offset": "0xC1D6E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "07845128",
+          "stub_va": "0x81C1C6F8",
+          "stub_file_offset": "0xC1D6F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "11E5B6F6",
+          "stub_va": "0x81C1CA98",
+          "stub_file_offset": "0xC1DA98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1296A94B",
+          "stub_va": "0x81C1C708",
+          "stub_file_offset": "0xC1D708",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1ADF9BB1",
+          "stub_va": "0x81C1C718",
+          "stub_file_offset": "0xC1D718",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1C66A6DB",
+          "stub_va": "0x81C1C728",
+          "stub_file_offset": "0xC1D728",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1EB11857",
+          "stub_va": "0x81C1C738",
+          "stub_file_offset": "0xC1D738",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "29822B4D",
+          "stub_va": "0x81C1C748",
+          "stub_file_offset": "0xC1D748",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "338EDC2E",
+          "stub_va": "0x81C1C758",
+          "stub_file_offset": "0xC1D758",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3559F098",
+          "stub_va": "0x81C1C768",
+          "stub_file_offset": "0xC1D768",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "38EBBD57",
+          "stub_va": "0x81C1C778",
+          "stub_file_offset": "0xC1D778",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "45CE337D",
+          "stub_va": "0x81C1C788",
+          "stub_file_offset": "0xC1D788",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "4C30B03C",
+          "stub_va": "0x81C1C798",
+          "stub_file_offset": "0xC1D798",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "4C8764AC",
+          "stub_va": "0x81C1C7A8",
+          "stub_file_offset": "0xC1D7A8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "52DB31D5",
+          "stub_va": "0x81C1C7B8",
+          "stub_file_offset": "0xC1D7B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "658B903B",
+          "stub_va": "0x81C1C7C8",
+          "stub_file_offset": "0xC1D7C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "69E50BB5",
+          "stub_va": "0x81C1D9C8",
+          "stub_file_offset": "0xC1E9C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6DA29319",
+          "stub_va": "0x81C1C7D8",
+          "stub_file_offset": "0xC1D7D8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7915CAF3",
+          "stub_va": "0x81C1C7E8",
+          "stub_file_offset": "0xC1D7E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7A8DA094",
+          "stub_va": "0x81C1C7F8",
+          "stub_file_offset": "0xC1D7F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "82DDCF63",
+          "stub_va": "0x81C1C808",
+          "stub_file_offset": "0xC1D808",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "98839B74",
+          "stub_va": "0x81C1C818",
+          "stub_file_offset": "0xC1D818",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9FA3207B",
+          "stub_va": "0x81C1C828",
+          "stub_file_offset": "0xC1D828",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AFF9FA4D",
+          "stub_va": "0x81C1C838",
+          "stub_file_offset": "0xC1D838",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B226138B",
+          "stub_va": "0x81C1C848",
+          "stub_file_offset": "0xC1D848",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "BA652062",
+          "stub_va": "0x81C1C858",
+          "stub_file_offset": "0xC1D858",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D2EAA645",
+          "stub_va": "0x81C1C868",
+          "stub_file_offset": "0xC1D868",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D5EEB048",
+          "stub_va": "0x81C1C878",
+          "stub_file_offset": "0xC1D878",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E37F34AA",
+          "stub_va": "0x81C1C888",
+          "stub_file_offset": "0xC1D888",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E3DD8CD9",
+          "stub_va": "0x81C1C898",
+          "stub_file_offset": "0xC1D898",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EA3CC286",
+          "stub_va": "0x81C1C8A8",
+          "stub_file_offset": "0xC1D8A8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "EB03E265",
+          "stub_va": "0x81C1C8B8",
+          "stub_file_offset": "0xC1D8B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F084FCE3",
+          "stub_va": "0x81C1C8C8",
+          "stub_file_offset": "0xC1D8C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F9D102AE",
+          "stub_va": "0x81C1C8D8",
+          "stub_file_offset": "0xC1D8D8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 38,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F014"
+      "variables": []
     },
     {
       "library": "SceCtrl",
       "library_nid": "D197E3C7",
+      "descriptor_file_offset": "0xC1F048",
+      "function_count": 2,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "A497B150",
+          "stub_va": "0x81C1C928",
+          "stub_file_offset": "0xC1D928",
           "name": "sceCtrlSetSamplingMode",
           "source": "db/360/SceCtrl.yml",
           "aliases": []
         },
         {
           "nid": "A9C3CED6",
+          "stub_va": "0x81C1C938",
+          "stub_file_offset": "0xC1D938",
           "name": "sceCtrlPeekBufferPositive",
           "source": "db/360/SceCtrl.yml",
           "aliases": []
         }
       ],
-      "function_count": 2,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F048"
+      "variables": []
     },
     {
       "library": "SceJpegUser",
       "library_nid": "880BF710",
+      "descriptor_file_offset": "0xC1F07C",
+      "function_count": 6,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "2A769BD8",
+          "stub_va": "0x81C1C948",
+          "stub_file_offset": "0xC1D948",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "353BA9B0",
+          "stub_va": "0x81C1C958",
+          "stub_file_offset": "0xC1D958",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6263AEC2",
+          "stub_va": "0x81C1C968",
+          "stub_file_offset": "0xC1D968",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "62842598",
+          "stub_va": "0x81C1C978",
+          "stub_file_offset": "0xC1D978",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "B030773B",
+          "stub_va": "0x81C1C988",
+          "stub_file_offset": "0xC1D988",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C2380E3A",
+          "stub_va": "0x81C1C998",
+          "stub_file_offset": "0xC1D998",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 6,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F07C"
+      "variables": []
     },
     {
       "library": "SceNgs",
       "library_nid": "B01598D9",
+      "descriptor_file_offset": "0xC1F0B0",
+      "function_count": 25,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0A92E4EC",
+          "stub_va": "0x81C1CAA8",
+          "stub_file_offset": "0xC1DAA8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "0D5399CF",
+          "stub_va": "0x81C1CAB8",
+          "stub_file_offset": "0xC1DAB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "0E291AAD",
+          "stub_va": "0x81C1CAC8",
+          "stub_file_offset": "0xC1DAC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3D46D8A7",
+          "stub_va": "0x81C1CAD8",
+          "stub_file_offset": "0xC1DAD8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "477318C0",
+          "stub_va": "0x81C1CAE8",
+          "stub_file_offset": "0xC1DAE8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "4A25BEBC",
+          "stub_va": "0x81C1CAF8",
+          "stub_file_offset": "0xC1DAF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "54CFB981",
+          "stub_va": "0x81C1CB08",
+          "stub_file_offset": "0xC1DB08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5551410D",
+          "stub_va": "0x81C1CB18",
+          "stub_file_offset": "0xC1DB18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "64D80013",
+          "stub_va": "0x81C1CB28",
+          "stub_file_offset": "0xC1DB28",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "684F080C",
+          "stub_va": "0x81C1CB38",
+          "stub_file_offset": "0xC1DB38",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6CE8B36F",
+          "stub_va": "0x81C1CB48",
+          "stub_file_offset": "0xC1DB48",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "79A121D1",
+          "stub_va": "0x81C1CB58",
+          "stub_file_offset": "0xC1DB58",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9AB87E71",
+          "stub_va": "0x81C1CB68",
+          "stub_file_offset": "0xC1DB68",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9DCF50F5",
+          "stub_va": "0x81C1CB78",
+          "stub_file_offset": "0xC1DB78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A0F5402D",
+          "stub_va": "0x81C1CB88",
+          "stub_file_offset": "0xC1DB88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AB6BEF8F",
+          "stub_va": "0x81C1CB98",
+          "stub_file_offset": "0xC1DB98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C9B8C0B4",
+          "stub_va": "0x81C1CBA8",
+          "stub_file_offset": "0xC1DBA8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D0C9AE5A",
+          "stub_va": "0x81C1CBB8",
+          "stub_file_offset": "0xC1DBB8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D668B49C",
+          "stub_va": "0x81C1CBC8",
+          "stub_file_offset": "0xC1DBC8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "D7786E99",
+          "stub_va": "0x81C1CBD8",
+          "stub_file_offset": "0xC1DBD8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "DD5CA10B",
+          "stub_va": "0x81C1CBE8",
+          "stub_file_offset": "0xC1DBE8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "ED14CF4A",
+          "stub_va": "0x81C1CBF8",
+          "stub_file_offset": "0xC1DBF8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FA0A0F34",
+          "stub_va": "0x81C1CC08",
+          "stub_file_offset": "0xC1DC08",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FB8174B1",
+          "stub_va": "0x81C1CC18",
+          "stub_file_offset": "0xC1DC18",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FE1A98E9",
+          "stub_va": "0x81C1CC28",
+          "stub_file_offset": "0xC1DC28",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 25,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F0B0"
+      "variables": []
     },
     {
       "library": "SceLibc",
       "library_nid": "BE43BB07",
+      "descriptor_file_offset": "0xC1F0E4",
+      "function_count": 71,
+      "variable_count": 6,
       "functions": [
         {
           "nid": "006B54BA",
+          "stub_va": "0x81C1CC38",
+          "stub_file_offset": "0xC1DC38",
           "name": "realloc",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "0289B8B3",
+          "stub_va": "0x81C1CC48",
+          "stub_file_offset": "0xC1DC48",
           "name": "strtok",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "0D5200CB",
+          "stub_va": "0x81C1CC58",
+          "stub_file_offset": "0xC1DC58",
           "name": "strstr",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "0E29D27A",
+          "stub_va": "0x81C1CC68",
+          "stub_file_offset": "0xC1DC68",
           "name": "strcspn",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "1434FA46",
+          "stub_va": "0x81C1CC78",
+          "stub_file_offset": "0xC1DC78",
           "name": "strcat",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "181827ED",
+          "stub_va": "0x81C1CC88",
+          "stub_file_offset": "0xC1DC88",
           "name": "strtol",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "184C4B07",
+          "stub_va": "0x81C1CC98",
+          "stub_file_offset": "0xC1DC98",
           "name": "strcasecmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "1B58FA3B",
+          "stub_va": "0x81C1CCA8",
+          "stub_file_offset": "0xC1DCA8",
           "name": "strcmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "1EA1CA8D",
+          "stub_va": "0x81C1DA08",
+          "stub_file_offset": "0xC1EA08",
           "name": "ctime",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "20FE0FFF",
+          "stub_va": "0x81C1D648",
+          "stub_file_offset": "0xC1E648",
           "name": "abort",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "322243A8",
+          "stub_va": "0x81C1CCB8",
+          "stub_file_offset": "0xC1DCB8",
           "name": "_WStod",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "33B83B70",
+          "stub_va": "0x81C1CCC8",
+          "stub_file_offset": "0xC1DCC8",
           "name": "__cxa_atexit",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "3AAD41B0",
+          "stub_va": "0x81C1CCD8",
+          "stub_file_offset": "0xC1DCD8",
           "name": "srand",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "40293B75",
+          "stub_va": "0x81C1CCE8",
+          "stub_file_offset": "0xC1DCE8",
           "name": "remove",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "41C2AF95",
+          "stub_va": "0x81C1CCF8",
+          "stub_file_offset": "0xC1DCF8",
           "name": "ftell",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "4203B663",
+          "stub_va": "0x81C1CD08",
+          "stub_file_offset": "0xC1DD08",
           "name": "strspn",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "4ED1056F",
+          "stub_va": "0x81C1CD18",
+          "stub_file_offset": "0xC1DD18",
           "name": "__cxa_guard_release",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "572DAB57",
+          "stub_va": "0x81C1CD28",
+          "stub_file_offset": "0xC1DD28",
           "name": "vswprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "5AAD2996",
+          "stub_va": "0x81C1CD38",
+          "stub_file_offset": "0xC1DD38",
           "name": "fflush",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "5B9BB802",
+          "stub_va": "0x81C1CD48",
+          "stub_file_offset": "0xC1DD48",
           "name": "free",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "5BE328EE",
+          "stub_va": "0x81C1CD58",
+          "stub_file_offset": "0xC1DD58",
           "name": "wcsstr",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "62E9B2D5",
+          "stub_va": "0x81C1CD68",
+          "stub_file_offset": "0xC1DD68",
           "name": "wcsncpy",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6794B3C6",
+          "stub_va": "0x81C1CD78",
+          "stub_file_offset": "0xC1DD78",
           "name": "_Stoull",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6CA5BAB9",
+          "stub_va": "0x81C1CD88",
+          "stub_file_offset": "0xC1DD88",
           "name": "rewind",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6DC1F0D8",
+          "stub_va": "0x81C1CD98",
+          "stub_file_offset": "0xC1DD98",
           "name": "memset",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6FE983A3",
+          "stub_va": "0x81C1CDA8",
+          "stub_file_offset": "0xC1DDA8",
           "name": "rename",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "7205BFDB",
+          "stub_va": "0x81C1CDB8",
+          "stub_file_offset": "0xC1DDB8",
           "name": "memcpy",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "7449B359",
+          "stub_va": "0x81C1CDC8",
+          "stub_file_offset": "0xC1DDC8",
           "name": "sprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "7747F6D7",
+          "stub_va": "0x81C1CDD8",
+          "stub_file_offset": "0xC1DDD8",
           "name": "memcmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "775A0CB2",
+          "stub_va": "0x81C1CDE8",
+          "stub_file_offset": "0xC1DDE8",
           "name": "malloc",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "802FDDF9",
+          "stub_va": "0x81C1CDF8",
+          "stub_file_offset": "0xC1DDF8",
           "name": "vsprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "826BBBAF",
+          "stub_va": "0x81C1CE08",
+          "stub_file_offset": "0xC1DE08",
           "name": "exit",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "85B924B7",
+          "stub_va": "0x81C1CE18",
+          "stub_file_offset": "0xC1DE18",
           "name": "strcpy",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "8AAADD56",
+          "stub_va": "0x81C1CE28",
+          "stub_file_offset": "0xC1DE28",
           "name": "wcscpy",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "8AECC873",
+          "stub_va": "0x81C1CE38",
+          "stub_file_offset": "0xC1DE38",
           "name": "strlen",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "8BCDCC4E",
+          "stub_va": "0x81C1CE48",
+          "stub_file_offset": "0xC1DE48",
           "name": "fwrite",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "8E5A06C5",
+          "stub_va": "0x81C1CE58",
+          "stub_file_offset": "0xC1DE58",
           "name": "abs",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "9A004680",
+          "stub_va": "0x81C1CE68",
+          "stub_file_offset": "0xC1DE68",
           "name": "printf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "9D885076",
+          "stub_va": "0x81C1CE78",
+          "stub_file_offset": "0xC1DE78",
           "name": "_Towctrans",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "9E248B76",
+          "stub_va": "0x81C1CE88",
+          "stub_file_offset": "0xC1DE88",
           "name": "_sceLibcErrnoLoc",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "9F87712D",
+          "stub_va": "0x81C1CE98",
+          "stub_file_offset": "0xC1DE98",
           "name": "strncpy",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "A1BFF606",
+          "stub_va": "0x81C1CEA8",
+          "stub_file_offset": "0xC1DEA8",
           "name": "snprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "A778A14B",
+          "stub_va": "0x81C1CEB8",
+          "stub_file_offset": "0xC1DEB8",
           "name": "wcslen",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "A7CBE4A6",
+          "stub_va": "0x81C1CEC8",
+          "stub_file_offset": "0xC1DEC8",
           "name": "qsort",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "A9363E6B",
+          "stub_va": "0x81C1DA18",
+          "stub_file_offset": "0xC1EA18",
           "name": "memalign",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "AF1CA2F1",
+          "stub_va": "0x81C1CED8",
+          "stub_file_offset": "0xC1DED8",
           "name": "strncasecmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "AF5C218D",
+          "stub_va": "0x81C1CEE8",
+          "stub_file_offset": "0xC1DEE8",
           "name": "memmove",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "B31C73A9",
+          "stub_va": "0x81C1CEF8",
+          "stub_file_offset": "0xC1DEF8",
           "name": "fread",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "B9336E16",
+          "stub_va": "0x81C1CF08",
+          "stub_file_offset": "0xC1DF08",
           "name": "strchr",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "BA14322F",
+          "stub_va": "0x81C1CF18",
+          "stub_file_offset": "0xC1DF18",
           "name": "fgets",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "BF94193B",
+          "stub_va": "0x81C1CF28",
+          "stub_file_offset": "0xC1DF28",
           "name": "_Stod",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "BFE02B3A",
+          "stub_va": "0x81C1CF38",
+          "stub_file_offset": "0xC1DF38",
           "name": "__cxa_set_dso_handle_main",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "C0883865",
+          "stub_va": "0x81C1CF48",
+          "stub_file_offset": "0xC1DF48",
           "name": "rand",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "C3A7CDE1",
+          "stub_va": "0x81C1CF58",
+          "stub_file_offset": "0xC1DF58",
           "name": "fseek",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "C8FF13E5",
+          "stub_va": "0x81C1CF68",
+          "stub_file_offset": "0xC1DF68",
           "name": "fputs",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "CEFDD143",
+          "stub_va": "0x81C1CF78",
+          "stub_file_offset": "0xC1DF78",
           "name": "strrchr",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D0310E31",
+          "stub_va": "0x81C1CF88",
+          "stub_file_offset": "0xC1DF88",
           "name": "__cxa_guard_acquire",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D1A2DFC3",
+          "stub_va": "0x81C1DA28",
+          "stub_file_offset": "0xC1EA28",
           "name": "mktime",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "DAE8D60F",
+          "stub_va": "0x81C1DA38",
+          "stub_file_offset": "0xC1EA38",
           "name": "time",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "DF806521",
+          "stub_va": "0x81C1CF98",
+          "stub_file_offset": "0xC1DF98",
           "name": "wcsrchr",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "E0C79764",
+          "stub_va": "0x81C1CFA8",
+          "stub_file_offset": "0xC1DFA8",
           "name": "fprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "E4299DCB",
+          "stub_va": "0x81C1CFB8",
+          "stub_file_offset": "0xC1DFB8",
           "name": "strncmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "E71C5CDE",
+          "stub_va": "0x81C1CFC8",
+          "stub_file_offset": "0xC1DFC8",
           "name": "_Stoul",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "EC585241",
+          "stub_va": "0x81C1CFD8",
+          "stub_file_offset": "0xC1DFD8",
           "name": "sscanf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "EC97321C",
+          "stub_va": "0x81C1CFE8",
+          "stub_file_offset": "0xC1DFE8",
           "name": "fclose",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "EDC939E1",
+          "stub_va": "0x81C1CFF8",
+          "stub_file_offset": "0xC1DFF8",
           "name": "__aeabi_atexit",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "F283CFE3",
+          "stub_va": "0x81C1DA48",
+          "stub_file_offset": "0xC1EA48",
           "name": "gmtime",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "F42128B9",
+          "stub_va": "0x81C1D008",
+          "stub_file_offset": "0xC1E008",
           "name": "wcscmp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "FE83F2E4",
+          "stub_va": "0x81C1D018",
+          "stub_file_offset": "0xC1E018",
           "name": "vsnprintf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "FF6F77C7",
+          "stub_va": "0x81C1D028",
+          "stub_file_offset": "0xC1E028",
           "name": "strdup",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "FFFBE239",
+          "stub_va": "0x81C1D038",
+          "stub_file_offset": "0xC1E038",
           "name": "fopen",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         }
       ],
-      "function_count": 71,
-      "variable_count": 6,
-      "table_file_offset": "0xC1F0E4"
+      "variables": [
+        {
+          "nid": "36878958",
+          "entry_va": "0x81C1FB94"
+        },
+        {
+          "nid": "3CE6109D",
+          "entry_va": "0x81C1F858"
+        },
+        {
+          "nid": "5D8C1282",
+          "entry_va": "0x81C1FB4C"
+        },
+        {
+          "nid": "66B7406C",
+          "entry_va": "0x81C1FB80"
+        },
+        {
+          "nid": "D662E07C",
+          "entry_va": "0x81C20A28"
+        },
+        {
+          "nid": "DDF9BB09",
+          "entry_va": "0x81C20B10"
+        }
+      ]
     },
     {
       "library": "SceLibm",
       "library_nid": "CDAE3C7D",
+      "descriptor_file_offset": "0xC1F118",
+      "function_count": 29,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0056061B",
+          "stub_va": "0x81C1D048",
+          "stub_file_offset": "0xC1E048",
           "name": "ldexp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "0A6879AC",
+          "stub_va": "0x81C1D058",
+          "stub_file_offset": "0xC1E058",
           "name": "frexpf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "1CD8F88E",
+          "stub_va": "0x81C1D068",
+          "stub_file_offset": "0xC1E068",
           "name": "fmodf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "22BB8237",
+          "stub_va": "0x81C1D078",
+          "stub_file_offset": "0xC1E078",
           "name": "floor",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "27EAB8C1",
+          "stub_va": "0x81C1D088",
+          "stub_file_offset": "0xC1E088",
           "name": "acosf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "3A3E5424",
+          "stub_va": "0x81C1D098",
+          "stub_file_offset": "0xC1E098",
           "name": "asinf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "4016B2E6",
+          "stub_va": "0x81C1D0A8",
+          "stub_file_offset": "0xC1E0A8",
           "name": "asin",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "4A496BC0",
+          "stub_va": "0x81C1D0B8",
+          "stub_file_offset": "0xC1E0B8",
           "name": "_FSin",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "4E09DD53",
+          "stub_va": "0x81C1D0C8",
+          "stub_file_offset": "0xC1E0C8",
           "name": "atan2f",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "516D9970",
+          "stub_va": "0x81C1D0D8",
+          "stub_file_offset": "0xC1E0D8",
           "name": "atan",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "56473BC7",
+          "stub_va": "0x81C1D0E8",
+          "stub_file_offset": "0xC1E0E8",
           "name": "expf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "5BAE40B0",
+          "stub_va": "0x81C1D0F8",
+          "stub_file_offset": "0xC1E0F8",
           "name": "tan",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "63F05BD6",
+          "stub_va": "0x81C1D108",
+          "stub_file_offset": "0xC1E108",
           "name": "ceil",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "640DB443",
+          "stub_va": "0x81C1D118",
+          "stub_file_offset": "0xC1E118",
           "name": "pow",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "67E99979",
+          "stub_va": "0x81C1D128",
+          "stub_file_offset": "0xC1E128",
           "name": "_Log",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6BBFEC89",
+          "stub_va": "0x81C1D138",
+          "stub_file_offset": "0xC1E138",
           "name": "ceilf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "6DEA815A",
+          "stub_va": "0x81C1D148",
+          "stub_file_offset": "0xC1E148",
           "name": "powf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "75348906",
+          "stub_va": "0x81C1D158",
+          "stub_file_offset": "0xC1E158",
           "name": "fabsf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "798587E4",
+          "stub_va": "0x81C1D168",
+          "stub_file_offset": "0xC1E168",
           "name": "fmod",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "A98E941B",
+          "stub_va": "0x81C1D178",
+          "stub_file_offset": "0xC1E178",
           "name": "tanf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "BA3F6937",
+          "stub_va": "0x81C1D188",
+          "stub_file_offset": "0xC1E188",
           "name": "sqrtf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "C9BE3F05",
+          "stub_va": "0x81C1D198",
+          "stub_file_offset": "0xC1E198",
           "name": "atan2",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "CD7C05BD",
+          "stub_va": "0x81C1D1A8",
+          "stub_file_offset": "0xC1E1A8",
           "name": "floorf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D5BD8D5C",
+          "stub_va": "0x81C1D1B8",
+          "stub_file_offset": "0xC1E1B8",
           "name": "_FLog",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D72B5ACB",
+          "stub_va": "0x81C1D1C8",
+          "stub_file_offset": "0xC1E1C8",
           "name": "acos",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D78FC94E",
+          "stub_va": "0x81C1D1D8",
+          "stub_file_offset": "0xC1E1D8",
           "name": "atanf",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "D92A7F85",
+          "stub_va": "0x81C1D1E8",
+          "stub_file_offset": "0xC1E1E8",
           "name": "_Sin",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "DA227FCC",
+          "stub_va": "0x81C1D1F8",
+          "stub_file_offset": "0xC1E1F8",
           "name": "sqrt",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "EB027358",
+          "stub_va": "0x81C1D208",
+          "stub_file_offset": "0xC1E208",
           "name": "exp",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         }
       ],
-      "function_count": 29,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F118"
+      "variables": []
     },
     {
       "library": "SceLibstdcxx",
       "library_nid": "F7629240",
+      "descriptor_file_offset": "0xC1F14C",
+      "function_count": 3,
+      "variable_count": 4,
       "functions": [
         {
           "nid": "0AE71DC3",
+          "stub_va": "0x81C1D218",
+          "stub_file_offset": "0xC1E218",
           "name": "_ZnwjRKSt9nothrow_t",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "72293931",
+          "stub_va": "0x81C1D228",
+          "stub_file_offset": "0xC1E228",
           "name": "_ZdlPv",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         },
         {
           "nid": "F99ED5AC",
+          "stub_va": "0x81C1D238",
+          "stub_file_offset": "0xC1E238",
           "name": "_Znwj",
           "source": "db/360/SceLibc.yml",
           "aliases": []
         }
       ],
-      "function_count": 3,
-      "variable_count": 4,
-      "table_file_offset": "0xC1F14C"
+      "variables": [
+        {
+          "nid": "6BC74629",
+          "entry_va": "0x81C20C20"
+        },
+        {
+          "nid": "7321E731",
+          "entry_va": "0x81C21564"
+        },
+        {
+          "nid": "BFEF56B5",
+          "entry_va": "0x81C20B0C"
+        },
+        {
+          "nid": "F79AE8E1",
+          "entry_va": "0x81C20B34"
+        }
+      ]
     },
     {
       "library": "SceLibKernel",
       "library_nid": "CAE9ACE6",
+      "descriptor_file_offset": "0xC1F180",
+      "function_count": 42,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0C7B834B",
+          "stub_va": "0x81C1D248",
+          "stub_file_offset": "0xC1E248",
           "name": "sceKernelWaitSema",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "0FB972F9",
+          "stub_va": "0x81C1D258",
+          "stub_file_offset": "0xC1E258",
           "name": "sceKernelGetThreadId",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "120AFC8C",
+          "stub_va": "0x81C1D268",
+          "stub_file_offset": "0xC1E268",
           "name": "sceKernelUnlockLwMutex2",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "14E9DBD7",
+          "stub_va": "0x81C1D278",
+          "stub_file_offset": "0xC1E278",
           "name": "sceClibMemcpy",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "1D8D7945",
+          "stub_va": "0x81C1D288",
+          "stub_file_offset": "0xC1E288",
           "name": "sceKernelLockMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "2255B2A5",
+          "stub_va": "0x81C1D298",
+          "stub_file_offset": "0xC1E298",
           "name": "sceKernelCreateTimer",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "244E76D2",
+          "stub_va": "0x81C1D2A8",
+          "stub_file_offset": "0xC1E2A8",
           "name": "sceKernelDeleteLwMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "297AA2AE",
+          "stub_va": "0x81C1D2B8",
+          "stub_file_offset": "0xC1E2B8",
           "name": "sceKernelCreateSema_16XX",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "381DC300",
+          "stub_va": "0x81C1D2C8",
+          "stub_file_offset": "0xC1E2C8",
           "name": "sceKernelGetTimerTime",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "3B9E301A",
+          "stub_va": "0x81C1D2D8",
+          "stub_file_offset": "0xC1E2D8",
           "name": "sceClibMspaceCreate",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "3C847D57",
+          "stub_va": "0x81C1D2E8",
+          "stub_file_offset": "0xC1E2E8",
           "name": "sceClibMspaceMemalign",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "4373B548",
+          "stub_va": "0x81C1D2F8",
+          "stub_file_offset": "0xC1E2F8",
           "name": "__sce_aeabi_idiv0",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "46E7BE7B",
+          "stub_va": "0x81C1D308",
+          "stub_file_offset": "0xC1E308",
           "name": "sceKernelLockLwMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "50572FDA",
+          "stub_va": "0x81C1D318",
+          "stub_file_offset": "0xC1E318",
           "name": "sceKernelCreateCond",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "5EA3B6CE",
+          "stub_va": "0x81C1D328",
+          "stub_file_offset": "0xC1E328",
           "name": "sceClibVprintf",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "632980D7",
+          "stub_va": "0x81C1D338",
+          "stub_file_offset": "0xC1E338",
           "name": "sceClibMemset",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "6C60AC61",
+          "stub_va": "0x81C1D348",
+          "stub_file_offset": "0xC1E348",
           "name": "sceIoOpen",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "6E728AAE",
+          "stub_va": "0x81C1D358",
+          "stub_file_offset": "0xC1E358",
           "name": "sceClibStrrchr",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "83C0E2AF",
+          "stub_va": "0x81C1D368",
+          "stub_file_offset": "0xC1E368",
           "name": "sceKernelWaitEventFlag",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "8516D040",
+          "stub_va": "0x81C1D378",
+          "stub_file_offset": "0xC1E378",
           "name": "sceKernelCreateEventFlag",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "86EF7680",
+          "stub_va": "0x81C1D388",
+          "stub_file_offset": "0xC1E388",
           "name": "sceClibMspaceMalloc",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "8D9C5461",
+          "stub_va": "0x81C1D398",
+          "stub_file_offset": "0xC1E398",
           "name": "sceKernelGetThreadInfo",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "9670D39F",
+          "stub_va": "0x81C1D3A8",
+          "stub_file_offset": "0xC1E3A8",
           "name": "sceIoMkdir",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "99BA173E",
+          "stub_va": "0x81C1D3B8",
+          "stub_file_offset": "0xC1E3B8",
           "name": "sceIoLseek",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "9C56B4D1",
+          "stub_va": "0x81C1D3C8",
+          "stub_file_offset": "0xC1E3C8",
           "name": "sceClibMspaceFree",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "9C8B6624",
+          "stub_va": "0x81C1DA58",
+          "stub_file_offset": "0xC1EA58",
           "name": "sceIoDread",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "9CC2BFDF",
+          "stub_va": "0x81C1D3D8",
+          "stub_file_offset": "0xC1E3D8",
           "name": "sceClibMemcmp",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "A6A2C915",
+          "stub_va": "0x81C1D3E8",
+          "stub_file_offset": "0xC1E3E8",
           "name": "sceKernelTryLockLwMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "A9283DD0",
+          "stub_va": "0x81C1DA68",
+          "stub_file_offset": "0xC1EA68",
           "name": "sceIoDopen",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "AE1A21EC",
+          "stub_va": "0x81C1D3F8",
+          "stub_file_offset": "0xC1E3F8",
           "name": "sceClibMspaceDestroy",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "B110C123",
+          "stub_va": "0x81C1D408",
+          "stub_file_offset": "0xC1E408",
           "name": "sceKernelGetProcessTimeWide",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "B54C0BE4",
+          "stub_va": "0x81C1D418",
+          "stub_file_offset": "0xC1E418",
           "name": "sceClibStrncasecmp",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "BCA5B623",
+          "stub_va": "0x81C1D428",
+          "stub_file_offset": "0xC1E428",
           "name": "sceIoGetstat",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "C5C11EE7",
+          "stub_va": "0x81C1D438",
+          "stub_file_offset": "0xC1E438",
           "name": "sceKernelCreateThread",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "C88D44AD",
+          "stub_va": "0x81C1D448",
+          "stub_file_offset": "0xC1E448",
           "name": "sceKernelWaitCond",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "DA6EC8EF",
+          "stub_va": "0x81C1D458",
+          "stub_file_offset": "0xC1E458",
           "name": "sceKernelCreateLwMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "DDB395A9",
+          "stub_va": "0x81C1D468",
+          "stub_file_offset": "0xC1E468",
           "name": "sceKernelWaitThreadEnd",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "E9F973B1",
+          "stub_va": "0x81C1D478",
+          "stub_file_offset": "0xC1E478",
           "name": "sceKernelGetProcessTimeLow",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "ED53334A",
+          "stub_va": "0x81C1D488",
+          "stub_file_offset": "0xC1E488",
           "name": "sceKernelCreateMutex",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "F08DE149",
+          "stub_va": "0x81C1D498",
+          "stub_file_offset": "0xC1E498",
           "name": "sceKernelStartThread",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "FA26BC62",
+          "stub_va": "0x81C1D4A8",
+          "stub_file_offset": "0xC1E4A8",
           "name": "sceClibPrintf",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         },
         {
           "nid": "FB235848",
+          "stub_va": "0x81C1D4B8",
+          "stub_file_offset": "0xC1E4B8",
           "name": "__sce_aeabi_ldiv0",
           "source": "db/360/SceLibKernel.yml",
           "aliases": []
         }
       ],
-      "function_count": 42,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F180"
+      "variables": []
     },
     {
       "library": "SceIofilemgr",
       "library_nid": "F2FF276E",
+      "descriptor_file_offset": "0xC1F1B4",
+      "function_count": 5,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "34EFD876",
+          "stub_va": "0x81C1DA78",
+          "stub_file_offset": "0xC1EA78",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "422A221A",
+          "stub_va": "0x81C1DA88",
+          "stub_file_offset": "0xC1EA88",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "49252B9B",
+          "stub_va": "0x81C1DA98",
+          "stub_file_offset": "0xC1EA98",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C70B8886",
+          "stub_va": "0x81C1D4C8",
+          "stub_file_offset": "0xC1E4C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FDB32293",
+          "stub_va": "0x81C1D4D8",
+          "stub_file_offset": "0xC1E4D8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 5,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F1B4"
+      "variables": []
     },
     {
       "library": "SceProcessmgr",
       "library_nid": "2DD91812",
+      "descriptor_file_offset": "0xC1F1E8",
+      "function_count": 1,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "2252890C",
+          "stub_va": "0x81C1D4E8",
+          "stub_file_offset": "0xC1E4E8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 1,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F1E8"
+      "variables": []
     },
     {
       "library": "SceSysmem",
       "library_nid": "37FE725A",
+      "descriptor_file_offset": "0xC1F21C",
+      "function_count": 3,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "A91E15EE",
+          "stub_va": "0x81C1D4F8",
+          "stub_file_offset": "0xC1E4F8",
           "name": "sceKernelFreeMemBlock",
           "source": "db/360/SceSysmem.yml",
           "aliases": []
         },
         {
           "nid": "B8EF5818",
+          "stub_va": "0x81C1D508",
+          "stub_file_offset": "0xC1E508",
           "name": "sceKernelGetMemBlockBase",
           "source": "db/360/SceSysmem.yml",
           "aliases": []
         },
         {
           "nid": "B9D5EBDE",
+          "stub_va": "0x81C1D518",
+          "stub_file_offset": "0xC1E518",
           "name": "sceKernelAllocMemBlock",
           "source": "db/360/SceSysmem.yml",
           "aliases": []
         }
       ],
-      "function_count": 3,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F21C"
+      "variables": []
     },
     {
       "library": "SceThreadmgr",
       "library_nid": "859A24B1",
+      "descriptor_file_offset": "0xC1F250",
+      "function_count": 19,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "03E23AF6",
+          "stub_va": "0x81C1D528",
+          "stub_file_offset": "0xC1E528",
           "name": "sceKernelCloseMutex",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "0C8A38E1",
+          "stub_va": "0x81C1D538",
+          "stub_file_offset": "0xC1E538",
           "name": "sceKernelExitThread",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": [
@@ -3272,18 +4352,24 @@
         },
         {
           "nid": "1A372EC8",
+          "stub_va": "0x81C1D548",
+          "stub_file_offset": "0xC1E548",
           "name": "sceKernelUnlockMutex",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "1BBDE3D9",
+          "stub_va": "0x81C1D558",
+          "stub_file_offset": "0xC1E558",
           "name": "sceKernelDeleteThread",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "1D17DECF",
+          "stub_va": "0x81C1D568",
+          "stub_file_offset": "0xC1E568",
           "name": "sceKernelExitDeleteThread",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": [
@@ -3292,12 +4378,16 @@
         },
         {
           "nid": "48091E0C",
+          "stub_va": "0x81C1D578",
+          "stub_file_offset": "0xC1E578",
           "name": "sceKernelStartTimer",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "4B675D05",
+          "stub_va": "0x81C1D588",
+          "stub_file_offset": "0xC1E588",
           "name": "sceKernelDelayThread",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": [
@@ -3306,486 +4396,624 @@
         },
         {
           "nid": "4CB87CA7",
+          "stub_va": "0x81C1D598",
+          "stub_file_offset": "0xC1E598",
           "name": "sceKernelClearEventFlag",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "5840162C",
+          "stub_va": "0x81C1D5A8",
+          "stub_file_offset": "0xC1E5A8",
           "name": "sceKernelDeleteEventFlag",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "6ED2E2DC",
+          "stub_va": "0x81C1D5B8",
+          "stub_file_offset": "0xC1E5B8",
           "name": "sceKernelSignalCond",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "72FC1F54",
+          "stub_va": "0x81C1D5C8",
+          "stub_file_offset": "0xC1E5C8",
           "name": "sceKernelTryLockMutex",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "879E6EBD",
+          "stub_va": "0x81C1D5D8",
+          "stub_file_offset": "0xC1E5D8",
           "name": "sceKernelDeleteCond",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "B6E286E7",
+          "stub_va": "0x81C1D5E8",
+          "stub_file_offset": "0xC1E5E8",
           "name": "sceKernelOpenTimer",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "BD0139F2",
+          "stub_va": "0x81C1D5F8",
+          "stub_file_offset": "0xC1E5F8",
           "name": "sceKernelChangeThreadPriority",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "CB78710D",
+          "stub_va": "0x81C1D608",
+          "stub_file_offset": "0xC1E608",
           "name": "sceKernelDeleteMutex",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "CC18FBAE",
+          "stub_va": "0x81C1DAA8",
+          "stub_file_offset": "0xC1EAA8",
           "name": "sceKernelChangeThreadVfpException",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "DB32948A",
+          "stub_va": "0x81C1D618",
+          "stub_file_offset": "0xC1E618",
           "name": "sceKernelDeleteSema",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "E6B761D1",
+          "stub_va": "0x81C1D628",
+          "stub_file_offset": "0xC1E628",
           "name": "sceKernelSignalSema",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         },
         {
           "nid": "EC94DFF7",
+          "stub_va": "0x81C1D638",
+          "stub_file_offset": "0xC1E638",
           "name": "sceKernelSetEventFlag",
           "source": "db/360/SceKernelThreadMgr.yml",
           "aliases": []
         }
       ],
-      "function_count": 19,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F250"
+      "variables": []
     },
     {
       "library": "SceCamera",
       "library_nid": "DA91B3ED",
+      "descriptor_file_offset": "0xC1F284",
+      "function_count": 6,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "103A75B8",
+          "stub_va": "0x81C1D658",
+          "stub_file_offset": "0xC1E658",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1DD9C9CE",
+          "stub_va": "0x81C1D668",
+          "stub_file_offset": "0xC1E668",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "79B5C2DE",
+          "stub_va": "0x81C1D678",
+          "stub_file_offset": "0xC1E678",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A462F801",
+          "stub_va": "0x81C1D688",
+          "stub_file_offset": "0xC1E688",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "A8FEAE35",
+          "stub_va": "0x81C1D698",
+          "stub_file_offset": "0xC1E698",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "CD6E1CFC",
+          "stub_va": "0x81C1D6A8",
+          "stub_file_offset": "0xC1E6A8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 6,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F284"
+      "variables": []
     },
     {
       "library": "SceNetAdhocMatching",
       "library_nid": "00962A4A",
+      "descriptor_file_offset": "0xC1F2B8",
+      "function_count": 10,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "04FF010C",
+          "stub_va": "0x81C1D6B8",
+          "stub_file_offset": "0xC1E6B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "63ABB632",
+          "stub_va": "0x81C1D6C8",
+          "stub_file_offset": "0xC1E6C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "659D4B04",
+          "stub_va": "0x81C1D6D8",
+          "stub_file_offset": "0xC1E6D8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6E195CD1",
+          "stub_va": "0x81C1D6E8",
+          "stub_file_offset": "0xC1E6E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7BAD7EA2",
+          "stub_va": "0x81C1D6F8",
+          "stub_file_offset": "0xC1E6F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "7BCDD889",
+          "stub_va": "0x81C1D708",
+          "stub_file_offset": "0xC1E708",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "85B23CEB",
+          "stub_va": "0x81C1D718",
+          "stub_file_offset": "0xC1E718",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8E0E0EAE",
+          "stub_va": "0x81C1D728",
+          "stub_file_offset": "0xC1E728",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9A6B1D0F",
+          "stub_va": "0x81C1D738",
+          "stub_file_offset": "0xC1E738",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "F13E17BE",
+          "stub_va": "0x81C1D748",
+          "stub_file_offset": "0xC1E748",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 10,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F2B8"
+      "variables": []
     },
     {
       "library": "SceNpManager",
       "library_nid": "D8835093",
+      "descriptor_file_offset": "0xC1F2EC",
+      "function_count": 9,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "04D9F484",
+          "stub_va": "0x81C1D758",
+          "stub_file_offset": "0xC1E758",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "19E40AE1",
+          "stub_va": "0x81C1D768",
+          "stub_file_offset": "0xC1E768",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3B0AE9A9",
+          "stub_va": "0x81C1D778",
+          "stub_file_offset": "0xC1E778",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "3C94B4B4",
+          "stub_va": "0x81C1D788",
+          "stub_file_offset": "0xC1E788",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "44239C35",
+          "stub_va": "0x81C1D798",
+          "stub_file_offset": "0xC1E798",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "54060DF6",
+          "stub_va": "0x81C1D7A8",
+          "stub_file_offset": "0xC1E7A8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "60C575B1",
+          "stub_va": "0x81C1D7B8",
+          "stub_file_offset": "0xC1E7B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AF0073B2",
+          "stub_va": "0x81C1D7C8",
+          "stub_file_offset": "0xC1E7C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FE835967",
+          "stub_va": "0x81C1D7D8",
+          "stub_file_offset": "0xC1E7D8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 9,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F2EC"
+      "variables": []
     },
     {
       "library": "SceNpCommon",
       "library_nid": "ECB62224",
+      "descriptor_file_offset": "0xC1F320",
+      "function_count": 7,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "14FC18AF",
+          "stub_va": "0x81C1D7E8",
+          "stub_file_offset": "0xC1E7E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "441D8B4E",
+          "stub_va": "0x81C1D7F8",
+          "stub_file_offset": "0xC1E7F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "59608D1C",
+          "stub_va": "0x81C1D808",
+          "stub_file_offset": "0xC1E808",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "6093B689",
+          "stub_va": "0x81C1D818",
+          "stub_file_offset": "0xC1E818",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "C1E23E01",
+          "stub_va": "0x81C1D828",
+          "stub_file_offset": "0xC1E828",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "E2582575",
+          "stub_va": "0x81C1D838",
+          "stub_file_offset": "0xC1E838",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "ED42079F",
+          "stub_va": "0x81C1D848",
+          "stub_file_offset": "0xC1E848",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 7,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F320"
+      "variables": []
     },
     {
       "library": "SceNpUtility",
       "library_nid": "7B47D9CF",
+      "descriptor_file_offset": "0xC1F354",
+      "function_count": 9,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0158B61B",
+          "stub_va": "0x81C1D858",
+          "stub_file_offset": "0xC1E858",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "027587C4",
+          "stub_va": "0x81C1D868",
+          "stub_file_offset": "0xC1E868",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "33B64699",
+          "stub_va": "0x81C1D878",
+          "stub_file_offset": "0xC1E878",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5110E17E",
+          "stub_va": "0x81C1D888",
+          "stub_file_offset": "0xC1E888",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "5387BABB",
+          "stub_va": "0x81C1D898",
+          "stub_file_offset": "0xC1E898",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "8B608BF6",
+          "stub_va": "0x81C1D8A8",
+          "stub_file_offset": "0xC1E8A8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9246A673",
+          "stub_va": "0x81C1D8B8",
+          "stub_file_offset": "0xC1E8B8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "9E42E922",
+          "stub_va": "0x81C1D8C8",
+          "stub_file_offset": "0xC1E8C8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FCDBA234",
+          "stub_va": "0x81C1D8D8",
+          "stub_file_offset": "0xC1E8D8",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 9,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F354"
+      "variables": []
     },
     {
       "library": "SceMotion",
       "library_nid": "DC571B3F",
+      "descriptor_file_offset": "0xC1F388",
+      "function_count": 4,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "0FD2CDA2",
+          "stub_va": "0x81C1D8E8",
+          "stub_file_offset": "0xC1E8E8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "28034AC9",
+          "stub_va": "0x81C1D8F8",
+          "stub_file_offset": "0xC1E8F8",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "AF32CB1D",
+          "stub_va": "0x81C1D908",
+          "stub_file_offset": "0xC1E908",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "BDB32767",
+          "stub_va": "0x81C1D918",
+          "stub_file_offset": "0xC1E918",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 4,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F388"
+      "variables": []
     },
     {
       "library": "SceTouch",
       "library_nid": "3E4F4A81",
+      "descriptor_file_offset": "0xC1F3BC",
+      "function_count": 4,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "10A2CA25",
+          "stub_va": "0x81C1D928",
+          "stub_file_offset": "0xC1E928",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "1B9C5D14",
+          "stub_va": "0x81C1D938",
+          "stub_file_offset": "0xC1E938",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "26531526",
+          "stub_va": "0x81C1D948",
+          "stub_file_offset": "0xC1E948",
           "name": null,
           "source": null,
           "aliases": []
         },
         {
           "nid": "FF082DF0",
+          "stub_va": "0x81C1D958",
+          "stub_file_offset": "0xC1E958",
           "name": null,
           "source": null,
           "aliases": []
         }
       ],
-      "function_count": 4,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F3BC"
+      "variables": []
     },
     {
       "library": "SceNpTrophy",
       "library_nid": "4332C10D",
+      "descriptor_file_offset": "0xC1F3F0",
+      "function_count": 6,
+      "variable_count": 0,
       "functions": [
         {
           "nid": "34516838",
+          "stub_va": "0x81C1D968",
+          "stub_file_offset": "0xC1E968",
           "name": "sceNpTrophyInit",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         },
         {
           "nid": "4EBC6977",
+          "stub_va": "0x81C1D978",
+          "stub_file_offset": "0xC1E978",
           "name": "sceNpTrophyCreateHandle",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         },
         {
           "nid": "B397AA24",
+          "stub_va": "0x81C1D988",
+          "stub_file_offset": "0xC1E988",
           "name": "sceNpTrophyUnlockTrophy",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         },
         {
           "nid": "BA2B7F2A",
+          "stub_va": "0x81C1D998",
+          "stub_file_offset": "0xC1E998",
           "name": "sceNpTrophyGetGameInfo",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         },
         {
           "nid": "C49FD33F",
+          "stub_va": "0x81C1D9A8",
+          "stub_file_offset": "0xC1E9A8",
           "name": "sceNpTrophyCreateContext",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         },
         {
           "nid": "C8D2A4DE",
+          "stub_va": "0x81C1D9B8",
+          "stub_file_offset": "0xC1E9B8",
           "name": "sceNpTrophyGetTrophyUnlockState",
           "source": "db/360/SceNpTrophy.yml",
           "aliases": []
         }
       ],
-      "function_count": 6,
-      "variable_count": 0,
-      "table_file_offset": "0xC1F3F0"
+      "variables": []
     }
   ],
-  "total_function_imports": 563,
-  "total_variable_imports": 10,
   "firmware_nid_database": "vitasdk/vita-headers db/360 (3.60)",
   "mapping_scope": "15 selected YAML files; unresolved names are intentionally null",
   "mapped_unique_nids": 329,
