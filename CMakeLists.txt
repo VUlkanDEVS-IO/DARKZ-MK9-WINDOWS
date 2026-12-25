@@ -1,7 +1,8 @@
-cmake_minimum_required(VERSION 3.24)
-project(DARKZ_MK9_WINDOWS VERSION 0.3.0 LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.25)
+project(DARKZ_MK9_WINDOWS VERSION 0.5.0 LANGUAGES CXX)
 
 include(CTest)
+include(FetchContent)
 
 add_executable(darkz_host_probe
     src/host_probe.cpp
@@ -23,6 +24,35 @@ if(WIN32)
     target_link_libraries(darkz_graphics_d3d11 PUBLIC d3d11 dxgi)
 endif()
 
+# The Vita executable is ARMv7-A/Thumb2. Dynarmic translates its A32 code
+# blocks to the native x86-64 host; only the A32 frontend is needed here.
+if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set(DYNARMIC_FRONTENDS "A32" CACHE STRING "" FORCE)
+    set(DYNARMIC_USE_BUNDLED_EXTERNALS ON CACHE BOOL "" FORCE)
+    set(DYNARMIC_TESTS OFF CACHE BOOL "" FORCE)
+    set(DYNARMIC_USE_LLVM OFF CACHE BOOL "" FORCE)
+    set(DYNARMIC_USE_PRECOMPILED_HEADERS OFF CACHE BOOL "" FORCE)
+    set(DYNARMIC_ENABLE_CPU_FEATURE_DETECTION ON CACHE BOOL "" FORCE)
+
+    FetchContent_Declare(
+        dynarmic
+        GIT_REPOSITORY https://github.com/lioncash/dynarmic.git
+        GIT_TAG a41c380246d3d9f9874f0f792d234dc0cc17c180
+        GIT_SHALLOW FALSE
+        GIT_SUBMODULES_RECURSE TRUE
+    )
+    FetchContent_MakeAvailable(dynarmic)
+
+    add_library(darkz_arm_runtime STATIC
+        src/cpu/guest_memory.cpp
+        src/cpu/import_dispatcher.cpp
+        src/cpu/arm_jit_runtime.cpp
+    )
+    target_include_directories(darkz_arm_runtime PUBLIC src)
+    target_compile_features(darkz_arm_runtime PUBLIC cxx_std_20)
+    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic)
+endif()
+
 if(MSVC)
     foreach(target darkz_host_probe darkz_assets)
         target_compile_options(${target} PRIVATE /W4 /permissive- /EHsc)
@@ -30,10 +60,16 @@ if(MSVC)
     if(WIN32)
         target_compile_options(darkz_graphics_d3d11 PRIVATE /W4 /permissive- /EHsc)
     endif()
+    if(TARGET darkz_arm_runtime)
+        target_compile_options(darkz_arm_runtime PRIVATE /W4 /permissive- /EHsc)
+    endif()
 else()
     foreach(target darkz_host_probe darkz_assets)
         target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
     endforeach()
+    if(TARGET darkz_arm_runtime)
+        target_compile_options(darkz_arm_runtime PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
 endif()
 
 if(BUILD_TESTING)
@@ -45,4 +81,11 @@ if(BUILD_TESTING)
     target_link_libraries(darkz_asset_stream_tests PRIVATE darkz_assets)
     target_compile_features(darkz_asset_stream_tests PRIVATE cxx_std_20)
     add_test(NAME asset_stream_contract COMMAND darkz_asset_stream_tests)
+
+    if(TARGET darkz_arm_runtime)
+        add_executable(darkz_arm_jit_tests tests/arm_jit_tests.cpp)
+        target_link_libraries(darkz_arm_jit_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_arm_jit_tests PRIVATE cxx_std_20)
+        add_test(NAME arm_jit_import_dispatch COMMAND darkz_arm_jit_tests)
+    endif()
 endif()
