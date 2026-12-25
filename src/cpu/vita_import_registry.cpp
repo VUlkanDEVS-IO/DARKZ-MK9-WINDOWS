@@ -24,6 +24,31 @@ ImportDomain ClassifyImportLibrary(std::string_view library) noexcept {
     return ImportDomain::Unknown;
 }
 
+std::string_view ResolveVitaVariableName(std::uint32_t library_nid,
+                                         std::uint32_t variable_nid) noexcept {
+    if (library_nid == 0xBE43BB07u) {
+        switch (variable_nid) {
+        case 0x36878958u: return "_Touptab";
+        case 0x3CE6109Du: return "_Ctype";
+        case 0x5D8C1282u: return "_Stdout";
+        case 0x66B7406Cu: return "_Stdin";
+        case 0xD662E07Cu: return "_Tolotab";
+        case 0xDDF9BB09u: return "_Stderr";
+        default: return {};
+        }
+    }
+    if (library_nid == 0xF7629240u) {
+        switch (variable_nid) {
+        case 0x6BC74629u: return "_ZTVN10__cxxabiv120__si_class_type_infoE";
+        case 0x7321E731u: return "_ZTVN10__cxxabiv121__vmi_class_type_infoE";
+        case 0xBFEF56B5u: return "_ZSt7nothrow";
+        case 0xF79AE8E1u: return "_ZTVN10__cxxabiv117__class_type_infoE";
+        default: return {};
+        }
+    }
+    return {};
+}
+
 const ImportSymbol* ResolveVitaImport(std::uint32_t library_nid,
                                      std::uint32_t function_nid) noexcept {
     const auto id = FindImportId(library_nid, function_nid);
