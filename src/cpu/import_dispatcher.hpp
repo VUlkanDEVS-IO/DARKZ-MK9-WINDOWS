@@ -25,4 +25,7 @@ private:
 // Replace the placeholder body with SVC #import_id; BX LR.
 bool PatchArmImportStub(GuestMemory& memory, std::uint32_t stub_va, std::uint32_t import_id);
 
+// Patch all 563 audited MK9 function-import slots to SVC dispatch stubs.
+bool PatchAuditedImports(GuestMemory& memory);
+
 } // namespace darkz::cpu
