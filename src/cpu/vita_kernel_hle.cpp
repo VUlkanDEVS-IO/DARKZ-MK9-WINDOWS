@@ -2,11 +2,11 @@
 
 #include "cpu/generated_imports.hpp"
 
-#include <utility>
+#include <utility>\n#include <algorithm>
 
 namespace darkz::cpu {
 namespace {
-constexpr std::uint32_t SceLibKernel = 0xCAE9ACE6u;
+constexpr std::uint32_t SceLibKernel = 0xCAE9ACE6u;\nconstexpr std::uint32_t SceThreadmgr = 0x859A24B1u;
 }
 
 bool VitaKernelRuntime::Register(ImportDispatcher& dispatcher) {
@@ -36,6 +36,6 @@ bool VitaKernelRuntime::Register(ImportDispatcher& dispatcher) {
         r[0] = static_cast<std::uint32_t>(static_cast<std::uint64_t>(us));
     }) && ok;
 
-    return ok;
+    // sceKernelDelayThread(uint32_t microseconds): the boot probe is single-threaded,\n    // so a bounded host sleep models the current guest thread blocking/yielding.\n    ok = add(SceThreadmgr, 0x4B675D05u, [](auto& r, auto&) {\n        constexpr std::uint32_t MaxSingleDelayUs = 10000000u;\n        const auto delay = std::min(r[0], MaxSingleDelayUs);\n        if (delay != 0) std::this_thread::sleep_for(std::chrono::microseconds(delay));\n        r[0] = 0;\n    }) && ok;\n\n    return ok;
 }
 } // namespace darkz::cpu
