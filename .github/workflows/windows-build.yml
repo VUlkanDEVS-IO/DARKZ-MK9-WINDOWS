@@ -47,4 +47,5 @@ jobs:
             build/Release/darkz_host_probe.exe
             build/Release/darkz_asset_stream_tests.exe
             build/Release/darkz_arm_jit_tests.exe
+            build/Release/darkz_import_dispatch_tests.exe
           if-no-files-found: error
