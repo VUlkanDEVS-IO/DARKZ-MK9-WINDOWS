@@ -1,0 +1,89 @@
+# Vita import map — firmware 3.60 NID cross-reference
+
+Generated from the supplied `mortal-kombat-nextos/data/eboot.bin` by the local read-only audit tools. No game binary or assets are included here.
+
+## Coverage
+
+| Measure | Result |
+|---|---:|
+| Import libraries discovered | 41 |
+| Libraries matched by exact library NID in Vita headers 3.60 | 40 |
+| Imported functions | 517 |
+| Function names resolved | 497 |
+| Imported variables | 10 |
+| Variable names resolved | 10 |
+| SceGxm functions resolved | 78 / 78 |
+
+A library match requires both the library name and exact library NID. Function NIDs are not resolved across unrelated libraries merely because the 32-bit value happens to appear elsewhere.
+
+## Import libraries
+
+| Library | Functions |
+|---|---:|
+| SceAppMgr | 2 |
+| SceAppMgrUser | 2 |
+| SceAppUtil | 8 |
+| SceAudio | 5 |
+| SceAudioIn | 1 |
+| SceAudiodecUser | 11 |
+| SceCamera | 6 |
+| SceCodecEngineUser | 4 |
+| SceCommonDialog | 31 |
+| SceCtrl | 2 |
+| SceDisplay | 3 |
+| SceDisplayUser | 1 |
+| SceFiber | 4 |
+| SceFios2 | 23 |
+| SceGxm | 78 |
+| SceHttp | 2 |
+| SceIofilemgr | 5 |
+| SceJpegUser | 6 |
+| SceLibc | 71 |
+| SceLibm | 29 |
+| SceLibstdcxx | 3 |
+| SceMotion | 4 |
+| SceMp4 | 19 |
+| SceNet | 38 |
+| SceNetAdhocMatching | 10 |
+| SceNetCtl | 14 |
+| SceNgs | 25 |
+| SceNpBasic | 10 |
+| SceNpCommon | 7 |
+| SceNpManager | 9 |
+| SceNpMessage | 5 |
+| SceNpTrophy | 6 |
+| SceNpTus | 8 |
+| SceNpUtility | 9 |
+| SceRtcUser | 8 |
+| SceSsl | 2 |
+| SceSysmodule | 3 |
+| SceThreadmgr | 19 |
+| SceTouch | 4 |
+| SceVideodecUser | 9 |
+| SceVoice | 11 |
+
+## Graphics API surface
+
+All 78 imported `SceGxm` functions match the official 3.60 NID database. The imported surface includes:
+
+- lifecycle/context: `sceGxmInitialize`, `sceGxmTerminate`, `sceGxmCreateContext`, `sceGxmDestroyContext`;
+- shader patcher: `sceGxmShaderPatcherCreate`, `sceGxmShaderPatcherRegisterProgram`, `sceGxmShaderPatcherCreateVertexProgram`, `sceGxmShaderPatcherCreateFragmentProgram`;
+- program/state: `sceGxmSetVertexProgram`, `sceGxmSetFragmentProgram`, `sceGxmSetVertexStream`, `sceGxmSetVertexUniformBuffer`, `sceGxmSetFragmentUniformBuffer`;
+- render targets/surfaces: `sceGxmCreateRenderTarget`, `sceGxmColorSurfaceInit`, `sceGxmDepthStencilSurfaceInit`;
+- scene/draw: `sceGxmBeginScene`, `sceGxmDraw`, `sceGxmFinish`, `sceGxmEndScene`;
+- GPU memory: `sceGxmMapMemory`, `sceGxmMapVertexUsseMemory`, `sceGxmMapFragmentUsseMemory`.
+
+This defines the first D3D11 compatibility work: resource and memory translation, GXM context/state tracking, shader patching/conversion, surface setup, command submission and synchronization.
+
+## Remaining unresolved identifiers
+
+- `SceMp4` (library NID `0x8feacabd`): 19 functions have no matching entry in the selected public 3.60 NID database. Their names remain unknown; do not infer them from ordinals.
+- `SceThreadmgr`: one function NID `0x0c8a38e1` is not present in the matching `SceThreadmgr` library table. It appears under a different library in the public database, so it is intentionally left unresolved pending verification.
+
+## Reproduction
+
+1. Run `tools/vita_elf_audit.py` against the extracted ELF image.
+2. Place the official Vita headers YAML files under `nid-db/360`.
+3. Run `tools/resolve_vita_nids.py vita-elf-audit.json --db-dir nid-db --firmware 360 -o vita-import-map.json`.
+
+The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
