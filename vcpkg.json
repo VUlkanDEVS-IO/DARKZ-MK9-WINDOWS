@@ -5,6 +5,7 @@
     "boost-headers",
     "boost-variant",
     "boost-icl",
-    "angle"
+    "angle",
+    "nlohmann-json"
   ]
 }
