@@ -33,14 +33,20 @@ class VitaElf:
          self.flags, ehsize, phentsize, phnum, shentsize, shnum, shstrndx) = h
         if self.machine != EM_ARM:
             raise ElfError(f"Expected ARM (e_machine=40), got {self.machine}.")
-        if ehsize < 52 or shentsize < 40:
-            raise ElfError("Invalid ELF header/section header size.")
+        if ehsize < 52 or phentsize < 32:
+            raise ElfError("Invalid ELF header/program header size.")
         self.phdrs = []
         for i in range(phnum):
             off = phoff + i * phentsize
             if off + 32 > len(self.data):
                 raise ElfError("Program header table exceeds file bounds.")
             self.phdrs.append(struct.unpack_from("<IIIIIIII", self.data, off))
+        if shnum == 0:
+            self.sections = []
+            self.module_info = self._find_module_info()
+            return
+        if shentsize < 40:
+            raise ElfError("Invalid section header entry size.")
         raw_sections = []
         for i in range(shnum):
             off = shoff + i * shentsize
@@ -59,6 +65,7 @@ class VitaElf:
                 "addr": s[3], "offset": s[4], "size": s[5], "link": s[6],
                 "info": s[7], "align": s[8], "entsize": s[9],
             })
+        self.module_info = self._find_module_info()
 
     def _slice(self, offset: int, size: int) -> bytes:
         if offset < 0 or size < 0 or offset + size > len(self.data):
@@ -97,7 +104,103 @@ class VitaElf:
             return ""
         return self.data[off:end].decode("utf-8", "replace")
 
+    def _find_module_info(self):
+        # Stripped Vita executables may have no section table. Locate the
+        # 0x5C-byte sce_module_info record in PT_LOAD data by its version/type
+        # and validate its import/export pointer ranges against loaded segments.
+        for p in self.phdrs:
+            p_type, p_offset, p_vaddr, _, p_filesz, _, _, _ = p
+            if p_type != PT_LOAD or p_filesz < 0x5C:
+                continue
+            segment = self._slice(p_offset, p_filesz)
+            for rel in range(0, p_filesz - 0x5C + 1, 4):
+                attrs, version = struct.unpack_from("<HH", segment, rel)
+                if version != 0x0101:
+                    continue
+                name_raw = segment[rel + 4:rel + 31]
+                name = name_raw.split(b"\\0", 1)[0]
+                if not name or any(ch < 0x20 or ch > 0x7e for ch in name):
+                    continue
+                module_type = segment[rel + 31]
+                if module_type not in (0, 6):
+                    continue
+                values = struct.unpack_from("<15I", segment, rel + 32)
+                (gp, export_top, export_end, import_top, import_end, module_nid,
+                 tls_start, tls_filesz, tls_memsz, module_start, module_stop,
+                 exidx_top, exidx_end, extab_top, extab_end) = values
+                if import_end < import_top or export_end < export_top:
+                    continue
+                if import_end - import_top > 0x1000000 or export_end - export_top > 0x1000000:
+                    continue
+                if import_top and import_end and self.va_to_offset(import_top, max(1, import_end - import_top)) is None:
+                    continue
+                if export_top and export_end and self.va_to_offset(export_top, max(1, export_end - export_top)) is None:
+                    continue
+                return {
+                    "file_offset": f"0x{p_offset + rel:x}",
+                    "virtual_address": f"0x{p_vaddr + rel:08x}",
+                    "attributes": attrs, "version": version,
+                    "name": name.decode("ascii", "replace"), "type": module_type,
+                    "module_nid": f"0x{module_nid:08x}",
+                    "export_range": [f"0x{export_top:08x}", f"0x{export_end:08x}"],
+                    "import_range": [f"0x{import_top:08x}", f"0x{import_end:08x}"],
+                    "module_start": f"0x{module_start:08x}",
+                    "module_stop": f"0x{module_stop:08x}",
+                    "exidx_range": [f"0x{exidx_top:08x}", f"0x{exidx_end:08x}"],
+                    "extab_range": [f"0x{extab_top:08x}", f"0x{extab_end:08x}"],
+                }
+        return None
+
+    def _imports_from_module_info(self):
+        if not self.module_info:
+            return []
+        start, end = (int(x, 16) for x in self.module_info["import_range"])
+        if not start or end <= start:
+            return []
+        off = self.va_to_offset(start, end - start)
+        if off is None:
+            return []
+        found = []
+        cursor, limit = off, off + (end - start)
+        while cursor + 4 <= limit:
+            size, version = struct.unpack_from("<HH", self.data, cursor)
+            if size < 0x24 or size > 0x100 or cursor + size > limit:
+                cursor += 4
+                continue
+            if size < 0x34:
+                found.append({
+                    "descriptor_offset": f"0x{cursor:x}", "descriptor_size": size,
+                    "version": version, "warning": "Short import descriptor; layout not decoded",
+                })
+                cursor += size
+                continue
+            fields = struct.unpack_from("<6H10I", self.data, cursor)
+            (_, version, flags, nfunc, nvar, ntls, _reserved,
+             lib_nid, lib_name_ptr, _reserved2, fnid_ptr, fstub_ptr,
+             vnid_ptr, ventry_ptr, tls_nid_ptr, tls_entry_ptr) = fields
+            fnids, fstubs = self._u32_array(fnid_ptr, nfunc), self._u32_array(fstub_ptr, nfunc)
+            vnids, ventries = self._u32_array(vnid_ptr, nvar), self._u32_array(ventry_ptr, nvar)
+            found.append({
+                "descriptor_offset": f"0x{cursor:x}", "descriptor_size": size,
+                "version": version, "flags": flags,
+                "library_nid": f"0x{lib_nid:08x}", "library_name": self.cstring_va(lib_name_ptr),
+                "function_count": nfunc, "variable_count": nvar, "tls_variable_count": ntls,
+                "functions": [{"index": i, "nid": f"0x{fnids[i]:08x}" if i < len(fnids) else None,
+                               "stub_va": f"0x{fstubs[i]:08x}" if i < len(fstubs) else None}
+                              for i in range(max(nfunc, len(fnids), len(fstubs)))],
+                "variables": [{"index": i, "nid": f"0x{vnids[i]:08x}" if i < len(vnids) else None,
+                               "entry_va": f"0x{ventries[i]:08x}" if i < len(ventries) else None}
+                              for i in range(max(nvar, len(vnids), len(ventries)))],
+                "tls_nid_table_va": f"0x{tls_nid_ptr:08x}",
+                "tls_entry_table_va": f"0x{tls_entry_ptr:08x}",
+            })
+            cursor += size
+        return found
+
     def imports(self):
+        module_imports = self._imports_from_module_info()
+        if module_imports:
+            return module_imports
         found = []
         for sec in self.sections:
             if sec["name"] not in IMPORT_SECTION_NAMES:
@@ -170,6 +273,8 @@ class VitaElf:
             "e_type": f"0x{self.etype:04x}",
             "vita_et_sce_exec": self.etype == ET_SCE_EXEC,
             "entry_point": f"0x{self.entry:08x}",
+            "module_info": self.module_info,
+            "section_table_stripped": len(self.sections) == 0,
             "program_headers": [
                 {"type": p[0], "offset": f"0x{p[1]:x}", "vaddr": f"0x{p[2]:08x}",
                  "filesz": p[4], "memsz": p[5], "flags": p[6], "align": p[7]}
