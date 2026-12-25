@@ -22,7 +22,7 @@ struct ResolvedVitaImport {
 };
 
 ImportDomain ClassifyImportLibrary(std::string_view library) noexcept;
-const ImportSymbol* ResolveVitaImport(std::uint32_t library_nid,
+std::string_view ResolveVitaVariableName(std::uint32_t library_nid,\n                                         std::uint32_t variable_nid) noexcept;\nconst ImportSymbol* ResolveVitaImport(std::uint32_t library_nid,
                                      std::uint32_t function_nid) noexcept;
 ResolvedVitaImport ResolveKernelImport(std::uint32_t function_nid) noexcept;
 ResolvedVitaImport ResolveGxmImport(std::uint32_t function_nid) noexcept;
