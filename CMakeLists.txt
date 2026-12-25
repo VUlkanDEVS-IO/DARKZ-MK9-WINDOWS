@@ -50,16 +50,28 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     )
     FetchContent_MakeAvailable(dynarmic)
 
-    # Dynarmic consumes Boost headers directly. vcpkg's boost-headers port
-    # installs an imported target but does not force it into Dynarmic's usage
-    # requirements, so propagate it explicitly. Keep the manual include-root
-    # path for developer builds that provide Boost outside vcpkg.
+    # Dynarmic includes Boost headers in its own translation units. Resolve
+    # the actual include root explicitly: this works with vcpkg manifest mode
+    # (build/vcpkg_installed/<triplet>/include) and standalone Boost SDKs.
+    set(_darkz_boost_include "")
     if(Boost_INCLUDE_DIR AND EXISTS "${Boost_INCLUDE_DIR}/boost/variant.hpp")
-        target_include_directories(dynarmic PUBLIC "${Boost_INCLUDE_DIR}")
-    else()
-        find_package(boost_headers CONFIG REQUIRED)
-        target_link_libraries(dynarmic PUBLIC Boost::headers)
+        set(_darkz_boost_include "${Boost_INCLUDE_DIR}")
+    elseif(DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
+        set(_darkz_vcpkg_boost_include
+            "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
+        if(EXISTS "${_darkz_vcpkg_boost_include}/boost/variant.hpp")
+            set(_darkz_boost_include "${_darkz_vcpkg_boost_include}")
+        endif()
     endif()
+
+    if(NOT _darkz_boost_include)
+        message(FATAL_ERROR
+            "Boost headers were not found. Expected boost/variant.hpp under "
+            "Boost_INCLUDE_DIR or the vcpkg installed include directory.")
+    endif()
+
+    message(STATUS "Dynarmic Boost headers: ${_darkz_boost_include}")
+    target_include_directories(dynarmic SYSTEM PUBLIC "${_darkz_boost_include}")
 
     add_library(darkz_arm_runtime STATIC
         src/cpu/guest_memory.cpp
