@@ -117,7 +117,9 @@ int main(int argc, char** argv) {
     std::cout << "module_start_stop=" << Reason(run.reason)
               << " detail=0x" << std::hex << run.detail
               << " pc=0x" << regs[15] << " r0=0x" << regs[0]
-              << " sp=0x" << regs[13] << " lr=0x" << regs[14] << std::dec << "\n";
+              << " sp=0x" << regs[13] << " lr=0x" << regs[14] << std::dec << "\n"
+              << "startup_wait_global[0x81D8D650]=0x" << std::hex
+              << memory.Read32(0x81D8D650u) << std::dec << "\n";
     if (run.reason == darkz::cpu::ArmJitRuntime::StopReason::UnhandledImport) {
         if (const auto* symbol = darkz::cpu::FindImportById(run.detail))
             std::cout << "first_unhandled_import=" << symbol->library << "::"
