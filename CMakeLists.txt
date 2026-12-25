@@ -29,6 +29,24 @@ if(WIN32)
     target_include_directories(darkz_graphics_d3d11 PUBLIC src)
     target_compile_features(darkz_graphics_d3d11 PUBLIC cxx_std_20)
     target_link_libraries(darkz_graphics_d3d11 PUBLIC d3d11 dxgi)
+
+    # ANGLE translates OpenGL ES 2/3 calls to Direct3D 11. It gives the Vita
+    # GLES compatibility layer a Windows backend without requiring Vulkan.
+    find_package(unofficial-angle CONFIG QUIET)
+    if(TARGET unofficial::angle::libEGL AND TARGET unofficial::angle::libGLESv2)
+        add_library(darkz_angle_gles STATIC src/graphics/angle_gles.cpp)
+        target_include_directories(darkz_angle_gles PUBLIC src)
+        target_compile_features(darkz_angle_gles PUBLIC cxx_std_20)
+        target_compile_definitions(darkz_angle_gles PUBLIC NOMINMAX WIN32_LEAN_AND_MEAN)
+        target_link_libraries(darkz_angle_gles
+            PUBLIC unofficial::angle::libEGL unofficial::angle::libGLESv2)
+
+        add_executable(darkz_angle_backend_probe src/angle_backend_probe.cpp)
+        target_link_libraries(darkz_angle_backend_probe PRIVATE darkz_angle_gles)
+        target_compile_features(darkz_angle_backend_probe PRIVATE cxx_std_20)
+    else()
+        message(WARNING "ANGLE package not found: the optional GLES/D3D11 backend will not be built.")
+    endif()
 endif()
 
 # The Vita executable is ARMv7-A/Thumb2. Dynarmic translates its A32 code
@@ -82,6 +100,10 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     target_include_directories(darkz_arm_runtime PUBLIC src)
     target_compile_features(darkz_arm_runtime PUBLIC cxx_std_20)
     target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32)
+    if(TARGET darkz_angle_gles)
+        target_link_libraries(darkz_arm_runtime PUBLIC darkz_angle_gles)
+        target_compile_definitions(darkz_arm_runtime PUBLIC DARKZ_HAS_ANGLE=1)
+    endif()
 
     add_executable(darkz_vita_elf_probe src/vita_elf_probe.cpp)
     target_link_libraries(darkz_vita_elf_probe PRIVATE darkz_arm_runtime)
@@ -128,6 +150,10 @@ if(BUILD_TESTING)
     target_link_libraries(darkz_asset_stream_tests PRIVATE darkz_assets)
     target_compile_features(darkz_asset_stream_tests PRIVATE cxx_std_20)
     add_test(NAME asset_stream_contract COMMAND darkz_asset_stream_tests)
+
+    if(TARGET darkz_angle_backend_probe)
+        add_test(NAME angle_gles_d3d11_backend COMMAND darkz_angle_backend_probe)
+    endif()
 
     if(TARGET darkz_arm_runtime)
         add_executable(darkz_arm_jit_tests tests/arm_jit_tests.cpp)
