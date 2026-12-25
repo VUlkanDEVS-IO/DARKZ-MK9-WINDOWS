@@ -4,6 +4,10 @@ project(DARKZ_MK9_WINDOWS VERSION 0.5.0 LANGUAGES CXX)
 include(CTest)
 include(FetchContent)
 
+# Dynarmic's bundled robin-map subproject has a legacy minimum version;
+# CMake 4.x requires an explicit compatibility policy floor.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+
 add_executable(darkz_host_probe
     src/host_probe.cpp
 )
