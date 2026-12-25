@@ -7,7 +7,7 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 
 ## Current engineering results
 
-- The original \`eboot.bin\` is ELF32 little-endian ARM, \`ET_SCE_EXEC\`; its module metadata identifies \`MK9Game_Retail\`.
+- The original `eboot.bin` is ELF32 little-endian ARM, `ET_SCE_EXEC`; its module metadata identifies `MK9Game_Retail`.
 - The full import table contains **44 libraries, 563 imported functions and 10 variables**.
 - **557 of 563 function names** are resolved through Vita headers 3.60 plus a supplemental Vita3K SceMp4 NID cross-reference. Six function names remain unresolved.
 - All **78 SceGxm imports** are named; static analysis found **242 GXM call sites across 53,271 ARM/Thumb functions**.
@@ -19,7 +19,7 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 - Windows x64 C++20 project.
 - Dynarmic A32 JIT, pinned to a specific upstream commit, for ARMv7-A and Thumb-2 guest code translated to x86-64 at runtime.
 - 32-bit guest memory mapped through Dynarmic's page table.
-- Import stub patching: ARM \`SVC #id; BX LR\` dispatches into registered native C++ handlers.
+- Import stub patching: ARM `SVC #id; BX LR` dispatches into registered native C++ handlers.
 - Synthetic ARM JIT test verifies SVC dispatch, host return-value propagation and unhandled-import reporting.
 - Direct3D 11 renderer lifecycle and bounded on-demand asset streaming remain in the project.
 - GitHub Actions Windows build/test workflow uses vcpkg for Dynarmic's Boost header dependency.
@@ -28,18 +28,18 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 
 Requirements: Windows 10/11 x64, CMake 3.25+, Visual Studio 2022 C++ Build Tools, Git and vcpkg.
 
-\`\`\`powershell
+```powershell
 vcpkg install --triplet x64-windows
-cmake -S . -B build -A x64 -DBUILD_TESTING=ON \`
-  -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \`
+cmake -S . -B build -A x64 -DBUILD_TESTING=ON `
+  -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" `
   -DVCPKG_TARGET_TRIPLET=x64-windows
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
-\`\`\`
+```
 
 ## Next work before the real game boots
 
-1. Load the two ELF \`PT_LOAD\` segments and honor the recovered module metadata and segment-relative offsets.
+1. Load the two ELF `PT_LOAD` segments and honor the recovered module metadata and segment-relative offsets.
 2. Patch all 563 Vita import stubs and implement startup HLE services (C runtime, kernel, memory, process and thread services).
 3. Recreate the Vita runtime lifecycle and thread scheduling.
 4. Implement GXM context, ring buffers, surfaces and draw submission on D3D11.
