@@ -57,6 +57,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         src/cpu/cxx_abi_hle.cpp
         src/cpu/vita_kernel_hle.cpp
         src/cpu/vita_elf_loader.cpp
+        src/cpu/vita_import_registry.cpp
         src/cpu/arm_jit_runtime.cpp
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
