@@ -11,10 +11,11 @@ Vita executables add SCE-specific module metadata and import/export tables to th
 `tools/vita_elf_audit.py` is a dependency-free, read-only Python ELF32 auditor. It reports:
 
 - ELF identity, entry point, program headers and named sections;
-- Vita import descriptors found in `.sceLib.stub` section variants;
+- Vita import descriptors found in section variants when section headers exist, or by validated structural scanning of loadable segments when section headers are stripped;
 - imported library NIDs/names, function NIDs and corresponding stub virtual addresses;
 - imported variable NIDs/entry addresses;
 - optional function-name resolution from a caller-supplied CSV.
+- stripped executables with no section-header table (the current game binary has three program segments and no section headers).
 
 Run:
 
@@ -29,7 +30,23 @@ library_nid,function_nid,function_name
 0x12345678,0x87654321,exampleFunction
 ```
 
-Then pass `--nid-csv vita-nids.csv`. The tool deliberately does not invent names when a NID is absent from the supplied database.
+Then pass `--nid-csv vita-nids.csv`. The tool deliberately does not invent names when a NID is absent from the supplied database. The local analysis used the official `vitasdk/vita-headers/db/360` files and retained the library NID match as a prerequisite for applying function names.
+
+## Results against the supplied eboot.bin
+
+The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers, zero section headers, and a loadable executable segment plus a writable segment and a SCE-specific third segment.
+
+A structural scan of the loadable segments found **41 import libraries, 517 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
+
+- **40 of 41 libraries** match the 3.60 database by exact library NID.
+- **497 of 498 functions** in those 40 libraries resolve to names.
+- **10 of 10 imported variables** resolve.
+- `SceGxm` matches exactly: **78/78 functions resolved**.
+- Remaining unresolved surface: `SceMp4` (19 functions; no matching entry in the selected public NID database) and one `SceThreadmgr` NID (`0x0c8a38e1`) not present in that library's 3.60 function list.
+
+The `SceGxm` import set includes `sceGxmInitialize`, `sceGxmCreateContext`, `sceGxmShaderPatcherCreate`, `sceGxmBeginScene`, `sceGxmDraw`, and `sceGxmEndScene`. This is sufficient to define the first graphics-compatibility milestones, but not to implement them without analyzing argument structures, shader binaries, memory layouts, and call order.
+
+The import library names show that the executable depends on more than rendering: app lifecycle/dialogs, networking, audio, video/audio decoding, filesystem, threads, trophies, controller, touch and motion APIs are also imported.
 
 ## Mapping plan
 
