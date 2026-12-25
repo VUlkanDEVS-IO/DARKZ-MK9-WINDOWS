@@ -200,9 +200,6 @@ int main() {
         ((module_memory.Read16(0x71000504) & 0x0400u) << 1) |
         ((module_memory.Read16(0x71000506) & 0x7000u) >> 4) |
         (module_memory.Read16(0x71000506) & 0x00FFu));
-    std::cerr << "Thumb pair h1/h2=" << std::hex << module_memory.Read16(0x71000500) << "/"
-              << module_memory.Read16(0x71000502) << " " << module_memory.Read16(0x71000504) << "/"
-              << module_memory.Read16(0x71000506) << " imm=" << movt_imm << ":" << movw_imm << std::dec << "\n";
     if (!Check(prx_loaded.loaded, prx_loaded.error.c_str()) ||
         !Check(prx_loaded.module_name == "TESTMOD", "ET_SCE_RELEXEC module name mismatch") ||
         !Check(prx_loaded.module_start_va == 0x71000500, "ET_SCE_RELEXEC module_start bias mismatch") ||
