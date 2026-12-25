@@ -13,6 +13,7 @@ namespace {
 constexpr std::uint32_t PT_LOAD = 1;
 constexpr std::uint32_t PT_SCE_RELA = 0x60000000u;
 constexpr std::uint16_t ET_SCE_EXEC = 0xFE00u;
+constexpr std::uint16_t ET_SCE_RELEXEC = 0xFE04u;
 constexpr std::uint16_t EM_ARM = 40;
 constexpr std::uint32_t R_ARM_NONE = 0;
 constexpr std::uint32_t R_ARM_ABS32 = 2;
@@ -21,6 +22,10 @@ constexpr std::uint32_t R_ARM_V4BX = 40;
 constexpr std::uint32_t R_ARM_TARGET1 = 38;
 constexpr std::uint32_t R_ARM_TARGET2 = 41;
 constexpr std::uint32_t R_ARM_PREL31 = 42;
+constexpr std::uint32_t R_ARM_MOVW_ABS_NC = 43;
+constexpr std::uint32_t R_ARM_MOVT_ABS = 44;
+constexpr std::uint32_t R_ARM_THM_MOVW_ABS_NC = 47;
+constexpr std::uint32_t R_ARM_THM_MOVT_ABS = 48;
 
 struct ProgramHeader {
     std::uint32_t type{}, offset{}, vaddr{}, paddr{}, filesz{}, memsz{}, flags{}, align{};
@@ -39,37 +44,83 @@ std::uint32_t U32(std::span<const std::uint8_t> b, std::size_t o) {
 bool Range(std::size_t offset, std::size_t size, std::size_t total) {
     return offset <= total && size <= total - offset;
 }
-bool AddBias(std::uint32_t value, std::uint32_t bias, std::uint32_t& result) {
-    const auto sum = static_cast<std::uint64_t>(value) + bias;
-    if (sum > std::numeric_limits<std::uint32_t>::max()) return false;
+bool AddBias(std::uint32_t value, std::int64_t bias, std::uint32_t& result) {
+    const auto sum = static_cast<std::int64_t>(value) + bias;
+    if (sum < 0 || sum > std::numeric_limits<std::uint32_t>::max()) return false;
     result = static_cast<std::uint32_t>(sum);
     return true;
 }
+bool ResolveSegmentOffset(std::uint32_t encoded,
+                          const std::vector<ProgramHeader>& phdrs,
+                          const std::vector<std::uint32_t>& mapped_bases,
+                          std::uint32_t& result) {
+    const auto index = (encoded >> 30) & 0x3u;
+    const auto offset = encoded & 0x3FFFFFFFu;
+    if (index >= phdrs.size() || phdrs[index].type != PT_LOAD ||
+        offset >= phdrs[index].memsz)
+        return false;
+    const auto address = static_cast<std::uint64_t>(mapped_bases[index]) + offset;
+    if (address > UINT32_MAX) return false;
+    result = static_cast<std::uint32_t>(address);
+    return true;
+}
+
 bool RelocateOne(std::uint32_t code, std::uint32_t place,
                  std::uint32_t symbol_base, std::uint32_t addend,
                  GuestMemory& memory, std::string& error) {
-    const std::uint32_t symbol = symbol_base + addend;
+    const auto target64 = static_cast<std::uint64_t>(symbol_base) + addend;
+    if (target64 > UINT32_MAX) {
+        error = "SCE relocation symbol plus addend overflows 32-bit guest address";
+        return false;
+    }
+    const auto target = static_cast<std::uint32_t>(target64);
     switch (code) {
     case R_ARM_NONE:
     case R_ARM_V4BX:
         return true;
     case R_ARM_ABS32:
     case R_ARM_TARGET1:
-        if (!memory.Write32(place, symbol)) { error = "ABS32 relocation target is unmapped"; return false; }
+        if (!memory.Write32(place, target)) { error = "ABS32 relocation target is unmapped"; return false; }
         return true;
     case R_ARM_REL32:
     case R_ARM_TARGET2:
-        if (!memory.Write32(place, symbol - place)) { error = "REL32 relocation target is unmapped"; return false; }
+        if (!memory.Write32(place, target - place)) { error = "REL32 relocation target is unmapped"; return false; }
         return true;
     case R_ARM_PREL31: {
         const auto original = memory.Read32(place);
-        const auto value = (original & 0x80000000u) | ((symbol - place) & 0x7FFFFFFFu);
+        const auto value = (original & 0x80000000u) | ((target - place) & 0x7FFFFFFFu);
         if (!memory.Write32(place, value)) { error = "PREL31 relocation target is unmapped"; return false; }
         return true;
     }
+    case R_ARM_MOVW_ABS_NC:
+    case R_ARM_MOVT_ABS: {
+        const auto instruction = memory.Read32(place);
+        const auto immediate = static_cast<std::uint16_t>(
+            code == R_ARM_MOVW_ABS_NC ? target & 0xFFFFu : target >> 16);
+        const auto patched = (instruction & ~0x000F0FFFu) |
+                             ((static_cast<std::uint32_t>(immediate & 0xF000u)) << 4) |
+                             (immediate & 0x0FFFu);
+        if (!memory.Write32(place, patched)) { error = "ARM MOVW/MOVT relocation target is unmapped"; return false; }
+        return true;
+    }
+    case R_ARM_THM_MOVW_ABS_NC:
+    case R_ARM_THM_MOVT_ABS: {
+        const auto first = memory.Read16(place);
+        const auto second = memory.Read16(place + 2);
+        const auto immediate = static_cast<std::uint16_t>(
+            code == R_ARM_THM_MOVW_ABS_NC ? target & 0xFFFFu : target >> 16);
+        const auto patched_first = static_cast<std::uint16_t>(
+            (first & ~0x040Fu) | (immediate & 0x000Fu) | ((immediate & 0x0800u) >> 1));
+        const auto patched_second = static_cast<std::uint16_t>(
+            (second & ~0x70FFu) | ((immediate & 0x0700u) << 4) | (immediate & 0x00FFu));
+        if (!memory.Write16(place, patched_first) || !memory.Write16(place + 2, patched_second)) {
+            error = "Thumb MOVW/MOVT relocation target is unmapped";
+            return false;
+        }
+        return true;
+    }
     default:
-        error = "Unsupported Vita SCE relocation code " + std::to_string(code) +
-                " (only NONE, ABS32, REL32, TARGET1/2, V4BX and PREL31 are implemented)";
+        error = "Unsupported Vita SCE relocation code " + std::to_string(code);
         return false;
     }
 }
@@ -121,8 +172,8 @@ bool ApplySceRelocations(std::span<const std::uint8_t> file,
                 return false;
             }
 
-            if (symseg >= phdrs.size() || datseg >= phdrs.size() ||
-                phdrs[symseg].type != PT_LOAD || phdrs[datseg].type != PT_LOAD) {
+            if (datseg >= phdrs.size() || phdrs[datseg].type != PT_LOAD ||
+                (symseg != 0xFu && (symseg >= phdrs.size() || phdrs[symseg].type != PT_LOAD))) {
                 error = "SCE relocation references a non-loadable program segment";
                 return false;
             }
@@ -131,20 +182,57 @@ bool ApplySceRelocations(std::span<const std::uint8_t> file,
                 return false;
             }
             const auto place64 = static_cast<std::uint64_t>(mapped_bases[datseg]) + offset;
-            const auto symbol64 = static_cast<std::uint64_t>(mapped_bases[symseg]);
-            if (place64 > UINT32_MAX || symbol64 > UINT32_MAX ||
-                symbol64 + addend > UINT32_MAX) {
-                error = "SCE relocation address overflow";
-                return false;
-            }
-            if (!RelocateOne(code, static_cast<std::uint32_t>(place64),
-                             static_cast<std::uint32_t>(symbol64), addend, memory, error))
+            const auto symbol_base = symseg == 0xFu ? 0u : mapped_bases[symseg];
+            if (place64 > UINT32_MAX ||
+                !RelocateOne(code, static_cast<std::uint32_t>(place64),
+                             symbol_base, addend, memory, error))
                 return false;
             ++applied;
             cursor += entry_size;
         }
     }
     return true;
+}
+
+bool ParseExports(GuestMemory& memory,
+                  const std::vector<ProgramHeader>& phdrs,
+                  const std::vector<std::uint32_t>& mapped_bases,
+                  std::uint32_t module_info,
+                  VitaLoadResult& result) {
+    const auto export_top_encoded = memory.Read32(module_info + 36);
+    const auto export_end_encoded = memory.Read32(module_info + 40);
+    if (export_top_encoded == 0 && export_end_encoded == 0) return true;
+    std::uint32_t cursor{}, end{};
+    if (!ResolveSegmentOffset(export_top_encoded, phdrs, mapped_bases, cursor) ||
+        !ResolveSegmentOffset(export_end_encoded, phdrs, mapped_bases, end) || end < cursor)
+        return false;
+    const auto table_bytes = static_cast<std::uint64_t>(end) - cursor;
+    if (table_bytes > 0x100000u || !memory.IsMapped(cursor, static_cast<std::size_t>(table_bytes)))
+        return false;
+
+    while (cursor < end) {
+        if (!memory.IsMapped(cursor, 0x20)) return false;
+        const auto size = memory.Read16(cursor);
+        if (size < 0x20 || size > end - cursor) return false;
+        const auto function_count = memory.Read16(cursor + 6);
+        const auto variable_count = memory.Read16(cursor + 8);
+        const auto library_nid = memory.Read32(cursor + 16);
+        const auto nid_table = memory.Read32(cursor + 24);
+        const auto entry_table = memory.Read32(cursor + 28);
+        const auto total = static_cast<std::uint64_t>(function_count) + variable_count;
+        if (total > 65535u || !memory.IsMapped(nid_table, static_cast<std::size_t>(total * 4)) ||
+            !memory.IsMapped(entry_table, static_cast<std::size_t>(total * 4)))
+            return false;
+        for (std::uint32_t i = 0; i < variable_count; ++i) {
+            const auto index = static_cast<std::uint32_t>(function_count) + i;
+            const auto variable_nid = memory.Read32(nid_table + index * 4);
+            const auto address = memory.Read32(entry_table + index * 4);
+            if (address == 0 || !memory.IsMapped(address, 1)) return false;
+            result.exported_variables.push_back({library_nid, variable_nid, address});
+        }
+        cursor += size;
+    }
+    return cursor == end;
 }
 } // namespace
 
@@ -162,8 +250,8 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
     if (file[4] != 1 || file[5] != 1)
         return fail("Expected ELF32 little-endian image");
     const auto type = U16(file, 16);
-    if (type != ET_SCE_EXEC)
-        return fail("This loader currently accepts fixed-address ET_SCE_EXEC only; ET_SCE_RELEXEC needs segment-indexed module-info handling");
+    if (type != ET_SCE_EXEC && type != ET_SCE_RELEXEC)
+        return fail("Expected ET_SCE_EXEC or ET_SCE_RELEXEC");
     if (U16(file, 18) != EM_ARM)
         return fail("ELF machine is not ARM");
     const auto entry = U32(file, 24);
@@ -193,7 +281,7 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
             return fail("Invalid PT_LOAD file/memory size or file range");
         std::uint32_t mapped{};
         if (!AddBias(ph.vaddr, options.load_bias, mapped))
-            return fail("PT_LOAD address overflow after load bias");
+            return fail("PT_LOAD address overflow after signed load bias");
         if (mapped < image_base) image_base = mapped;
         mapped_bases[i] = mapped;
     }
@@ -223,18 +311,35 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
 
     result.image_base = image_base;
     result.entry_field = entry;
-    // For this audited ET_SCE_EXEC, e_entry is the module-info offset relative
-    // to the fixed image base; module_start in sce_module_info is another
-    // image-relative offset (0x3194 for MK9Game_Retail).
     std::uint32_t module_info{};
-    if (type == ET_SCE_EXEC && AddBias(image_base, entry, module_info) &&
-        memory.Read16(module_info + 2) == 0x0101u &&
-        memory.Read8(module_info + 31) <= 6u && memory.Read8(module_info + 4) != 0) {
-        result.module_info_va = module_info;
-        const auto module_start_offset = memory.Read32(module_info + 68);
-        std::uint32_t start{};
-        if (module_start_offset != 0 && AddBias(image_base, module_start_offset, start))
-            result.module_start_va = start;
+    if (!ResolveSegmentOffset(entry, phdrs, mapped_bases, module_info) ||
+        !memory.IsMapped(module_info, 0x5C) ||
+        memory.Read16(module_info + 2) != 0x0101u ||
+        memory.Read8(module_info + 31) > 6u || memory.Read8(module_info + 4) == 0) {
+        for (const auto base : mapped_regions) memory.UnmapRegion(base);
+        result.segments.clear();
+        return fail("SCE module-info location or metadata is invalid");
+    }
+    result.module_info_va = module_info;
+    for (std::uint32_t i = 0; i < 27; ++i) {
+        const auto ch = memory.Read8(module_info + 4 + i);
+        if (ch == 0) break;
+        result.module_name.push_back(static_cast<char>(ch));
+    }
+
+    const auto module_start_encoded = memory.Read32(module_info + 68);
+    if (module_start_encoded != 0 &&
+        !ResolveSegmentOffset(module_start_encoded, phdrs, mapped_bases, result.module_start_va)) {
+        for (const auto base : mapped_regions) memory.UnmapRegion(base);
+        result.segments.clear();
+        return fail("SCE module_start offset is outside its PT_LOAD segment");
+    }
+
+    if (!ParseExports(memory, phdrs, mapped_bases, module_info, result)) {
+        for (const auto base : mapped_regions) memory.UnmapRegion(base);
+        result.segments.clear();
+        result.exported_variables.clear();
+        return fail("SCE export table or exported variable pointer is invalid");
     }
 
     if (options.patch_audited_function_imports) {
@@ -251,33 +356,32 @@ VitaLoadResult VitaElfLoader::Load(std::span<const std::uint8_t> file,
     }
 
     if (options.resolve_audited_variable_imports) {
-    for (const auto& variable : kImportVariables) {
-        std::uint32_t slot{};
-        if (!AddBias(variable.entry_va, options.load_bias, slot)) {
-            for (const auto base : mapped_regions) memory.UnmapRegion(base);
-            result.segments.clear();
-            return fail("Imported variable slot address overflow");
+        for (const auto& variable : kImportVariables) {
+            std::uint32_t slot{};
+            if (!AddBias(variable.entry_va, options.load_bias, slot)) {
+                for (const auto base : mapped_regions) memory.UnmapRegion(base);
+                result.segments.clear();
+                return fail("Imported variable slot address overflow");
+            }
+            const auto address = options.resolve_variable
+                ? options.resolve_variable(variable.library_nid, variable.variable_nid)
+                : std::optional<std::uint32_t>{};
+            if (!address) {
+                result.unresolved_variables.emplace_back(variable.library_nid, variable.variable_nid);
+                continue;
+            }
+            if (!memory.Write32(slot, *address)) {
+                for (const auto base : mapped_regions) memory.UnmapRegion(base);
+                result.segments.clear();
+                return fail("Resolved imported variable slot is not mapped");
+            }
         }
-        const auto address = options.resolve_variable
-            ? options.resolve_variable(variable.library_nid, variable.variable_nid)
-            : std::optional<std::uint32_t>{};
-        if (!address) {
-            result.unresolved_variables.emplace_back(variable.library_nid, variable.variable_nid);
-            continue;
-        }
-        if (!memory.Write32(slot, *address)) {
-            for (const auto base : mapped_regions) memory.UnmapRegion(base);
-            result.segments.clear();
-            return fail("Resolved imported variable slot is not mapped");
-        }
-    }
-
     }
 
     result.loaded = true;
     result.can_start = result.module_start_va != 0 && result.unresolved_variables.empty();
     if (result.module_start_va == 0)
-        result.error = "Segments loaded, but the SCE module-info/module_start record was not validated";
+        result.error = "Segments loaded, but module_start is not present";
     else if (!result.unresolved_variables.empty())
         result.error = "Segments loaded; imported variable addresses remain unresolved";
     return result;
