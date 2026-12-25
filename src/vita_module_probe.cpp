@@ -59,7 +59,11 @@ int main(int argc, char** argv) {
             if (symbol.library_nid == library && symbol.variable_nid == nid) {
                 std::cout << "resolved " << darkz::cpu::ResolveVitaVariableName(library, nid)
                           << " -> 0x" << std::hex << symbol.guest_address << std::dec
-                          << " mapped=" << memory.IsMapped(symbol.guest_address, 1) << "\n";
+                          << " mapped=" << memory.IsMapped(symbol.guest_address, 1)
+                          << " head0=0x" << memory.Read32(symbol.guest_address)
+                          << " head1=0x" << memory.Read32(symbol.guest_address + 4)
+                          << " head0_mapped=" << memory.IsMapped(memory.Read32(symbol.guest_address) & ~1u, 4)
+                          << "\n";
                 found = true;
                 ++resolved;
                 break;
