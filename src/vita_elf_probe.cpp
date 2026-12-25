@@ -1,5 +1,5 @@
 #include "cpu/guest_memory.hpp"
-#include "cpu/vita_elf_loader.hpp"
+#include "cpu/vita_elf_loader.hpp"\n#include "cpu/vita_import_registry.hpp"
 
 #include <fstream>
 #include <iostream>
