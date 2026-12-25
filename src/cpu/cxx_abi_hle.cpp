@@ -16,7 +16,8 @@ bool CxxAbiRuntime::Register(ImportDispatcher& dispatcher) {
     const auto add = [&dispatcher](std::uint32_t library, std::uint32_t nid,
                                   ImportDispatcher::Handler handler) {
         const auto id = FindImportId(library, nid);
-        if (id == 0) return true; // This module does not import this optional ABI entry point.\n        return dispatcher.Register(id, std::move(handler));
+        if (id == 0) return true; // This module does not import this optional ABI entry point.
+        return dispatcher.Register(id, std::move(handler));
     };
 
     bool ok = true;
