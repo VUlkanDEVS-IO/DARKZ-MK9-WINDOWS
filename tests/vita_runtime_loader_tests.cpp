@@ -54,6 +54,9 @@ int main() {
     const auto gxm_init = ResolveGxmImport(0xB0F1E4ECu);
     if (!Check(gxm_init.symbol && gxm_init.symbol->name == "sceGxmInitialize" &&
                gxm_init.gxm_operation == GxmOperation::Initialization, "GXM initialize NID resolution failed")) return 13;
+    if (!Check(ResolveVitaVariableName(0xBE43BB07u, 0x3CE6109Du) == "_Ctype" &&
+               ResolveVitaVariableName(0xF7629240u, 0xBFEF56B5u) == "_ZSt7nothrow",
+               "imported variable NID resolution failed")) return 15;
     const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
     if (!Check(kernel_thread.symbol && kernel_thread.symbol->name == "sceKernelGetThreadId",
                "kernel import NID resolution failed")) return 14;
@@ -119,6 +122,7 @@ int main() {
         !Check(loaded.module_info_va == 0x81000100 && loaded.module_start_va == 0x81000200,
                "module-info/module_start translation mismatch") ||
         !Check(loaded.relocation_count == 2, "SCE relocation count mismatch") ||
+        !Check(loaded.patched_function_imports == 0, "test disabled import patching but count is nonzero") ||
         !Check(memory.Read32(0x81000400) == 0x81000300, "long ABS32 relocation mismatch") ||
         !Check(memory.Read32(0x81000500) == 0x81000300, "short ABS32 relocation mismatch") ||
         !Check(memory.Read8(0x81000800) == 0, "PT_LOAD BSS was not zero-filled")) return 10;
