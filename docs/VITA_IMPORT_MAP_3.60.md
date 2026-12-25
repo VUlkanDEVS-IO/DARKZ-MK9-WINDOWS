@@ -87,6 +87,6 @@ This defines the first D3D11 compatibility work: resource and memory translation
 
 1. Run `tools/vita_elf_audit.py` against the extracted ELF image.
 2. Place the official Vita headers YAML files under `nid-db/360`.
-3. Run `tools/resolve_vita_nids.py vita-elf-audit.json --db-dir nid-db --firmware 360 -o vita-import-map.json`.
+3. Run `tools/resolve_vita_nids.py vita-elf-audit.json --db-dir nid-db --firmware 360 --extra-nid-csv data/extra_vita_nids.csv -o vita-import-map.json`.
 
 The complete table contains 44 import descriptors. Fourteen SceMp4 function names are cross-referenced from Vita3K's NID table; this supplemental source is kept separate from the exact Vita headers library-NID matching. The local full JSON report is generated under `Downloads\\DARKZ-MK9-WINDOWS\\reverse\\vita\\vita-import-map.json`. It retains each import NID, stub address, resolved function name (where available), and database match information.
