@@ -85,7 +85,10 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         endif()
     endif()
 
+    find_package(nlohmann_json CONFIG REQUIRED)
+
     add_library(darkz_arm_runtime STATIC
+        src/graphics/gxm_shader_database.cpp
         src/cpu/guest_memory.cpp
         src/cpu/import_dispatcher.cpp
         src/cpu/libc_hle.cpp
@@ -99,7 +102,7 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     )
     target_include_directories(darkz_arm_runtime PUBLIC src)
     target_compile_features(darkz_arm_runtime PUBLIC cxx_std_20)
-    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32)
+    target_link_libraries(darkz_arm_runtime PUBLIC dynarmic darkz_graphics_d3d11 user32 nlohmann_json::nlohmann_json)
     if(TARGET darkz_angle_gles)
         target_link_libraries(darkz_arm_runtime PUBLIC darkz_angle_gles)
         target_compile_definitions(darkz_arm_runtime PUBLIC DARKZ_HAS_ANGLE=1)
@@ -156,6 +159,11 @@ if(BUILD_TESTING)
     endif()
 
     if(TARGET darkz_arm_runtime)
+        add_executable(darkz_gxm_shader_database_tests tests/gxm_shader_database_tests.cpp)
+        target_link_libraries(darkz_gxm_shader_database_tests PRIVATE darkz_arm_runtime)
+        target_compile_features(darkz_gxm_shader_database_tests PRIVATE cxx_std_20)
+        add_test(NAME gxm_shader_database_contract COMMAND darkz_gxm_shader_database_tests)
+
         add_executable(darkz_arm_jit_tests tests/arm_jit_tests.cpp)
         target_link_libraries(darkz_arm_jit_tests PRIVATE darkz_arm_runtime)
         target_compile_features(darkz_arm_jit_tests PRIVATE cxx_std_20)
