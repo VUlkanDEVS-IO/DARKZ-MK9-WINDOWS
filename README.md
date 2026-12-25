@@ -2,8 +2,8 @@
 
 Windows port engineering for the user's existing Mortal Kombat 9 PortVerse package.
 
-> **Build 005 is an ARMv7 execution-runtime foundation, not a playable game.**
-> It adds a Dynarmic A32 JIT runtime, a 32-bit guest-memory page table, and SVC-based Vita import dispatch. The ELF loader, Vita HLE services, shader translation and game boot remain pending.
+> **Build 006 is a validated ELF-loading and ABI foundation, not a playable game.**
+> The original `eboot.bin` now maps its two loadable segments and patches all 563 function imports. `module_start` is identified but is not invoked: ten imported variables and substantial kernel/GXM services remain unresolved.
 
 ## Current engineering results
 
@@ -13,6 +13,15 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 - All **78 SceGxm imports** are named; static analysis found **242 GXM call sites across 53,271 ARM/Thumb functions**.
 - The GXM initialization path configures a **960×544** ABGR8 color surface with a 1024-pixel stride and S8D24 depth/stencil.
 - The Windows host graphics backend is Direct3D 11; Vulkan 1.2 and Direct3D 12 are not required.
+
+## Build 006
+
+- `VitaElfLoader` maps the real fixed-address `ET_SCE_EXEC` segments, zeroes BSS, handles supported packed SCE relocations, and validates module metadata.
+- Real local `eboot.bin` probe: two segments mapped at `0x81000000`, module info `0x81C1DAB8`, module start `0x81003194`, 563 function stubs patched, zero relocation entries, ten variable imports unresolved.
+- C++ ABI HLE: guard acquire/release, optional abort, `__cxa_atexit`, `__aeabi_atexit`, and DSO handle registration.
+- Initial kernel HLE: synthetic main-thread ID and process-time calls; full scheduler and synchronization services remain pending.
+- NID resolver/catalog: all 78 GXM imports are named and grouped for the future D3D11 backend; this is not yet a renderer implementation.
+- Five local CTest contracts pass on Windows.
 
 ## Build 005
 
@@ -39,15 +48,15 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## Next work before the real game boots
 
-1. Load the two ELF `PT_LOAD` segments and honor the recovered module metadata and segment-relative offsets.
-2. Patch all 563 Vita import stubs and implement startup HLE services (C runtime, kernel, memory, process and thread services).
-3. Recreate the Vita runtime lifecycle and thread scheduling.
+1. Resolve the ten imported variable objects with correct guest ABI layouts and function targets.
+2. Implement the kernel/thread/mutex/semaphore/event services reached by startup.
+3. Call `module_start` under a controlled guest execution environment and trace the first failing import.
 4. Implement GXM context, ring buffers, surfaces and draw submission on D3D11.
 5. Reverse-engineer GXP/USC shader assets and build a real shader translation path to HLSL.
 6. Port audio, video, filesystem, networking, input, saves and the remaining Vita services.
 7. Validate startup, menu, rendering and actual gameplay.
 
-See [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
+See [Build 006 ELF loader and ABI](docs/BUILD006_ELF_LOADER_ABI.md), [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
 
 ## Legal and technical boundary
 
