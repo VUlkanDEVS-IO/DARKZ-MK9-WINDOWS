@@ -2,58 +2,53 @@
 
 Windows port engineering for the user's existing Mortal Kombat 9 PortVerse package.
 
-> **Build 003 is a Windows platform-adaptation foundation, not a playable game.**
-> It adds a Direct3D 11 renderer lifecycle and bounded on-demand asset streaming.
-> Vita CPU translation, system imports, full graphics translation and game boot
-> are still pending.
+> **Build 005 is an ARMv7 execution-runtime foundation, not a playable game.**
+> It adds a Dynarmic A32 JIT runtime, a 32-bit guest-memory page table, and SVC-based Vita import dispatch. The ELF loader, Vita HLE services, shader translation and game boot remain pending.
 
-## Build 003
+## Current engineering results
+
+- The original \`eboot.bin\` is ELF32 little-endian ARM, \`ET_SCE_EXEC\`; its module metadata identifies \`MK9Game_Retail\`.
+- The full import table contains **44 libraries, 563 imported functions and 10 variables**.
+- **557 of 563 function names** are resolved through Vita headers 3.60 plus a supplemental Vita3K SceMp4 NID cross-reference. Six function names remain unresolved.
+- All **78 SceGxm imports** are named; static analysis found **242 GXM call sites across 53,271 ARM/Thumb functions**.
+- The GXM initialization path configures a **960×544** ABGR8 color surface with a 1024-pixel stride and S8D24 depth/stencil.
+- The Windows host graphics backend is Direct3D 11; Vulkan 1.2 and Direct3D 12 are not required.
+
+## Build 005
 
 - Windows x64 C++20 project.
-- Direct3D 11 renderer: hardware device, feature-level fallback, swap chain,
-  resize, clear and present.
-- WARP fallback for diagnostics on systems without a usable hardware device.
-- Asset range streaming from the original data directory; no full-archive preload.
-- Path traversal and out-of-range read checks.
-- Automated architecture and asset-streaming tests.
-- GitHub Actions Windows build/test workflow.
-
-## Target and size goals
-
-The primary graphics target is Direct3D 11, suitable for the user's Intel HD
-Graphics 4600. Vulkan 1.2 and Direct3D 12 are not required.
-
-The complete Windows distribution must remain at or below **4 GB**, with a
-smaller result preferred. The current supplied archive remains the only game
-data source; no alternate release is downloaded or mixed in. Linux/R36S-only
-runtime components may be excluded only after proving they are not game data
-or required compatibility inputs.
+- Dynarmic A32 JIT, pinned to a specific upstream commit, for ARMv7-A and Thumb-2 guest code translated to x86-64 at runtime.
+- 32-bit guest memory mapped through Dynarmic's page table.
+- Import stub patching: ARM \`SVC #id; BX LR\` dispatches into registered native C++ handlers.
+- Synthetic ARM JIT test verifies SVC dispatch, host return-value propagation and unhandled-import reporting.
+- Direct3D 11 renderer lifecycle and bounded on-demand asset streaming remain in the project.
+- GitHub Actions Windows build/test workflow uses vcpkg for Dynarmic's Boost header dependency.
 
 ## Build locally
 
-Requirements: Windows 10/11 x64, CMake 3.24+, and Visual Studio 2022 C++ Build
-Tools.
+Requirements: Windows 10/11 x64, CMake 3.25+, Visual Studio 2022 C++ Build Tools, Git and vcpkg.
 
-```powershell
-cmake -S . -B build -A x64 -DBUILD_TESTING=ON
+\`\`\`powershell
+vcpkg install --triplet x64-windows
+cmake -S . -B build -A x64 -DBUILD_TESTING=ON \`
+  -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \`
+  -DVCPKG_TARGET_TRIPLET=x64-windows
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
-```
+\`\`\`
 
-## Remaining work before the real game boots
+## Next work before the real game boots
 
-- Translate/recompile the Vita ARM game code for Windows x64.
-- Resolve Vita imports/NIDs and implement the required system services.
-- Translate SceGxm commands, shaders, textures and render targets to D3D11.
-- Rebuild the CPU vertex/shader routines.
-- Port input, audio, video, filesystem, threading and save services.
-- Integrate the supplied game data and validate actual gameplay.
+1. Load the two ELF \`PT_LOAD\` segments and honor the recovered module metadata and segment-relative offsets.
+2. Patch all 563 Vita import stubs and implement startup HLE services (C runtime, kernel, memory, process and thread services).
+3. Recreate the Vita runtime lifecycle and thread scheduling.
+4. Implement GXM context, ring buffers, surfaces and draw submission on D3D11.
+5. Reverse-engineer GXP/USC shader assets and build a real shader translation path to HLSL.
+6. Port audio, video, filesystem, networking, input, saves and the remaining Vita services.
+7. Validate startup, menu, rendering and actual gameplay.
 
-See [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md) and
-[the technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
+See [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
 
 ## Legal and technical boundary
 
-This repository contains original engineering code and documentation only.
-It does not distribute game assets, firmware, keys, or third-party proprietary
-binaries. Use only game data and components the user is authorized to use.
+This repository contains original engineering code and documentation only. It does not distribute game assets, firmware, keys, or third-party proprietary binaries. Use only game data and components the user is authorized to use.
