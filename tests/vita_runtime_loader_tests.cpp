@@ -135,6 +135,88 @@ int main() {
         return 11;
     }
 
+
+    // Relocatable SCE module with a real export table, three relocated
+    // export pointers, and a Thumb MOVW/MOVT address pair.
+    std::vector<std::uint8_t> prx(0x948, 0);
+    prx[0] = 0x7F; prx[1] = 'E'; prx[2] = 'L'; prx[3] = 'F';
+    prx[4] = 1; prx[5] = 1; prx[6] = 1;
+    Put16(prx, 16, 0xFE04); Put16(prx, 18, 40); Put32(prx, 20, 1);
+    Put32(prx, 24, 0x100); Put32(prx, 28, 52);
+    Put16(prx, 40, 52); Put16(prx, 42, 32); Put16(prx, 44, 2);
+    Put32(prx, 52, 1); Put32(prx, 56, 0x100); Put32(prx, 60, 0x81000000);
+    Put32(prx, 64, 0); Put32(prx, 68, 0x800); Put32(prx, 72, 0x900);
+    Put32(prx, 76, 5); Put32(prx, 80, 0x1000);
+    Put32(prx, 84, 0x60000000); Put32(prx, 88, 0x900);
+    Put32(prx, 100, 72); Put32(prx, 104, 72); Put32(prx, 112, 4);
+
+    // sce_module_info at segment 0 + 0x100.
+    Put16(prx, 0x202, 0x0101);
+    const char prx_name[] = "TESTMOD";
+    for (std::size_t i = 0; i < sizeof(prx_name); ++i)
+        prx[0x204 + i] = static_cast<std::uint8_t>(prx_name[i]);
+    prx[0x21F] = 6;
+    Put32(prx, 0x224, 0x200); // export_top
+    Put32(prx, 0x228, 0x220); // export_end
+    Put32(prx, 0x244, 0x500); // module_start
+
+    // One SceLibc-like exported variable: NID -> guest data address.
+    Put16(prx, 0x300, 0x20); Put16(prx, 0x302, 1); Put16(prx, 0x304, 1);
+    Put16(prx, 0x306, 0); Put16(prx, 0x308, 1);
+    Put32(prx, 0x310, 0x12345678);
+    Put32(prx, 0x314, 0x81000480);
+    Put32(prx, 0x318, 0x81000400);
+    Put32(prx, 0x31C, 0x81000410);
+    Put32(prx, 0x500, 0xDEADBEEF);
+    Put32(prx, 0x510, 0x81000420);
+    Put32(prx, 0x520, 0xAABBCCDD);
+    Put16(prx, 0x600, 0xF240); Put16(prx, 0x602, 0x0000); // MOVW r0, #0
+    Put16(prx, 0x604, 0xF2C0); Put16(prx, 0x606, 0x0000); // MOVT r0, #0
+
+    const auto put_long_reloc = [&prx](std::size_t at, std::uint32_t code,
+                                       std::uint32_t addend, std::uint32_t offset) {
+        Put32(prx, at, code << 8); Put32(prx, at + 4, addend); Put32(prx, at + 8, offset);
+    };
+    put_long_reloc(0x900, 2, 0x480, 0x214);
+    put_long_reloc(0x90C, 2, 0x400, 0x218);
+    put_long_reloc(0x918, 2, 0x410, 0x21C);
+    put_long_reloc(0x924, 2, 0x420, 0x410);
+    put_long_reloc(0x930, 47, 0x500, 0x500);
+    put_long_reloc(0x93C, 48, 0x500, 0x504);
+
+    GuestMemory module_memory;
+    VitaLoadOptions prx_options{};
+    prx_options.load_bias = -0x10000000ll;
+    prx_options.patch_audited_function_imports = false;
+    prx_options.resolve_audited_variable_imports = false;
+    const auto prx_loaded = VitaElfLoader::Load(prx, module_memory, prx_options);
+    const auto movw_imm = static_cast<std::uint16_t>(
+        ((module_memory.Read16(0x71000500) & 0x000Fu) << 12) |
+        ((module_memory.Read16(0x71000500) & 0x0400u) << 1) |
+        ((module_memory.Read16(0x71000502) & 0x7000u) >> 4) |
+        (module_memory.Read16(0x71000502) & 0x00FFu));
+    const auto movt_imm = static_cast<std::uint16_t>(
+        ((module_memory.Read16(0x71000504) & 0x000Fu) << 12) |
+        ((module_memory.Read16(0x71000504) & 0x0400u) << 1) |
+        ((module_memory.Read16(0x71000506) & 0x7000u) >> 4) |
+        (module_memory.Read16(0x71000506) & 0x00FFu));
+    if (!Check(prx_loaded.loaded, prx_loaded.error.c_str()) ||
+        !Check(prx_loaded.module_name == "TESTMOD", "ET_SCE_RELEXEC module name mismatch") ||
+        !Check(prx_loaded.module_start_va == 0x71000500, "ET_SCE_RELEXEC module_start bias mismatch") ||
+        !Check(prx_loaded.relocation_count == 6, "ET_SCE_RELEXEC relocation count mismatch") ||
+        !Check(prx_loaded.exported_variables.size() == 1, "SCE variable export count mismatch") ||
+        !Check(prx_loaded.exported_variables[0].library_nid == 0x12345678 &&
+               prx_loaded.exported_variables[0].variable_nid == 0xDEADBEEF &&
+               prx_loaded.exported_variables[0].guest_address == 0x71000420,
+               "SCE variable export NID/address mismatch") ||
+        !Check(module_memory.Read32(0x71000218) == 0x71000400 &&
+               module_memory.Read32(0x7100021C) == 0x71000410 &&
+               module_memory.Read32(0x71000410) == 0x71000420,
+               "relocated SCE export pointer mismatch") ||
+        !Check((static_cast<std::uint32_t>(movt_imm) << 16 | movw_imm) == 0x71000500,
+               "Thumb MOVW/MOVT relocation mismatch")) return 17;
+    if (!module_memory.UnmapRegion(0x71000000)) return 18;
+
     std::cout << "C++ ABI guards/destructor registration, kernel identity, PT_LOAD/BSS, "
                  "module_start and long/short SCE relocations passed\n";
     return 0;
