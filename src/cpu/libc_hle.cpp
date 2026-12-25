@@ -14,13 +14,6 @@ constexpr std::uint32_t SceLibKernel = 0xCAE9ACE6u;
 constexpr std::uint32_t MaxCopyBytes = 0x10000000u;
 constexpr std::uint32_t MaxStringScan = 0x01000000u;
 
-bool WriteBytes(GuestMemory& memory, std::uint32_t dst, const std::uint8_t* bytes, std::uint32_t size) {
-    if (size > MaxCopyBytes || static_cast<std::uint64_t>(dst) + size > (std::uint64_t{1} << 32))
-        return false;
-    for (std::uint32_t i = 0; i < size; ++i)
-        if (!memory.Write8(dst + i, bytes[i])) return false;
-    return true;
-}
 
 std::uint8_t LowerAscii(std::uint8_t value) {
     if (value >= 'A' && value <= 'Z')
