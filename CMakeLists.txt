@@ -50,6 +50,17 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     )
     FetchContent_MakeAvailable(dynarmic)
 
+    # Dynarmic consumes Boost headers directly. vcpkg's boost-headers port
+    # installs an imported target but does not force it into Dynarmic's usage
+    # requirements, so propagate it explicitly. Keep the manual include-root
+    # path for developer builds that provide Boost outside vcpkg.
+    if(Boost_INCLUDE_DIR AND EXISTS "${Boost_INCLUDE_DIR}/boost/variant.hpp")
+        target_include_directories(dynarmic PUBLIC "${Boost_INCLUDE_DIR}")
+    else()
+        find_package(boost_headers CONFIG REQUIRED)
+        target_link_libraries(dynarmic PUBLIC Boost::headers)
+    endif()
+
     add_library(darkz_arm_runtime STATIC
         src/cpu/guest_memory.cpp
         src/cpu/import_dispatcher.cpp
