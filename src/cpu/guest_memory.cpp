@@ -47,7 +47,11 @@ bool GuestMemory::MapRegion(std::uint32_t guest_base, std::size_t memory_size,
     return true;
 }
 
-bool GuestMemory::IsMapped(std::uint32_t address, std::size_t size) const noexcept {\n    return FindRegion(address, size) != nullptr;\n}\n\nbool GuestMemory::UnmapRegion(std::uint32_t guest_base) noexcept {
+bool GuestMemory::IsMapped(std::uint32_t address, std::size_t size) const noexcept {
+    return FindRegion(address, size) != nullptr;
+}
+
+bool GuestMemory::UnmapRegion(std::uint32_t guest_base) noexcept {
     const auto it = std::find_if(regions_.begin(), regions_.end(),
         [guest_base](const Region& region) { return region.base == guest_base; });
     if (it == regions_.end()) return false;
