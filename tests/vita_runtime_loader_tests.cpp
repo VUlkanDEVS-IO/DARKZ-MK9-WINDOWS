@@ -5,6 +5,7 @@
 #include "cpu/libc_hle.hpp"
 #include "cpu/vita_elf_loader.hpp"
 #include "cpu/vita_kernel_hle.hpp"
+#include "cpu/vita_import_registry.hpp"
 
 #include <array>
 #include <cstdint>
@@ -48,6 +49,14 @@ int main() {
         std::cerr << "Kernel HLE registration failed\n";
         return 4;
     }
+
+    if (!Check(EnumerateGxmImports().size() == 78, "GXM import catalog count mismatch")) return 12;
+    const auto gxm_init = ResolveGxmImport(0xB0F1E4ECu);
+    if (!Check(gxm_init.symbol && gxm_init.symbol->name == "sceGxmInitialize" &&
+               gxm_init.gxm_operation == GxmOperation::Initialization, "GXM initialize NID resolution failed")) return 13;
+    const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
+    if (!Check(kernel_thread.symbol && kernel_thread.symbol->name == "sceKernelGetThreadId",
+               "kernel import NID resolution failed")) return 14;
 
     ImportDispatcher::Registers regs{};
     regs[0] = 0x1800;
