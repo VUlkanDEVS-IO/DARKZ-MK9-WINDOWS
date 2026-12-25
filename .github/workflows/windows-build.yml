@@ -35,19 +35,21 @@ jobs:
       - name: Build
         run: cmake --build build --config Release --parallel
 
-      - name: Test
-        run: ctest --test-dir build -C Release --output-on-failure
-
       - name: Stage ANGLE Direct3D 11 runtime
         shell: pwsh
         run: |
           $dlls = Get-ChildItem -Path @("build", "vcpkg_installed") -Filter "*.dll" -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -in @("libEGL.dll", "libGLESv2.dll") }
+            Where-Object { $_.Name -in @("libEGL.dll", "libGLESv2.dll", "libANGLE.dll") }
           foreach ($name in @("libEGL.dll", "libGLESv2.dll")) {
             $dll = $dlls | Where-Object Name -eq $name | Select-Object -First 1
             if (-not $dll) { throw "ANGLE runtime DLL missing: $name" }
             Copy-Item $dll.FullName "build/Release/$name" -Force
           }
+          $angle = $dlls | Where-Object Name -eq "libANGLE.dll" | Select-Object -First 1
+          if ($angle) { Copy-Item $angle.FullName "build/Release/libANGLE.dll" -Force }
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Upload Build 008 Windows x64 engineering artifacts
         uses: actions/upload-artifact@v4
@@ -59,6 +61,7 @@ jobs:
             build/Release/darkz_gxm_shader_database_tests.exe
             build/Release/libEGL.dll
             build/Release/libGLESv2.dll
+            build/Release/libANGLE.dll
             build/Release/darkz_asset_stream_tests.exe
             build/Release/darkz_arm_jit_tests.exe
             build/Release/darkz_import_dispatch_tests.exe
