@@ -34,7 +34,7 @@ Then pass `--nid-csv vita-nids.csv`. The tool deliberately does not invent names
 
 ## Results against the supplied eboot.bin
 
-The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers, zero section headers, and a loadable executable segment plus a writable segment and a SCE-specific third segment.
+The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers and zero section headers. The first two segments are `PT_LOAD`; the third is `PT_SCE_UNK (0x70000001)`, not the documented `PT_SCE_RELA` type. The scanner therefore discovers import records structurally in the loadable segments. A valid `sce_module_info` record was not recovered from this stripped image.
 
 A structural scan of the loadable segments found **41 import libraries, 517 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
 
