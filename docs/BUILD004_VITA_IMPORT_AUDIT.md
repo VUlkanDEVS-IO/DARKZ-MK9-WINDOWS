@@ -34,12 +34,12 @@ Then pass `--nid-csv vita-nids.csv`. The tool deliberately does not invent names
 
 ## Results against the supplied eboot.bin
 
-The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers and zero section headers. The first two segments are `PT_LOAD`; the third is `PT_SCE_UNK (0x70000001)`, not the documented `PT_SCE_RELA` type. The scanner therefore discovers import records structurally in the loadable segments. A valid `sce_module_info` record was not recovered from this stripped image.
+The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The `sce_module_info` record identifies the module as `MK9Game_Retail` (module NID `0xab5e7564`) and exposes segment-relative import/export and ARM unwind-table ranges. The `module_start` offset is `0x3194`. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers and zero section headers. The first two segments are `PT_LOAD`; the third is `PT_SCE_UNK (0x70000001)`, not the documented `PT_SCE_RELA` type. The scanner therefore discovers import records structurally in the loadable segments. A valid `sce_module_info` record was not recovered from this stripped image.
 
-A structural scan of the loadable segments found **41 import libraries, 517 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
+A structural scan of the loadable segments found **44 import libraries, 563 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
 
-- **40 of 41 libraries** match the 3.60 database by exact library NID.
-- **497 of 498 functions** in those 40 libraries resolve to names.
+- **43 of 44 libraries** match the 3.60 database by exact library NID.
+- **543 of 544 functions** in those 43 libraries resolve to names.
 - **10 of 10 imported variables** resolve.
 - `SceGxm` matches exactly: **78/78 functions resolved**.
 - Remaining unresolved surface: `SceMp4` (19 functions; no matching entry in the selected public NID database) and one `SceThreadmgr` NID (`0x0c8a38e1`) not present in that library's 3.60 function list.
