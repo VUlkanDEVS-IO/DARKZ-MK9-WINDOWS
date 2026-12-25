@@ -4,7 +4,7 @@
 #include <functional>
 #include <optional>
 #include <span>
-#include <string>
+#include <string>\n#include <utility>
 #include <vector>
 
 namespace darkz::cpu {
@@ -35,7 +35,7 @@ struct VitaLoadOptions {
     // ET_SCE_EXEC is fixed-address by default. A non-zero bias is useful for
     // controlled tests or a future ET_SCE_RELEXEC loader.
     std::uint32_t load_bias{};
-    bool patch_audited_function_imports{true};
+    bool patch_audited_function_imports{true};\n    bool resolve_audited_variable_imports{true};
     std::function<std::optional<std::uint32_t>(std::uint32_t library_nid,
                                                 std::uint32_t variable_nid)> resolve_variable;
 };
