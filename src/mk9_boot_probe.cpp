@@ -111,7 +111,7 @@ int main(int argc, char** argv) {
     runtime.Registers()[0] = 0; // size = 0
     runtime.Registers()[1] = 0; // argp = nullptr
     std::cout << "module_start_isa=" << (thumb_entry ? "Thumb" : "ARM") << "\n";
-    const auto run = runtime.RunForTicks(1000000);
+    const auto run = runtime.RunForTicks(20000000);
     const auto& regs = runtime.Registers();
 
     std::cout << "module_start_stop=" << Reason(run.reason)
