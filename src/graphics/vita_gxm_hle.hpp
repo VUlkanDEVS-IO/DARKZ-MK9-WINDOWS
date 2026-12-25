@@ -9,6 +9,7 @@
 #endif
 #include <windows.h>
 #include <cstdint>
+#include <filesystem>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -16,6 +17,7 @@
 #include "cpu/guest_memory.hpp"
 #include "cpu/import_dispatcher.hpp"
 #include "graphics/d3d11_renderer.hpp"
+#include "graphics/gxm_shader_database.hpp"
 
 namespace darkz::graphics {
 
@@ -25,6 +27,8 @@ public:
     ~VitaGxmRuntime();
 
     bool Register(cpu::ImportDispatcher& dispatcher);
+    bool LoadShaderDatabase(const std::filesystem::path& index_file, std::string& error);
+    const GxmShaderDatabase& ShaderDatabase() const noexcept { return shader_database_; }
     bool initialized() const noexcept { return initialized_; }
     void Shutdown() noexcept;
 
@@ -80,6 +84,8 @@ private:
         std::uint32_t patcher{};
         std::uint32_t program_address{};
         std::uint32_t program_type{};
+        std::string normalized_shader_hash;
+        std::string shader_source;
     };
     struct PatchedProgram {
         std::uint32_t guest_handle{};
@@ -100,6 +106,8 @@ private:
     cpu::GuestMemory& memory_;
     HWND window_{};
     D3D11Renderer renderer_;
+    GxmShaderDatabase shader_database_;
+    std::uint32_t shader_lookup_failures_{};
     bool initialized_{};
     std::uint32_t parameter_buffer_size_{};
     std::uint32_t display_queue_pending_count_{};
