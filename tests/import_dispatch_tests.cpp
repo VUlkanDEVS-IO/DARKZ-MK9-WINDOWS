@@ -83,9 +83,17 @@ int main() {
     if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x9CC2BFDFu, regs, memory), "memcmp dispatch failed") ||
         !Check(static_cast<std::int32_t>(regs[0]) == 0, "memcmp result mismatch")) return 12;
 
-    regs = {}; regs[0] = 0x1400; regs[1] = 'L'; regs[2] = 5;
-    if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x407D6153u, regs, memory), "memchr dispatch failed") ||
-        !Check(regs[0] == 0x1402, "memchr result mismatch")) return 13;
+    regs = {}; regs[0] = source; regs[1] = 0x1400; regs[2] = 5;
+    if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0xB54C0BE4u, regs, memory), "strncasecmp dispatch failed") ||
+        !Check(static_cast<std::int32_t>(regs[0]) == 0, "strncasecmp result mismatch")) return 13;
+
+    regs = {}; regs[0] = 0x1400; regs[1] = 'L';
+    if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x6E728AAEu, regs, memory), "strrchr dispatch failed") ||
+        !Check(regs[0] == 0x1403, "strrchr result mismatch")) return 14;
+
+    regs = {}; regs[0] = 0x1600; regs[1] = source; regs[2] = sizeof(hello);
+    if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x14E9DBD7u, regs, memory), "sceClibMemcpy dispatch failed") ||
+        !Check(memory.Read8(0x1600) == 'h' && memory.Read8(0x1604) == 'o', "sceClibMemcpy result mismatch")) return 15;
 
     // The audited executable uses 16-byte import slots; patch every function
     // stub and verify its SVC ID plus BX LR/NOP tail.
