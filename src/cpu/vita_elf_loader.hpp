@@ -28,6 +28,7 @@ struct VitaLoadResult {
     std::uint32_t module_start_va{};
     std::uint32_t entry_field{};
     std::size_t relocation_count{};
+    std::size_t patched_function_imports{};
     std::vector<VitaLoadedSegment> segments;
     std::vector<std::pair<std::uint32_t, std::uint32_t>> unresolved_variables;
 };
