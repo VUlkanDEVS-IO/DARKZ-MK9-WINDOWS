@@ -50,28 +50,22 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     )
     FetchContent_MakeAvailable(dynarmic)
 
-    # Dynarmic includes Boost headers in its own translation units. Resolve
-    # the actual include root explicitly: this works with vcpkg manifest mode
-    # (build/vcpkg_installed/<triplet>/include) and standalone Boost SDKs.
-    set(_darkz_boost_include "")
+    # Dynarmic includes Boost headers in its own translation units. Prefer
+    # an explicitly supplied header root for local SDK builds; in vcpkg
+    # manifest mode, load the canonical Boost package config and its headers
+    # target from the installed triplet.
     if(Boost_INCLUDE_DIR AND EXISTS "${Boost_INCLUDE_DIR}/boost/variant.hpp")
-        set(_darkz_boost_include "${Boost_INCLUDE_DIR}")
-    elseif(DEFINED VCPKG_INSTALLED_DIR AND DEFINED VCPKG_TARGET_TRIPLET)
-        set(_darkz_vcpkg_boost_include
-            "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/include")
-        if(EXISTS "${_darkz_vcpkg_boost_include}/boost/variant.hpp")
-            set(_darkz_boost_include "${_darkz_vcpkg_boost_include}")
+        target_include_directories(dynarmic SYSTEM PUBLIC "${Boost_INCLUDE_DIR}")
+    else()
+        find_package(Boost CONFIG REQUIRED)
+        if(TARGET Boost::headers)
+            target_link_libraries(dynarmic PUBLIC Boost::headers)
+        elseif(Boost_INCLUDE_DIRS)
+            target_include_directories(dynarmic SYSTEM PUBLIC ${Boost_INCLUDE_DIRS})
+        else()
+            message(FATAL_ERROR "BoostConfig.cmake was found, but no Boost header include directory was exported.")
         endif()
     endif()
-
-    if(NOT _darkz_boost_include)
-        message(FATAL_ERROR
-            "Boost headers were not found. Expected boost/variant.hpp under "
-            "Boost_INCLUDE_DIR or the vcpkg installed include directory.")
-    endif()
-
-    message(STATUS "Dynarmic Boost headers: ${_darkz_boost_include}")
-    target_include_directories(dynarmic SYSTEM PUBLIC "${_darkz_boost_include}")
 
     add_library(darkz_arm_runtime STATIC
         src/cpu/guest_memory.cpp
