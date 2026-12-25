@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Resolve Vita import NIDs using a local vitasdk/vita-headers db/<firmware> tree."""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import re
+from pathlib import Path
+
+
+def parse_library_yaml(path: Path, library_name: str):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    target_indent = None
+    start = None
+    for i, line in enumerate(lines):
+        m = re.match(r"^(\s*)([^:#][^:]*):\s*$", line)
+        if m and m.group(2).strip() == library_name and len(m.group(1)) >= 4:
+            target_indent = len(m.group(1))
+            start = i + 1
+            break
+    if start is None:
+        return None, {}, {}
+    block = []
+    for line in lines[start:]:
+        if line.strip():
+            indent = len(line) - len(line.lstrip())
+            if indent <= target_indent:
+                break
+        block.append(line)
+
+    library_nid = None
+    functions, variables = {}, {}
+    section = None
+    for line in block:
+        stripped = line.strip()
+        if stripped == "functions:":
+            section = "functions"
+            continue
+        if stripped == "variables:":
+            section = "variables"
+            continue
+        m = re.match(r"^([A-Za-z_.$][A-Za-z0-9_.$@]*):\s*(0x[0-9A-Fa-f]+)\s*$", stripped)
+        if m and section:
+            target = functions if section == "functions" else variables
+            target[int(m.group(2), 16)] = m.group(1)
+        elif re.match(r"^[A-Za-z_][A-Za-z0-9_]*:\s*$", stripped):
+            section = None
+        elif stripped.startswith("nid:"):
+            m = re.search(r"0x([0-9A-Fa-f]+)", stripped)
+            if m and library_nid is None:
+                library_nid = int(m.group(1), 16)
+    return library_nid, functions, variables
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("audit_json", type=Path)
+    ap.add_argument("--db-dir", type=Path, required=True, help="Path to vita-headers/db")
+    ap.add_argument("--firmware", default="360", help="NID database folder, e.g. 360")
+    ap.add_argument("-o", "--output", type=Path, default=Path("vita-import-map.json"))
+    args = ap.parse_args()
+
+    report = json.loads(args.audit_json.read_text(encoding="utf-8"))
+    db = args.db_dir / args.firmware
+    if not db.is_dir():
+        raise SystemExit(f"NID database folder not found: {db}")
+
+    summary = []
+    total_functions = total_resolved = total_variables = variables_resolved = 0
+    for lib in report.get("imports", []):
+        name = lib.get("library_name", "")
+        path = db / f"{name}.yml"
+        if not name or not path.is_file():
+            lib["nid_database"] = "not_found"
+            continue
+        db_nid, fn_map, var_map = parse_library_yaml(path, name)
+        try:
+            import_nid = int(lib["library_nid"], 16)
+        except (KeyError, ValueError):
+            import_nid = None
+        lib["nid_database"] = str(args.firmware)
+        lib["database_library_nid"] = f"0x{db_nid:08x}" if db_nid is not None else None
+        lib["library_nid_matches_database"] = db_nid == import_nid
+        if db_nid != import_nid:
+            lib["nid_warning"] = "Library NID mismatch; function names are not applied."
+            continue
+
+        for fn in lib.get("functions", []):
+            total_functions += 1
+            if fn.get("nid"):
+                resolved = fn_map.get(int(fn["nid"], 16))
+                if resolved:
+                    fn["resolved_name"] = resolved
+                    total_resolved += 1
+        for var in lib.get("variables", []):
+            total_variables += 1
+            if var.get("nid"):
+                resolved = var_map.get(int(var["nid"], 16))
+                if resolved:
+                    var["resolved_name"] = resolved
+                    variables_resolved += 1
+        summary.append({
+            "library": name,
+            "library_nid": lib.get("library_nid"),
+            "library_nid_matches_database": db_nid == import_nid,
+            "functions_in_binary": lib.get("function_count", 0),
+            "functions_resolved": sum(bool(x.get("resolved_name")) for x in lib.get("functions", [])),
+            "database_functions": len(fn_map),
+        })
+
+    report["nid_database"] = f"vita-headers/db/{args.firmware}"
+    report["nid_resolution_summary"] = {
+        "libraries_with_database": len(summary),
+        "functions_total": total_functions,
+        "functions_resolved": total_resolved,
+        "variables_total": total_variables,
+        "variables_resolved": variables_resolved,
+        "libraries": summary,
+    }
+    args.output.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"Libraries with matching DB: {len(summary)}")
+    print(f"Function NIDs resolved: {total_resolved}/{total_functions}")
+    print(f"Variable NIDs resolved: {variables_resolved}/{total_variables}")
+    print(f"JSON report: {args.output}")
+
+
+if __name__ == "__main__":
+    main()
