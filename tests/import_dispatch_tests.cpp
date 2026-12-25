@@ -79,7 +79,7 @@ int main() {
     if (!Check(Dispatch(dispatcher, 0xBE43BB07u, 0xAF5C218Du, regs, memory), "memmove dispatch failed") ||
         !Check(memory.Read8(0x1201) == 'h' && memory.Read8(0x1205) == 'o', "memmove overlap mismatch")) return 11;
 
-    regs = {}; regs[0] = destination; regs[1] = 0x1400; regs[2] = 5;
+    regs = {}; regs[0] = source; regs[1] = other; regs[2] = 5;
     if (!Check(Dispatch(dispatcher, 0xCAE9ACE6u, 0x9CC2BFDFu, regs, memory), "memcmp dispatch failed") ||
         !Check(static_cast<std::int32_t>(regs[0]) == 0, "memcmp result mismatch")) return 12;
 
