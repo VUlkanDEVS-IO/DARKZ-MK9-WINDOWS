@@ -33,11 +33,11 @@ library_nid,function_nid,function_name
 0x12345678,0x87654321,exampleFunction
 ```
 
-Then pass `--nid-csv vita-nids.csv`. The tool deliberately does not invent names when a NID is absent from the supplied database. The local analysis used the official `vitasdk/vita-headers/db/360` files and retained the library NID match as a prerequisite for applying function names.
+The audit tool accepts `--nid-csv` for an exact library/function NID map. The resolver accepts `--extra-nid-csv data/extra_vita_nids.csv` for supplemental mappings. It never invents names for unresolved NIDs.
 
 ## Results against the supplied eboot.bin
 
-The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The `sce_module_info` record identifies the module as `MK9Game_Retail` (module NID `0xab5e7564`) and exposes segment-relative import/export and ARM unwind-table ranges. The `module_start` offset is `0x3194`. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers and zero section headers. The first two segments are `PT_LOAD`; the third is `PT_SCE_UNK (0x70000001)`, not the documented `PT_SCE_RELA` type. The scanner therefore discovers import records structurally in the loadable segments. A valid `sce_module_info` record was not recovered from this stripped image.
+The actual 14,340,714-byte executable was extracted from the user's existing archive and analyzed locally. The `sce_module_info` record identifies the module as `MK9Game_Retail` (module NID `0xab5e7564`) and exposes segment-relative import/export and ARM unwind-table ranges. The `module_start` offset is `0x3194`. The file is ELF32 little-endian ARM, `ET_SCE_EXEC (0xFE00)`, with three program headers and zero section headers. The first two segments are `PT_LOAD`; the third is `PT_SCE_UNK (0x70000001)`, not the documented `PT_SCE_RELA` type. The auditor recovers `sce_module_info` through the segment-relative `e_entry` pointer and uses its segment-relative import/export ranges; structural load-segment scanning remains the fallback.
 
 A structural scan of the loadable segments found **44 import libraries, 563 imported functions, and 10 imported variables**. The library NIDs were cross-checked against the official Vita headers 3.60 database:
 
