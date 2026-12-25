@@ -47,6 +47,18 @@ bool GuestMemory::MapRegion(std::uint32_t guest_base, std::size_t memory_size,
     return true;
 }
 
+bool GuestMemory::UnmapRegion(std::uint32_t guest_base) noexcept {
+    const auto it = std::find_if(regions_.begin(), regions_.end(),
+        [guest_base](const Region& region) { return region.base == guest_base; });
+    if (it == regions_.end()) return false;
+    const std::size_t first_page = it->base >> Dynarmic::A32::UserConfig::PAGE_BITS;
+    const std::size_t page_count = it->mapped_size / PageSize;
+    for (std::size_t i = 0; i < page_count; ++i)
+        (*page_table_)[first_page + i] = nullptr;
+    regions_.erase(it);
+    return true;
+}
+
 const GuestMemory::Region* GuestMemory::FindRegion(std::uint32_t address, std::size_t size) const noexcept {
     const std::uint64_t end = static_cast<std::uint64_t>(address) + size;
     for (const auto& region : regions_) {
