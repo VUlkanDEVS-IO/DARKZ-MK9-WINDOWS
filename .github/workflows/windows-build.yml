@@ -1,0 +1,34 @@
+name: Windows x64 foundation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DBUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Upload diagnostic executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkz-mk9-build001-windows-x64
+          path: build/Release/darkz_host_probe.exe
+          if-no-files-found: error
