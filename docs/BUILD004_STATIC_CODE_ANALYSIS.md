@@ -39,6 +39,42 @@ code-function total. Function boundaries are taken from the recovered
 `.ARM.exidx` range; this is a static boundary inventory, not a proof that all
 functions are reachable in normal gameplay.
 
+### Instruction mix
+
+The 4,461,534 decoded instructions contain 290 distinct Capstone mnemonics.
+The dominant forms are:
+
+| Mnemonic | Count |
+|---|---:|
+| `ldr` | 539,705 |
+| `adds` | 436,464 |
+| `str` | 268,403 |
+| `movw` | 267,724 |
+| `movt` | 251,050 |
+| `movs` | 211,879 |
+| `ldr.w` | 197,019 |
+| `cmp` | 189,023 |
+| `bl` | 143,712 |
+| `str.w` | 138,280 |
+| `blx` | 126,343 |
+| `mov` | 121,933 |
+| `beq` | 105,055 |
+| `add.w` | 91,024 |
+| `b` | 87,276 |
+| `bne` | 75,031 |
+| `cbz` | 68,432 |
+| `vldr` | 63,073 |
+| `add` | 54,776 |
+| `adds.w` | 53,251 |
+
+Other measured groups: 898,187 memory instructions, 276,112 VFP/NEON-class
+instructions, 8,693 IT-block instructions, 3,148 exclusive-memory instructions,
+and 810 coprocessor instructions. The first translation milestone should cover
+Thumb data processing, MOVW/MOVT, loads/stores, branches/calls, IT blocks, and
+VFP loads/stores before attempting the less common instruction forms.
+The full 290-mnemonic histogram is in
+[`analysis/mk9_instruction_mix.json`](../analysis/mk9_instruction_mix.json).
+
 ## Imported-function cross-reference
 
 - 563 function imports were recovered from 44 libraries.
@@ -115,3 +151,19 @@ yet an executable static recompilation, and it does not boot MK9 on Windows.
 The next milestone is a small, testable instruction translator and native
 import-dispatch ABI, beginning with basic ARM/Thumb blocks and the most-used
 runtime imports.
+
+
+## External recompiler reference and licensing decision
+
+The SS-Delta project documents a proven Vita A32/Thumb-to-C++ static
+recompilation pipeline, including Capstone-based inventory, per-instruction
+semantics, function emission, and differential tests. Its shared
+`vita-recomp-kit` source uses a custom `MIT + NO CLAUDE` license rather than a
+standard permissive license. We will use its public technical documentation as
+an architectural reference, but will not vendor or copy its implementation into
+this repository. This keeps the DARKZ runtime and translator independently
+implemented and avoids inheriting that custom license.
+
+References:
+- https://github.com/vita-recomps/ss-delta/blob/main/docs/05-recompiler.md
+- https://github.com/vita-recomps/vita-recomp-kit/blob/main/LICENSE
