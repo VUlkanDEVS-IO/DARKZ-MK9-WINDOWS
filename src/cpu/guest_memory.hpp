@@ -20,7 +20,7 @@ public:
 
     bool MapRegion(std::uint32_t guest_base, std::size_t memory_size,
                    std::span<const std::uint8_t> initial_data = {});
-    bool UnmapRegion(std::uint32_t guest_base) noexcept;
+    bool UnmapRegion(std::uint32_t guest_base) noexcept;\n    bool IsMapped(std::uint32_t address, std::size_t size = 1) const noexcept;
 
     std::uint8_t Read8(std::uint32_t address) const;
     std::uint16_t Read16(std::uint32_t address) const;
