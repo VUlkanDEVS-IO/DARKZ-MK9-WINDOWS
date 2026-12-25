@@ -4,6 +4,7 @@
   "dependencies": [
     "boost-headers",
     "boost-variant",
-    "boost-icl"
+    "boost-icl",
+    "angle"
   ]
 }
