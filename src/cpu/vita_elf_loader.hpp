@@ -19,13 +19,21 @@ struct VitaLoadedSegment {
     std::uint32_t flags{};
 };
 
-struct VitaExportedVariable {\n    std::uint32_t library_nid{};\n    std::uint32_t variable_nid{};\n    std::uint32_t guest_address{};\n};\n\nstruct VitaLoadResult {
+struct VitaExportedVariable {
+    std::uint32_t library_nid{};
+    std::uint32_t variable_nid{};
+    std::uint32_t guest_address{};
+};
+
+struct VitaLoadResult {
     bool loaded{};
     bool can_start{};
     std::string error;
     std::uint32_t image_base{};
     std::uint32_t module_info_va{};
-    std::uint32_t module_start_va{};\n    std::string module_name;\n    std::vector<VitaExportedVariable> exported_variables;
+    std::uint32_t module_start_va{};
+    std::string module_name;
+    std::vector<VitaExportedVariable> exported_variables;
     std::uint32_t entry_field{};
     std::size_t relocation_count{};
     std::size_t patched_function_imports{};
