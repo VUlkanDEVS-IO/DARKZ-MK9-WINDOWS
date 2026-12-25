@@ -57,7 +57,7 @@ int main() {
     if (!Check(ResolveVitaVariableName(0xBE43BB07u, 0x3CE6109Du) == "_Ctype" &&
                ResolveVitaVariableName(0xF7629240u, 0xBFEF56B5u) == "_ZSt7nothrow",
                "imported variable NID resolution failed")) return 15;
-    const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
+    regs = {}; regs[0] = 0;\n    if (!Check(Dispatch(imports, 0x859A24B1u, 0x4B675D05u, regs, memory) && regs[0] == 0,\n               "sceKernelDelayThread HLE contract failed")) return 16;\n    const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
     if (!Check(kernel_thread.symbol && kernel_thread.symbol->name == "sceKernelGetThreadId",
                "kernel import NID resolution failed")) return 14;
 
