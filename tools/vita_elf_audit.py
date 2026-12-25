@@ -175,6 +175,7 @@ class VitaElf:
             for file_offset, va in candidates:
                 record = self._decode_module_info_at(file_offset, va, p_offset, p_filesz)
                 if record:
+                    record["location_method"] = "e_entry + first PT_LOAD p_offset" if file_offset == p_offset + self.entry else "p_paddr/file-offset candidate"
                     return record
         for p in self.phdrs:
             p_type, p_offset, p_vaddr, _, p_filesz, _, _, _ = p
@@ -186,6 +187,7 @@ class VitaElf:
                     continue
                 record = self._decode_module_info_at(p_offset + rel, p_vaddr + rel, p_offset, p_filesz)
                 if record:
+                    record["location_method"] = "validated PT_LOAD scan fallback"
                     return record
         return None
 
@@ -374,7 +376,7 @@ class VitaElf:
             "section_table_stripped": len(self.sections) == 0,
             "program_headers": [
                 {"type": p[0], "offset": f"0x{p[1]:x}", "vaddr": f"0x{p[2]:08x}",
-                 "filesz": p[4], "memsz": p[5], "flags": p[6], "align": p[7]}
+                 "paddr": f"0x{p[3]:08x}", "filesz": p[4], "memsz": p[5], "flags": p[6], "align": p[7]}
                 for p in self.phdrs
             ],
             "sections": [
