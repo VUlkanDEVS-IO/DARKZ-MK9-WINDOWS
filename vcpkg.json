@@ -1,7 +1,9 @@
 {
   "name": "darkz-mk9-windows",
-  "version-string": "0.5.0",
+  "version-string": "0.5.1",
   "dependencies": [
-    "boost-headers"
+    "boost-headers",
+    "boost-variant",
+    "boost-icl"
   ]
 }
