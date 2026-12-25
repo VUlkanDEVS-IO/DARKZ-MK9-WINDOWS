@@ -19,7 +19,7 @@ int main() {
     std::vector<std::byte> bytes;
     std::string error;
     if (!assets.read("sample.bin", 3, 4, bytes, error) || bytes.size() != 4 ||
-        static_cast<char>(bytes[0]) != '3' || static_cast<char>(bytes[3]) != '6') {
+        std::to_integer<char>(bytes[0]) != '3' || std::to_integer<char>(bytes[3]) != '6') {
         std::cerr << "Range streaming failed: " << error << '\n';
         fs::remove_all(root);
         return 1;
