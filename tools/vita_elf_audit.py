@@ -104,51 +104,83 @@ class VitaElf:
             return ""
         return self.data[off:end].decode("utf-8", "replace")
 
+    def _decode_module_info_at(self, file_offset: int, virtual_address: int | None = None):
+        if file_offset < 0 or file_offset + 0x5C > len(self.data):
+            return None
+        attrs, version = struct.unpack_from("<HH", self.data, file_offset)
+        if version != 0x0101:
+            return None
+        name_raw = self.data[file_offset + 4:file_offset + 31]
+        name = name_raw.split(b"\\0", 1)[0]
+        module_type = self.data[file_offset + 31]
+        if not name or any(ch < 0x20 or ch > 0x7e for ch in name) or module_type not in (0, 6):
+            return None
+        values = struct.unpack_from("<15I", self.data, file_offset + 32)
+        (gp, export_top, export_end, import_top, import_end, module_nid,
+         tls_start, tls_filesz, tls_memsz, module_start, module_stop,
+         exidx_top, exidx_end, extab_top, extab_end) = values
+        if import_end < import_top or export_end < export_top:
+            return None
+        if import_end - import_top > 0x1000000 or export_end - export_top > 0x1000000:
+            return None
+        def pointer_kind(top, end):
+            if top == 0 and end == 0:
+                return "empty"
+            if 0 <= top <= end <= len(self.data):
+                return "file_offset"
+            if end > top and self.va_to_offset(top, end - top) is not None:
+                return "virtual_address"
+            return "invalid"
+        import_kind = pointer_kind(import_top, import_end)
+        export_kind = pointer_kind(export_top, export_end)
+        if import_kind == "invalid" or export_kind == "invalid":
+            return None
+        return {
+            "file_offset": f"0x{file_offset:x}",
+            "virtual_address": f"0x{virtual_address:08x}" if virtual_address is not None else None,
+            "attributes": attrs, "version": version,
+            "name": name.decode("ascii", "replace"), "type": module_type,
+            "module_nid": f"0x{module_nid:08x}",
+            "export_range": [f"0x{export_top:08x}", f"0x{export_end:08x}"],
+            "export_pointer_kind": export_kind,
+            "import_range": [f"0x{import_top:08x}", f"0x{import_end:08x}"],
+            "import_pointer_kind": import_kind,
+            "module_start": f"0x{module_start:08x}",
+            "module_stop": f"0x{module_stop:08x}",
+            "exidx_range": [f"0x{exidx_top:08x}", f"0x{exidx_end:08x}"],
+            "extab_range": [f"0x{extab_top:08x}", f"0x{extab_end:08x}"],
+        }
+
     def _find_module_info(self):
-        # Stripped Vita executables may have no section table. Locate the
-        # 0x5C-byte sce_module_info record in PT_LOAD data by its version/type
-        # and validate its import/export pointer ranges against loaded segments.
+        # For ET_SCE_EXEC, the module record is associated with the first
+        # load segment. This build stores e_entry as a segment-relative file
+        # offset, so test p_offset + e_entry before a bounded fallback scan.
+        for p in self.phdrs:
+            p_type, p_offset, p_vaddr, p_paddr, p_filesz, _, _, _ = p
+            if p_type != PT_LOAD:
+                continue
+            candidates = []
+            if 0 <= self.entry < p_filesz:
+                candidates.append((p_offset + self.entry, p_vaddr + self.entry))
+            if p_vaddr <= self.entry < p_vaddr + p_filesz:
+                candidates.append((p_offset + self.entry - p_vaddr, self.entry))
+            if 0 <= p_paddr < len(self.data):
+                candidates.append((p_paddr, None))
+            for file_offset, va in candidates:
+                record = self._decode_module_info_at(file_offset, va)
+                if record:
+                    return record
         for p in self.phdrs:
             p_type, p_offset, p_vaddr, _, p_filesz, _, _, _ = p
             if p_type != PT_LOAD or p_filesz < 0x5C:
                 continue
             segment = self._slice(p_offset, p_filesz)
             for rel in range(0, p_filesz - 0x5C + 1, 4):
-                attrs, version = struct.unpack_from("<HH", segment, rel)
-                if version != 0x0101:
+                if segment[rel + 2:rel + 4] != b"\\x01\\x01":
                     continue
-                name_raw = segment[rel + 4:rel + 31]
-                name = name_raw.split(b"\\0", 1)[0]
-                if not name or any(ch < 0x20 or ch > 0x7e for ch in name):
-                    continue
-                module_type = segment[rel + 31]
-                if module_type not in (0, 6):
-                    continue
-                values = struct.unpack_from("<15I", segment, rel + 32)
-                (gp, export_top, export_end, import_top, import_end, module_nid,
-                 tls_start, tls_filesz, tls_memsz, module_start, module_stop,
-                 exidx_top, exidx_end, extab_top, extab_end) = values
-                if import_end < import_top or export_end < export_top:
-                    continue
-                if import_end - import_top > 0x1000000 or export_end - export_top > 0x1000000:
-                    continue
-                if import_top and import_end and self.va_to_offset(import_top, max(1, import_end - import_top)) is None:
-                    continue
-                if export_top and export_end and self.va_to_offset(export_top, max(1, export_end - export_top)) is None:
-                    continue
-                return {
-                    "file_offset": f"0x{p_offset + rel:x}",
-                    "virtual_address": f"0x{p_vaddr + rel:08x}",
-                    "attributes": attrs, "version": version,
-                    "name": name.decode("ascii", "replace"), "type": module_type,
-                    "module_nid": f"0x{module_nid:08x}",
-                    "export_range": [f"0x{export_top:08x}", f"0x{export_end:08x}"],
-                    "import_range": [f"0x{import_top:08x}", f"0x{import_end:08x}"],
-                    "module_start": f"0x{module_start:08x}",
-                    "module_stop": f"0x{module_stop:08x}",
-                    "exidx_range": [f"0x{exidx_top:08x}", f"0x{exidx_end:08x}"],
-                    "extab_range": [f"0x{extab_top:08x}", f"0x{extab_end:08x}"],
-                }
+                record = self._decode_module_info_at(p_offset + rel, p_vaddr + rel)
+                if record:
+                    return record
         return None
 
     def _imports_from_module_info(self):
@@ -157,7 +189,10 @@ class VitaElf:
         start, end = (int(x, 16) for x in self.module_info["import_range"])
         if not start or end <= start:
             return []
-        off = self.va_to_offset(start, end - start)
+        if self.module_info.get("import_pointer_kind") == "file_offset":
+            off = start if end <= len(self.data) else None
+        else:
+            off = self.va_to_offset(start, end - start)
         if off is None:
             return []
         found = []
