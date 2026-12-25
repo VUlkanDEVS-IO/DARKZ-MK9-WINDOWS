@@ -114,9 +114,9 @@ void PrintStats(const char* name, const darkz::cpu::VitaResolveStats& s) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 5) {
+    if (argc != 5 && argc != 6) {
         std::cerr << "usage: darkz_vita_runtime_probe <eboot.bin> <libc.suprx> "
-                     "<libfios2.suprx> <libult.suprx>\n";
+                     "<libfios2.suprx> <libult.suprx> [shaders/index.json]\n";
         return 2;
     }
     const auto eboot_bytes = ReadFile(argv[1]);
@@ -181,6 +181,21 @@ int main(int argc, char** argv) {
         make_kernel_module(libc, 4u, "app0:/sce_module/libc.suprx")
     });
     darkz::graphics::VitaGxmRuntime gxm(memory);
+    const auto shader_index = argc == 6
+        ? std::filesystem::path(argv[5])
+        : std::filesystem::path(argv[1]).parent_path() / "shaders" / "index.json";
+    if (std::filesystem::exists(shader_index)) {
+        std::string shader_error;
+        if (!gxm.LoadShaderDatabase(shader_index, shader_error)) {
+            std::cerr << "shader database load failed: " << shader_error << "\\n";
+            return 5;
+        }
+        std::cout << "shader_db programs=" << gxm.ShaderDatabase().ProgramCount()
+                  << " original_hash_aliases="
+                  << gxm.ShaderDatabase().OriginalHashCount() << "\\n";
+    } else {
+        std::cout << "shader_db=not_found path=" << shader_index.string() << "\\n";
+    }
     if (!cxx.Register(imports) || !kernel.Register(imports) || !gxm.Register(imports)) {
         std::cerr << "C++ ABI or kernel HLE registration failed\n";
         return 5;
@@ -204,6 +219,14 @@ int main(int argc, char** argv) {
         std::cout << "libc_unresolved library=0x" << std::hex << library
                   << " nid=0x" << nid << std::dec << "\\n";
     PrintStats("game", game_stats);
+    for (const auto& [library_nid, function_nid] : game.unresolved_functions) {
+        const auto* symbol = ResolveVitaImport(library_nid, function_nid);
+        std::cout << "game_unresolved library=0x" << std::hex << library_nid
+                  << " nid=0x" << function_nid << std::dec;
+        if (symbol) std::cout << " name=" << symbol->library << "::" << symbol->name;
+        else std::cout << " name=<unknown>";
+        std::cout << "\\n";
+    }
     std::cout << "libc_can_start=" << libc.can_start
               << " game_can_start=" << game.can_start
               << " game_variable_slots=" << game_stats.variables_resolved << "\n";
