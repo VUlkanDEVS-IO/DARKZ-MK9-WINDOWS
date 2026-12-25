@@ -1,4 +1,5 @@
 #include "cpu/import_dispatcher.hpp"
+#include "cpu/generated_imports.hpp"
 
 #include <utility>
 
@@ -27,6 +28,15 @@ bool PatchArmImportStub(GuestMemory& memory, std::uint32_t stub_va, std::uint32_
            memory.Write32(stub_va + 4, 0xE12FFF1Eu) &&
            memory.Write32(stub_va + 8, 0xE1A00000u) &&
            memory.Write32(stub_va + 12, 0xE1A00000u);
+}
+
+
+bool PatchAuditedImports(GuestMemory& memory) {
+    for (const auto& symbol : kImportSymbols) {
+        if (!PatchArmImportStub(memory, symbol.stub_va, symbol.id))
+            return false;
+    }
+    return true;
 }
 
 } // namespace darkz::cpu
