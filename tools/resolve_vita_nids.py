@@ -70,21 +70,31 @@ def main():
     total_functions = total_resolved = total_variables = variables_resolved = 0
     for lib in report.get("imports", []):
         name = lib.get("library_name", "")
-        path = db / f"{name}.yml"
-        if not name or not path.is_file():
+        if not name:
             lib["nid_database"] = "not_found"
             continue
-        db_nid, fn_map, var_map = parse_library_yaml(path, name)
         try:
             import_nid = int(lib["library_nid"], 16)
         except (KeyError, ValueError):
             import_nid = None
-        lib["nid_database"] = str(args.firmware)
-        lib["database_library_nid"] = f"0x{db_nid:08x}" if db_nid is not None else None
-        lib["library_nid_matches_database"] = db_nid == import_nid
-        if db_nid != import_nid:
-            lib["nid_warning"] = "Library NID mismatch; function names are not applied."
+        candidates = [db / f"{name}.yml"] + [p for p in sorted(db.glob("*.yml")) if p.name != f"{name}.yml"]
+        match = None
+        for candidate in candidates:
+            if not candidate.is_file():
+                continue
+            db_nid, fn_map, var_map = parse_library_yaml(candidate, name)
+            if db_nid == import_nid and db_nid is not None:
+                match = (candidate, db_nid, fn_map, var_map)
+                break
+        if match is None:
+            lib["nid_database"] = "not_found"
+            lib["nid_warning"] = "No library with this name and NID was found in the selected firmware database."
             continue
+        path, db_nid, fn_map, var_map = match
+        lib["nid_database"] = str(args.firmware)
+        lib["nid_database_file"] = path.name
+        lib["database_library_nid"] = f"0x{db_nid:08x}"
+        lib["library_nid_matches_database"] = True
 
         for fn in lib.get("functions", []):
             total_functions += 1
