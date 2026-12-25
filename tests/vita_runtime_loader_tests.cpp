@@ -14,7 +14,8 @@
 
 namespace {
 bool Check(bool condition, const char* message) {
-    if (!condition) std::cerr << message << '\n';
+    if (!condition) std::cerr << message << '
+';
     return condition;
 }
 void Put16(std::vector<std::uint8_t>& b, std::size_t o, std::uint16_t v) {
@@ -41,12 +42,14 @@ int main() {
     if (!RegisterCoreLibcImports(imports)) return 2;
     CxxAbiRuntime cxx;
     if (!cxx.Register(imports)) {
-        std::cerr << "C++ ABI registration failed\n";
+        std::cerr << "C++ ABI registration failed
+";
         return 3;
     }
     VitaKernelRuntime kernel;
     if (!kernel.Register(imports)) {
-        std::cerr << "Kernel HLE registration failed\n";
+        std::cerr << "Kernel HLE registration failed
+";
         return 4;
     }
 
@@ -57,7 +60,10 @@ int main() {
     if (!Check(ResolveVitaVariableName(0xBE43BB07u, 0x3CE6109Du) == "_Ctype" &&
                ResolveVitaVariableName(0xF7629240u, 0xBFEF56B5u) == "_ZSt7nothrow",
                "imported variable NID resolution failed")) return 15;
-    regs = {}; regs[0] = 0;\n    if (!Check(Dispatch(imports, 0x859A24B1u, 0x4B675D05u, regs, memory) && regs[0] == 0,\n               "sceKernelDelayThread HLE contract failed")) return 16;\n    const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
+    regs = {}; regs[0] = 0;
+    if (!Check(Dispatch(imports, 0x859A24B1u, 0x4B675D05u, regs, memory) && regs[0] == 0,
+               "sceKernelDelayThread HLE contract failed")) return 16;
+    const auto kernel_thread = ResolveKernelImport(0x0FB972F9u);
     if (!Check(kernel_thread.symbol && kernel_thread.symbol->name == "sceKernelGetThreadId",
                "kernel import NID resolution failed")) return 14;
 
@@ -128,11 +134,13 @@ int main() {
         !Check(memory.Read8(0x81000800) == 0, "PT_LOAD BSS was not zero-filled")) return 10;
 
     if (!memory.UnmapRegion(0x81000000)) {
-        std::cerr << "ELF region rollback/unmap failed\n";
+        std::cerr << "ELF region rollback/unmap failed
+";
         return 11;
     }
 
     std::cout << "C++ ABI guards/destructor registration, kernel identity, PT_LOAD/BSS, "
-                 "module_start and long/short SCE relocations passed\n";
+                 "module_start and long/short SCE relocations passed
+";
     return 0;
 }
