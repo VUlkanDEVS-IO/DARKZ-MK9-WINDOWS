@@ -2,8 +2,8 @@
 
 Windows port engineering for the user's existing Mortal Kombat 9 PortVerse package.
 
-> **Build 007 reaches the real MK9 `module_start`, but is not a playable game yet.**
-> All ten imported variables are resolved from the original `libc.suprx` exports. The bounded Thumb-state startup probe enters the game's real entry point, then waits on an unresolved runtime initialization state at `0x81D8D650`.
+> **Build 008 is a Windows x64 Vita runtime engineering milestone, not a playable MK9 release.**
+> Seven local tests pass. The runtime loads the original game/PRX modules and executes bounded libc/MK9 startup probes, but MK9 still has unresolved imports and no validated rendered frame.
 
 ## Current engineering results
 
@@ -14,14 +14,18 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 - The GXM initialization path configures a **960×544** ABGR8 color surface with a 1024-pixel stride and S8D24 depth/stencil.
 - The Windows host graphics backend is Direct3D 11; Vulkan 1.2 and Direct3D 12 are not required.
 
-## Build 008 - Vita import tables and dependency inventory
+## Build 008 - Vita module registry and kernel runtime
 
-- Parses SCE function/variable exports and 0x34-byte function/variable import descriptors; validates observed descriptor versions 1, 2 and 5, table bounds and unresolved imports.
-- Audited original module dependencies: libc.suprx (43 imports), libult.suprx (23), libfios2.suprx (80). libc imports 11 Fios2 exports from libfios2; the remaining modules depend on external Vita OS services.
-- Five local CTest contracts pass after adding a regression fixture for import descriptor versions 1/2/5.
-- The real MK9 boot probe still reaches the game's Thumb module_start and waits on 0x81D8D650. libc.suprx module_start has not yet been executed; this is not a playable build and no MK9.exe release is produced yet.
+- Module exports are indexed by (library_nid, symbol_nid) and imports are linked against loaded PRXs or native HLE handlers.
+- Guest function calls pass through the ARM SVC dispatcher, which updates PC and CPSR T state to support ARM/Thumb interworking.
+- Kernel HLE now covers memory blocks/TLS, thread lifecycle and delay, lightweight mutexes/conditions, event flags, semaphores, module-info lookup and bounded file I/O/stat operations.
+- Added offline platform shims and an initial GXM HLE registration/state layer; this is not a complete GXM renderer.
+- Local Windows build and all **7/7 CTest contracts** pass.
+- Real package probe: libc resolves 42 functions and one variable with no unresolved imports; Fios2 resolves 31/80, Ult 9/23, and MK9 251 functions plus all ten variables. MK9 still has **312 unresolved function imports**.
+- libc module_start was entered but emitted "openStdio : failed" and ended through the thread-exit path. MK9 module_start was entered but exhausted its tick budget at 0x814092BC. No successful game boot or rendered frame has been verified.
+- GitHub Actions packages engineering probes and tests as darkz-mk9-build008-windows-x64; it does not package a playable MK9 executable.
 
-See [Build 008 Vita imports and dependency inventory](docs/BUILD008_VITA_IMPORTS_DEPENDENCIES.md).
+See [Build 008 Vita module registry and kernel runtime](docs/BUILD008_VITA_IMPORTS_DEPENDENCIES.md).
 
 ## Build 007
 
@@ -66,13 +70,12 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## Next work before the real game boots
 
-1. Load and initialize the packaged `libfios2.suprx` and `libult.suprx` dependencies.
-2. Resolve the imports of those modules and `SceLibcParam` used by `libc.suprx`.
-3. Identify and implement the thread/fiber/synchronization producer of `0x81D8D650`, then resume `module_start`.
-4. Implement GXM context, ring buffers, surfaces and draw submission on D3D11.
-5. Reverse-engineer GXP/USC shader assets and build a real shader translation path to HLSL.
-6. Port audio, video, filesystem, networking, input, saves and the remaining Vita services.
-7. Validate startup, menu, rendering and actual gameplay.
+1. Fix openStdio and app0 asset-root setup so libc startup can initialize cleanly.
+2. Resolve the remaining Fios2/Ult imports with correct kernel, thread, memory and file-service semantics.
+3. Trace the object currently referenced by 0x81D8D650 and identify the real startup synchronization producer/consumer.
+4. Reduce the 312 unresolved MK9 function imports, prioritizing startup, memory, threading, Fios2 and GXM.
+5. Complete GXM command/context/surface handling and GXP shader translation to HLSL, then connect it to D3D11.
+6. Integrate audio, controller input, window lifecycle and asset mounting; validate a rendered frame before gameplay.
 
 See [Build 007 variable exports and startup trace](docs/BUILD007_VARIABLE_EXPORTS_STARTUP.md), [Build 006 ELF loader and ABI](docs/BUILD006_ELF_LOADER_ABI.md), [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
 
