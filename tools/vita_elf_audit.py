@@ -104,7 +104,9 @@ class VitaElf:
             return ""
         return self.data[off:end].decode("utf-8", "replace")
 
-    def _decode_module_info_at(self, file_offset: int, virtual_address: int | None = None):
+    def _decode_module_info_at(self, file_offset: int, virtual_address: int | None = None,
+                               segment_file_offset: int | None = None,
+                               segment_filesz: int | None = None):
         if file_offset < 0 or file_offset + 0x5C > len(self.data):
             return None
         attrs, version = struct.unpack_from("<HH", self.data, file_offset)
@@ -126,6 +128,8 @@ class VitaElf:
         def pointer_kind(top, end):
             if top == 0 and end == 0:
                 return "empty"
+            if segment_file_offset is not None and segment_filesz is not None and 0 <= top <= end <= segment_filesz:
+                return "segment_offset"
             if 0 <= top <= end <= len(self.data):
                 return "file_offset"
             if end > top and self.va_to_offset(top, end - top) is not None:
@@ -138,6 +142,8 @@ class VitaElf:
         return {
             "file_offset": f"0x{file_offset:x}",
             "virtual_address": f"0x{virtual_address:08x}" if virtual_address is not None else None,
+            "segment_file_offset": f"0x{segment_file_offset:x}" if segment_file_offset is not None else None,
+            "segment_filesz": f"0x{segment_filesz:x}" if segment_filesz is not None else None,
             "attributes": attrs, "version": version,
             "name": name.decode("ascii", "replace"), "type": module_type,
             "module_nid": f"0x{module_nid:08x}",
@@ -167,7 +173,7 @@ class VitaElf:
             if 0 <= p_paddr < len(self.data):
                 candidates.append((p_paddr, None))
             for file_offset, va in candidates:
-                record = self._decode_module_info_at(file_offset, va)
+                record = self._decode_module_info_at(file_offset, va, p_offset, p_filesz)
                 if record:
                     return record
         for p in self.phdrs:
@@ -178,7 +184,7 @@ class VitaElf:
             for rel in range(0, p_filesz - 0x5C + 1, 4):
                 if segment[rel + 2:rel + 4] != b"\\x01\\x01":
                     continue
-                record = self._decode_module_info_at(p_offset + rel, p_vaddr + rel)
+                record = self._decode_module_info_at(p_offset + rel, p_vaddr + rel, p_offset, p_filesz)
                 if record:
                     return record
         return None
@@ -189,7 +195,10 @@ class VitaElf:
         start, end = (int(x, 16) for x in self.module_info["import_range"])
         if not start or end <= start:
             return []
-        if self.module_info.get("import_pointer_kind") == "file_offset":
+        if self.module_info.get("import_pointer_kind") == "segment_offset":
+            segment_base = int(self.module_info["segment_file_offset"], 16)
+            off = segment_base + start if segment_base + end <= len(self.data) else None
+        elif self.module_info.get("import_pointer_kind") == "file_offset":
             off = start if end <= len(self.data) else None
         else:
             off = self.va_to_offset(start, end - start)
