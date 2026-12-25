@@ -67,6 +67,14 @@ if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
     add_executable(darkz_vita_elf_probe src/vita_elf_probe.cpp)
     target_link_libraries(darkz_vita_elf_probe PRIVATE darkz_arm_runtime)
     target_compile_features(darkz_vita_elf_probe PRIVATE cxx_std_20)
+
+    add_executable(darkz_vita_module_probe src/vita_module_probe.cpp)
+    target_link_libraries(darkz_vita_module_probe PRIVATE darkz_arm_runtime)
+    target_compile_features(darkz_vita_module_probe PRIVATE cxx_std_20)
+
+    add_executable(darkz_mk9_boot_probe src/mk9_boot_probe.cpp)
+    target_link_libraries(darkz_mk9_boot_probe PRIVATE darkz_arm_runtime)
+    target_compile_features(darkz_mk9_boot_probe PRIVATE cxx_std_20)
 endif()
 
 if(MSVC)
