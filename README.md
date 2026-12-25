@@ -2,8 +2,8 @@
 
 Windows port engineering for the user's existing Mortal Kombat 9 PortVerse package.
 
-> **Build 006 is a validated ELF-loading and ABI foundation, not a playable game.**
-> The original `eboot.bin` now maps its two loadable segments and patches all 563 function imports. `module_start` is identified but is not invoked: ten imported variables and substantial kernel/GXM services remain unresolved.
+> **Build 007 reaches the real MK9 `module_start`, but is not a playable game yet.**
+> All ten imported variables are resolved from the original `libc.suprx` exports. The bounded Thumb-state startup probe enters the game's real entry point, then waits on an unresolved runtime initialization state at `0x81D8D650`.
 
 ## Current engineering results
 
@@ -13,6 +13,15 @@ Windows port engineering for the user's existing Mortal Kombat 9 PortVerse packa
 - All **78 SceGxm imports** are named; static analysis found **242 GXM call sites across 53,271 ARM/Thumb functions**.
 - The GXM initialization path configures a **960×544** ABGR8 color surface with a 1024-pixel stride and S8D24 depth/stencil.
 - The Windows host graphics backend is Direct3D 11; Vulkan 1.2 and Direct3D 12 are not required.
+
+## Build 007
+
+- The loader now supports `ET_SCE_RELEXEC`, signed load bias, SCE export-table parsing, and ARM Thumb MOVW/MOVT relocations.
+- Loaded the original local `libc.suprx` at `0x71000000`; applied 6,055 relocations and parsed 589 exported variables.
+- Resolved all ten `MK9Game_Retail` variable imports from real `SceLibc` / `SceLibstdcxx` exports; no placeholder data objects.
+- Added `sceKernelDelayThread` HLE and a bounded Thumb-state `module_start` probe.
+- The real `module_start` entered and ran for 100,000,000 guest ticks, then stopped in a polling loop on `0x81D8D650` (still zero). No unhandled import remained after the delay-thread handler, but startup has not returned and the game is not booting yet.
+- Five local CTest contracts pass, including synthetic relocatable-module exports and Thumb relocation coverage.
 
 ## Build 006
 
@@ -48,15 +57,15 @@ ctest --test-dir build -C Release --output-on-failure
 
 ## Next work before the real game boots
 
-1. Resolve the ten imported variable objects with correct guest ABI layouts and function targets.
-2. Implement the kernel/thread/mutex/semaphore/event services reached by startup.
-3. Call `module_start` under a controlled guest execution environment and trace the first failing import.
+1. Load and initialize the packaged `libfios2.suprx` and `libult.suprx` dependencies.
+2. Resolve the imports of those modules and `SceLibcParam` used by `libc.suprx`.
+3. Identify and implement the thread/fiber/synchronization producer of `0x81D8D650`, then resume `module_start`.
 4. Implement GXM context, ring buffers, surfaces and draw submission on D3D11.
 5. Reverse-engineer GXP/USC shader assets and build a real shader translation path to HLSL.
 6. Port audio, video, filesystem, networking, input, saves and the remaining Vita services.
 7. Validate startup, menu, rendering and actual gameplay.
 
-See [Build 006 ELF loader and ABI](docs/BUILD006_ELF_LOADER_ABI.md), [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
+See [Build 007 variable exports and startup trace](docs/BUILD007_VARIABLE_EXPORTS_STARTUP.md), [Build 006 ELF loader and ABI](docs/BUILD006_ELF_LOADER_ABI.md), [Build 005 ARM JIT runtime](docs/BUILD005_ARM_JIT_RUNTIME.md), [GXM call graph](docs/VITA_GXM_CALL_GRAPH.md), [Vita import map](docs/VITA_IMPORT_MAP_3.60.md), [Build 004 audit](docs/BUILD004_VITA_IMPORT_AUDIT.md), [Build 003 implementation notes](docs/BUILD003_IMPLEMENTATION.md), and [Build 002 technical audit](docs/BUILD002_TECHNICAL_AUDIT.md).
 
 ## Legal and technical boundary
 
